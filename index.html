@@ -77,6 +77,21 @@ a.laden:active{transform:translateY(4px);box-shadow:0 2px 0 #b07f14}
 .zettel h2{font:400 22px 'Lilita One',sans-serif;margin:0 0 6px;color:var(--rot)}
 ol{margin:0;padding-left:22px}li{margin:8px 0}em{font-style:normal;font-weight:800;background:#f3dfb4;border-radius:6px;padding:0 5px}
 .hinweis{background:#1d343b;border:2px solid #33525a;border-radius:14px;padding:12px 14px;text-align:left;font-size:15px;margin-top:16px}
+.bild{background:#262a2e;color:#f2f2f2;border-radius:20px 20px 12px 12px;padding:16px 14px 10px;margin:12px 0 4px;font-family:system-ui,sans-serif;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.bild .titel{display:block;font-size:20px;font-weight:600;margin:0 0 12px 6px}
+.apps{display:flex;justify-content:space-between;gap:4px}
+.app{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 2px;border-radius:14px;text-align:center}
+.app i{display:block;width:46px;height:46px;border-radius:14px;background:#4a5056}
+.app small{font-size:12px;line-height:1.2;color:#cfd3d6;min-height:2.4em}
+.app.wahl{background:#43494f;outline:3px solid var(--senf)}
+.app.wahl small{color:#fff}
+.robo{background:#1f7aa0!important;display:flex!important;align-items:center;justify-content:center;background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px)!important;background-size:8px 8px!important}
+.robo svg{width:34px;height:34px}
+.knoepfe{display:flex;align-items:center;justify-content:space-around;margin-top:12px;font-size:18px;font-weight:600}
+.knoepfe>span{padding:8px 12px;border-radius:12px;position:relative}
+.knoepfe .tipp{outline:3px solid var(--senf)}
+.trenn{width:1px;height:22px;background:#666;padding:0!important}
+.zahl{position:absolute;top:-10px;right:-8px;width:24px;height:24px;border-radius:50%;background:var(--senf);color:#2a1a05;font:800 14px/24px Nunito,sans-serif;text-align:center;box-shadow:0 2px 4px rgba(0,0,0,.4)}
 .iphone{display:none}.ios .iphone{display:block}.ios .android-nur{opacity:.45}
 </style></head><body>
 <div class="markise"></div>
@@ -92,7 +107,12 @@ ol{margin:0;padding-left:22px}li{margin:8px 0}em{font-style:normal;font-weight:8
 <li>Auf <em>App herunterladen</em> tippen.</li>
 <li>Wenn gefragt wird, ob die Datei schädlich sein kann: <em>Trotzdem herunterladen</em>.</li>
 <li>Die fertige Datei antippen.</li>
-<li>Erscheint <em>Öffnen mit</em>: das Android-Symbol <em>Paketinstallation</em> wählen und <em>Nur diesmal</em> tippen. Dann <em>Installieren</em>.</li>
+<li>Erscheint <em>Öffnen mit</em>: das Android-Symbol <em>Paketinstallation</em> wählen und <em>Nur diesmal</em> tippen. Dann <em>Installieren</em>.
+<div class="bild" role="img" aria-label="Fenster „Öffnen mit“: Paketinstallation ist markiert, darunter wird „Nur diesmal“ getippt">
+<b class="titel">Öffnen mit</b>
+<div class="apps"><span class="app"><i></i><small>…</small></span><span class="app"><i></i><small>…</small></span><span class="app wahl"><i class="robo"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 34a16 16 0 0 1 32 0z" fill="#fff"/><path d="M14 16l-4-6M34 16l4-6" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="18" cy="27" r="2.6" fill="#2a8cb0"/><circle cx="30" cy="27" r="2.6" fill="#2a8cb0"/></svg></i><small>Paket&shy;installation</small><span class="zahl">1</span></span><span class="app"><i></i><small>…</small></span></div>
+<div class="knoepfe"><span class="tipp">Nur diesmal<span class="zahl">2</span></span><span class="trenn"></span><span>Immer</span></div>
+</div></li>
 <li>Beim ersten Mal fragt Android, ob der Browser Apps installieren darf: <em>Einstellungen</em> → <em>Zulassen</em> → zurück → <em>Installieren</em>.</li>
 <li>Falls Google Play Protect anbietet, die App zu prüfen: einfach <em>App scannen</em> tippen. Die App hat den Scan bestanden, danach geht es mit <em>Installieren</em> weiter.</li>
 </ol></div>
