@@ -104,6 +104,10 @@ ol{margin:0;padding-left:22px}li{margin:8px 0}em{font-style:normal;font-weight:8
 .zeile.wahl{outline:3px solid var(--senf);border-radius:12px;border-color:transparent}
 .schalter{width:44px;height:24px;border-radius:12px;background:#5b6066;position:relative;flex:none}.schalter::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .2s}
 .schalter.an{background:#3e7bf6}.schalter.an::after{left:23px}
+.mitte{text-align:center}.mitte .gross-t{margin-top:6px}
+.schild{display:inline-block;width:44px;height:44px}.schild svg{width:100%;height:100%}
+.knoepfe.senk{flex-direction:column;gap:8px;align-items:stretch;font-size:16px}
+.voll{background:#8ab4f8;color:#0b2a5c;border-radius:20px!important}
 .iphone{display:none}.ios .iphone{display:block}.ios .android-nur{opacity:.45}
 </style></head><body>
 <div class="markise"></div>
@@ -149,7 +153,13 @@ ol{margin:0;padding-left:22px}li{margin:8px 0}em{font-style:normal;font-weight:8
 <p>Möchtest du diese App installieren?</p>
 <div class="knoepfe"><span>Abbrechen</span><span class="trenn"></span><span class="tipp">Installieren<span class="zahl">✓</span></span></div>
 </div></li>
-<li>Falls Google Play Protect anbietet, die App zu prüfen: einfach <em>App scannen</em> tippen. Die App hat den Scan bestanden, danach geht es mit <em>Installieren</em> weiter.</li>
+<li>Falls Google Play Protect anbietet, die App zu prüfen: einfach <em>App scannen</em> tippen. Die App hat den Scan bestanden, danach geht es mit <em>Installieren</em> weiter.
+<div class="bild dialog mitte" role="img" aria-label="Fenster von Google Play Protect: App scannen?, markiert ist „App scannen“">
+<span class="schild"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 8 10v12c0 10.5 6.8 19.3 16 22 9.2-2.7 16-11.5 16-22V10z" fill="#34a853"/><path d="m16 24 6 6 11-12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<b class="gross-t">App scannen?</b>
+<p>Play Protect empfiehlt, diese App vor der Installation zu prüfen.</p>
+<div class="knoepfe senk"><span class="voll tipp">App scannen<span class="zahl">✓</span></span><span class="blau">Ohne Scannen installieren</span></div>
+</div></li>
 </ol></div>
 <div class="zettel"><h2>Update</h2><p style="margin:0">Einfach die neue Version über diese Seite laden und installieren. Deine Spielstände bleiben erhalten.</p></div>
 <p class="klein" style="margin-top:22px">Kostenlos, ohne Werbung, sammelt keine Daten.</p>
