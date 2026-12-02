@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ey Pommes Spielesammlung – App für Android</title>
+<meta name="description" content="12 Handyspiele aus der Imbissbude. Antippen, herunterladen, installieren.">
+<meta property="og:title" content="Ey Pommes Spielesammlung 🍟">
+<meta property="og:description" content="12 Handyspiele als App für Android. Antippen und installieren.">
+<meta property="og:image" content="https://eypommes.github.io/ey-pommes/vorschau.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://eypommes.github.io/ey-pommes/"><meta property="og:type" content="website">
+<meta name="theme-color" content="#14252b"><link rel="icon" href="symbol.png">
+<style>/* latin-ext */
+@font-face {
+  font-family: 'Lilita One';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/LilitaOne-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Lilita One';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/LilitaOne-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/Nunito-600-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/Nunito-600-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(fonts/Nunito-800-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(fonts/Nunito-800-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root{--nacht:#14252b;--creme:#fff3d9;--senf:#ffbe32;--rot:#e02435}
+*{box-sizing:border-box}body{margin:0;background:var(--nacht);color:var(--creme);font:600 17px/1.5 Nunito,system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.markise{height:22px;background:repeating-linear-gradient(90deg,var(--rot) 0 34px,var(--creme) 34px 68px)}
+main{max-width:520px;margin:0 auto;padding:28px 20px 40px;text-align:center}
+img.symbol{width:132px;height:132px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.45))}
+h1{font:400 30px/1.1 'Lilita One',sans-serif;margin:18px 0 0}h1 span{display:block;color:var(--senf);font-size:44px}
+.klein{color:#a9c3c8;font-size:15px;margin:10px 0 0}
+a.laden{display:block;margin:26px 0 8px;padding:18px;border-radius:18px;background:var(--senf);color:#2a1a05;font:400 26px 'Lilita One',sans-serif;text-decoration:none;box-shadow:0 6px 0 #b07f14}
+a.laden:active{transform:translateY(4px);box-shadow:0 2px 0 #b07f14}
+.zettel{background:var(--creme);color:#3a2a14;border-radius:18px;padding:18px 20px;text-align:left;margin-top:26px}
+.zettel h2{font:400 22px 'Lilita One',sans-serif;margin:0 0 6px;color:var(--rot)}
+ol{margin:0;padding-left:22px}li{margin:8px 0}em{font-style:normal;font-weight:800;background:#f3dfb4;border-radius:6px;padding:0 5px}
+.hinweis{background:#1d343b;border:2px solid #33525a;border-radius:14px;padding:12px 14px;text-align:left;font-size:15px;margin-top:16px}
+.iphone{display:none}.ios .iphone{display:block}.ios .android-nur{opacity:.45}
+</style></head><body>
+<div class="markise"></div>
+<main>
+<img class="symbol" src="symbol.png" alt="">
+<h1>Ey Pommes<span>Spielesammlung</span></h1>
+<p class="klein">12 Spiele aus der Imbissbude · je 11 Level · läuft ohne Internet</p>
+<div class="hinweis iphone">📱 Diese App gibt es nur für <b>Android</b>. Auf dem iPhone geht es leider nicht.</div>
+<a class="laden android-nur" href="ey-pommes-spielesammlung.apk" download>🍟 App herunterladen</a>
+<p class="klein">Version 1.0 · 1,4 MB · Android 8 oder neuer</p>
+<div class="hinweis">Kommst du aus WhatsApp? Wenn der Download nicht startet: oben rechts auf <b>⋮</b> → <b>Im Browser öffnen</b>.</div>
+<div class="zettel"><h2>So installierst du sie</h2><ol>
+<li>Auf <em>App herunterladen</em> tippen.</li>
+<li>Wenn gefragt wird, ob die Datei schädlich sein kann: <em>Trotzdem herunterladen</em>.</li>
+<li>Die fertige Datei antippen und <em>Installieren</em> wählen.</li>
+<li>Beim ersten Mal fragt Android, ob der Browser Apps installieren darf: <em>Einstellungen</em> → <em>Zulassen</em> → zurück → <em>Installieren</em>.</li>
+<li>Falls Play Protect warnt („Unbekannter Entwickler“): <em>Weitere Details</em> → <em>Trotzdem installieren</em>.</li>
+</ol></div>
+<div class="zettel"><h2>Update</h2><p style="margin:0">Einfach die neue Version über diese Seite laden und installieren. Deine Spielstände bleiben erhalten.</p></div>
+<p class="klein" style="margin-top:22px">Kostenlos, ohne Werbung, sammelt keine Daten.</p>
+</main>
+<script>if(/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))document.body.classList.add("ios")</script>
+</body></html>
