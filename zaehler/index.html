@@ -78,17 +78,19 @@ button{font:800 16px Nunito,system-ui;background:#e02435;color:#fff;border:0;bor
 <div id="apps"></div>
 <div class="fuss"><p><button id="neu">🔄 Aktualisieren</button> <span id="stand"></span></p>
 <p>Gezählt wird jeder gestartete Download der APK (auch wenn dieselbe Person zweimal lädt). Die Zählung läuft seit 2. Dezember 2026, ältere Downloads sind nicht dabei. iPhone-Web-Apps werden nicht gezählt, weil die Seiten keine Daten sammeln.</p>
-<p>„Neu“ = seit deinem letzten Besuch auf dieser Seite. Die Seite holt sich alle 5 Minuten frische Zahlen.</p></div>
+<p>„Neu“ = seit deinem letzten Besuch auf dieser Seite. Die Seite holt sich alle 10 Minuten frische Zahlen.</p></div>
 </main><script>
 const APPS = { "ey-pommes-spielesammlung.apk": { name: "Spielesammlung", bild: "../symbol.png" }, "ey-pommes-adventskalender.apk": { name: "Adventskalender", bild: "../adventskalender/symbol.png" } };
 const $ = (s) => document.querySelector(s), zahl = (n) => n.toLocaleString("de-DE"), datum = (d) => new Date(d).toLocaleDateString("de-DE");
 async function laden() {
 	$("#stand").textContent = "lädt …";
 	try {
-		let releases = [], seite = 1;
-		for (;;) { const r = await fetch("https://api.github.com/repos/EyPommes/ey-pommes/releases?per_page=100&page=" + seite, { cache: "no-store" });
-			if (!r.ok) throw new Error(r.status === 403 ? "GitHub lässt gerade keine Abfragen mehr zu (60 pro Stunde). Bitte später nochmal." : "GitHub antwortet mit Fehler " + r.status);
-			const s = await r.json(); releases = releases.concat(s); if (s.length < 100) break; seite++; }
+		// Die Release-Liste von GitHub kommt manchmal leer zurück → die Releases einzeln über ihre Tags holen
+		const api = async (pfad) => { const r = await fetch("https://api.github.com/repos/EyPommes/ey-pommes/" + pfad, { cache: "no-store" });
+			if (!r.ok) throw new Error(r.status === 403 || r.status === 429 ? "GitHub lässt gerade keine Abfragen mehr zu (60 pro Stunde). Bitte später nochmal." : "GitHub antwortet mit Fehler " + r.status);
+			return r.json(); };
+		const tags = (await api("tags?per_page=100")).map((t) => t.name).filter((n) => /^(spielesammlung|adventskalender)-v/.test(n));
+		const releases = (await Promise.all(tags.map((t) => api("releases/tags/" + encodeURIComponent(t)).catch(() => null)))).filter(Boolean);
 		const proApp = {};
 		for (const rel of releases) for (const a of rel.assets) { const app = APPS[a.name]; if (!app) continue;
 			(proApp[a.name] ||= { ...app, summe: 0, versionen: [] }); proApp[a.name].summe += a.download_count;
@@ -107,5 +109,5 @@ async function laden() {
 		$("#stand").textContent = "Stand: " + new Date().toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }) + " Uhr";
 	} catch (e) { $("#stand").textContent = ""; $("#apps").innerHTML = '<div class="karte fehler">' + e.message + "</div>"; }
 }
-$("#neu").onclick = laden; laden(); setInterval(laden, 5 * 60 * 1000);
+$("#neu").onclick = laden; laden(); setInterval(() => { if (!document.hidden) laden(); }, 10 * 60 * 1000);
 </script></body></html>
