@@ -74,16 +74,16 @@ button{font:800 16px Nunito,system-ui;background:#e02435;color:#fff;border:0;bor
 .fehler{background:#5a1d24;border-color:#e02435}
 </style></head><body><div class="streifen"></div><main>
 <h1>Downloads</h1><p class="unter">So oft wurden die Ey-Pommes-Apps für Android heruntergeladen.</p>
-<div class="summe"><b id="gesamt">…</b><span>Downloads insgesamt</span></div>
+<div class="summe"><b id="gesamt">–</b><span>Downloads insgesamt</span></div>
 <div id="apps"></div>
 <div class="fuss"><p><button id="neu">🔄 Aktualisieren</button> <span id="stand"></span></p>
 <p>Gezählt wird jeder gestartete Download der APK (auch wenn dieselbe Person zweimal lädt). Die Zählung läuft seit 2. Dezember 2026, ältere Downloads sind nicht dabei. iPhone-Web-Apps werden nicht gezählt, weil die Seiten keine Daten sammeln.</p>
-<p>„Neu“ = seit deinem letzten Besuch auf dieser Seite. Die Seite holt sich alle 10 Minuten frische Zahlen.</p></div>
+<p>„Neu“ = seit deinem letzten Besuch auf dieser Seite. Die Seite holt sich 3-mal pro Stunde frische Zahlen (alle 20 Minuten), damit GitHub nicht bremst. Der Knopf geht höchstens alle 5 Minuten.</p></div>
 </main><script>
 const APPS = { "ey-pommes-spielesammlung.apk": { name: "Spielesammlung", bild: "../symbol.png" }, "ey-pommes-adventskalender.apk": { name: "Adventskalender", bild: "../adventskalender/symbol.png" } };
 const $ = (s) => document.querySelector(s), zahl = (n) => n.toLocaleString("de-DE"), datum = (d) => new Date(d).toLocaleDateString("de-DE");
 async function laden() {
-	$("#stand").textContent = "lädt …";
+	$("#stand").textContent = "lädt …"; zuletzt = Date.now();
 	try {
 		// Die Release-Liste von GitHub kommt manchmal leer zurück → die Releases einzeln über ihre Tags holen
 		const api = async (pfad) => { const r = await fetch("https://api.github.com/repos/EyPommes/ey-pommes/" + pfad, { cache: "no-store" });
@@ -109,5 +109,11 @@ async function laden() {
 		$("#stand").textContent = "Stand: " + new Date().toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }) + " Uhr";
 	} catch (e) { $("#stand").textContent = ""; $("#apps").innerHTML = '<div class="karte fehler">' + e.message + "</div>"; }
 }
-$("#neu").onclick = laden; laden(); setInterval(() => { if (!document.hidden) laden(); }, 10 * 60 * 1000);
+// GitHub erlaubt ohne Anmeldung 60 Abfragen pro Stunde (pro Netz, Home Assistant fragt mit) → selten fragen.
+let zuletzt = 0;
+const PAUSE = 5 * 60 * 1000, TAKT = 20 * 60 * 1000;
+$("#neu").onclick = () => { const rest = zuletzt + PAUSE - Date.now();
+	if (rest > 0) { $("#stand").textContent = "Gerade erst aktualisiert, wieder in " + Math.ceil(rest / 60000) + " Min."; return; } laden(); };
+laden(); setInterval(() => { if (!document.hidden) laden(); }, TAKT);
+document.addEventListener("visibilitychange", () => { if (!document.hidden && Date.now() - zuletzt > TAKT) laden(); });
 </script></body></html>
