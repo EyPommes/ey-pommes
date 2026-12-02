@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Ey Pommes Spielesammlung – App für Android</title>
+<title>Ey Pommes Spielesammlung – App für Android und iPhone</title>
 <meta name="description" content="12 Handyspiele aus der Imbissbude. Antippen, herunterladen, installieren.">
 <meta property="og:title" content="Ey Pommes Spielesammlung 🍟">
-<meta property="og:description" content="12 Handyspiele als App für Android. Antippen und installieren.">
+<meta property="og:description" content="12 Handyspiele als App für Android und iPhone. Kostenlos, ohne Werbung, offline.">
 <meta property="og:image" content="https://eypommes.github.io/ey-pommes/vorschau.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://eypommes.github.io/ey-pommes/"><meta property="og:type" content="website">
@@ -114,15 +114,35 @@ ol{margin:0;padding-left:22px}li{margin:8px 0}em{font-style:normal;font-weight:8
 .leiste .tipp{position:relative;padding:8px 12px;border-radius:12px;font-weight:600;outline:3px solid var(--senf)}
 .suche{background:#3a3f44;border-radius:22px;padding:8px 14px;margin:0 0 14px;font-size:15px;color:#e8eaed}
 .tipp-text{margin:8px 0 0;font-size:15px;color:#6b5434}
-.iphone{display:none}.ios .iphone{display:block}.ios .android-nur{opacity:.45}
+.umschalter{display:flex;gap:6px;background:#0e1a1e;border-radius:16px;padding:5px;margin:22px 0 0}
+.umschalter button{flex:1;border:0;border-radius:12px;padding:11px 6px;background:transparent;color:#a9c3c8;font:800 17px Nunito,sans-serif;cursor:pointer}
+.umschalter button[aria-selected="true"]{background:var(--creme);color:#2a1a05}
+body[data-geraet="android"] .teil[data-geraet="iphone"],body[data-geraet="iphone"] .teil[data-geraet="android"]{display:none}
+.ios-hell{background:#f2f2f7;color:#1c1c1e;font-family:-apple-system,system-ui,sans-serif}
+.leiste-ios{display:flex;justify-content:space-around;align-items:center;border-radius:16px;padding:12px 8px}
+.ios-knopf{position:relative;width:40px;height:40px;display:flex;align-items:center;justify-content:center;color:#0a84ff;font-size:26px;border-radius:12px}.ios-knopf svg{width:26px;height:26px}
+.ios-knopf.tipp{outline:3px solid var(--senf)}
+.ios-liste{background:#fff;border-radius:12px;padding:0 14px}
+.ios-zeile{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 2px;border-bottom:1px solid #e5e5ea;font-size:16px}.ios-zeile:last-child{border:0}
+.ios-zeile.wahl{outline:3px solid var(--senf);border-radius:10px;border-color:transparent;padding-left:8px;padding-right:8px}
+.ios-sym{width:24px;text-align:center;font-size:18px;color:#1c1c1e}.ios-sym svg{width:24px;height:24px}
+.ios-kopf{display:flex;justify-content:space-between;align-items:center;gap:4px;margin:0 0 12px;font-size:14px;white-space:nowrap}.ios-kopf>b{flex:1;min-width:0;text-align:center;overflow:hidden;text-overflow:ellipsis;font-size:13px}.ios-kopf>span{flex:none}
+.blau-ios{color:#0a84ff;position:relative;padding:4px 6px;border-radius:10px}.blau-ios.tipp{outline:3px solid var(--senf)}
+.ios-icon{width:52px;height:52px;border-radius:12px}.ios-zeile>span:nth-child(2){flex:1;display:flex;flex-direction:column;line-height:1.3}.ios-zeile small{color:#8e8e93;font-size:13px}
+.schalter.gruen{background:#34c759}
+.homescreen{background:linear-gradient(#3a5a8c,#7a4a8c);padding:18px 14px}
+.hs-raster{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;justify-items:center}
+.hs-raster i{display:block;width:56px;height:56px;border-radius:14px;background:rgba(255,255,255,.28)}
+.hs-neu{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px}.hs-neu img{width:56px;height:56px;border-radius:14px;outline:3px solid var(--senf);outline-offset:3px}.hs-neu small{color:#fff;font-size:12px;white-space:nowrap}
 </style></head><body>
 <div class="markise"></div>
 <main>
 <img class="symbol" src="symbol.png" alt="">
 <h1>Ey Pommes<span>Spielesammlung</span></h1>
 <p class="klein">12 Spiele aus der Imbissbude · je 11 Level · läuft ohne Internet</p>
-<div class="hinweis iphone">📱 Diese App gibt es nur für <b>Android</b>. Auf dem iPhone geht es leider nicht.</div>
-<a class="laden android-nur" href="ey-pommes-spielesammlung.apk" download>🍟 App herunterladen</a>
+<div class="umschalter" role="tablist"><button role="tab" data-zu="android">🤖 Android</button><button role="tab" data-zu="iphone">🍎 iPhone</button></div>
+<section class="teil" data-geraet="android">
+<a class="laden" href="ey-pommes-spielesammlung.apk" download>🍟 App herunterladen</a>
 <p class="klein">Version 1.0 · 1,4 MB · Android 8 oder neuer</p>
 <div class="hinweis">Kommst du aus WhatsApp? Wenn der Download nicht startet: oben rechts auf <b>⋮</b> → <b>Im Browser öffnen</b>.</div>
 <div class="zettel"><h2>So installierst du sie</h2><ol>
@@ -182,7 +202,37 @@ ol{margin:0;padding-left:22px}li{margin:8px 0}em{font-style:normal;font-weight:8
 </div></li>
 </ol></div>
 <div class="zettel"><h2>Update</h2><p style="margin:0">Einfach die neue Version über diese Seite laden und installieren. Deine Spielstände bleiben erhalten.</p></div>
+</section>
+<section class="teil" data-geraet="iphone">
+<a class="laden" href="app/">🍟 Spielesammlung öffnen</a>
+<p class="klein">Web-App für iPhone und iPad · kein App Store nötig · läuft danach offline</p>
+<div class="hinweis">Kommst du aus WhatsApp? Erst oben rechts auf <b>⋯</b> → <b>In Safari öffnen</b>. Das Hinzufügen klappt nur in Safari.</div>
+<div class="zettel"><h2>So kommt sie auf den Home-Bildschirm</h2><ol>
+<li>Oben auf <em>Spielesammlung öffnen</em> tippen. Die Spiele öffnen sich in Safari.</li>
+<li>Unten auf <em>Teilen</em> tippen (Quadrat mit Pfeil nach oben). Bei neueren iPhones erst unten rechts auf <em>⋯</em>, dann auf <em>Teilen</em>.
+<div class="bild ios-hell leiste-ios" role="img" aria-label="Safari-Leiste unten, markiert ist der Teilen-Knopf">
+<span class="ios-knopf">‹</span><span class="ios-knopf">›</span><span class="ios-knopf tipp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 11v9h14v-9" fill="none" stroke="#0a84ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="zahl">✓</span></span><span class="ios-knopf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16l-7-4-7 4z" fill="none" stroke="#0a84ff" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="ios-knopf">⧉</span>
+</div></li>
+<li>Im Menü nach unten wischen und <em>Zum Home-Bildschirm</em> antippen.
+<div class="bild ios-hell" role="img" aria-label="Teilen-Menü von Safari, markiert ist „Zum Home-Bildschirm“">
+<div class="ios-liste"><div class="ios-zeile"><span>Kopieren</span><span class="ios-sym">⧉</span></div><div class="ios-zeile"><span>Zur Leseliste hinzufügen</span><span class="ios-sym">◎</span></div>
+<div class="ios-zeile wahl"><span>Zum Home-Bildschirm</span><span class="ios-sym"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="#1c1c1e" stroke-width="2"/><path d="M12 8v8M8 12h8" stroke="#1c1c1e" stroke-width="2" stroke-linecap="round"/></svg></span><span class="zahl">✓</span></div>
+<div class="ios-zeile"><span>Lesezeichen hinzufügen</span><span class="ios-sym">▢</span></div></div>
+</div></li>
+<li>Oben rechts auf <em>Hinzufügen</em> tippen. Falls der Schalter <em>Als Web-App öffnen</em> da ist, bleibt er an.
+<div class="bild ios-hell" role="img" aria-label="Fenster „Zum Home-Bildschirm“ mit Symbol und Namen Ey Pommes, markiert ist „Hinzufügen“">
+<div class="ios-kopf"><span class="blau-ios">Abbrechen</span><b>Zum Home-Bildschirm</b><span class="blau-ios tipp"><b>Hinzufügen</b><span class="zahl">✓</span></span></div>
+<div class="ios-liste"><div class="ios-zeile"><img src="app/apple-touch-icon.png" alt="" class="ios-icon"><span><b>Ey Pommes</b><small>eypommes.github.io</small></span></div>
+<div class="ios-zeile"><span>Als Web-App öffnen</span><span class="schalter an gruen"></span></div></div>
+</div></li>
+<li>Fertig! Das Pommes-Symbol liegt jetzt auf dem Home-Bildschirm. Antippen, und die Spiele starten im Vollbild.
+<div class="bild homescreen" role="img" aria-label="Home-Bildschirm mit dem neuen Symbol Ey Pommes">
+<div class="hs-raster"><i></i><i></i><i></i><i></i><i></i><span class="hs-neu"><img src="app/apple-touch-icon.png" alt=""><small>Ey Pommes</small><span class="zahl">✓</span></span><i></i><i></i></div>
+</div></li>
+</ol></div>
+<div class="zettel"><h2>Gut zu wissen</h2><p style="margin:0">Einmal mit Internet öffnen, danach läuft sie auch offline. Updates kommen von selbst. Die Spielstände liegen in Safari: Wer dort die Website-Daten löscht, löscht auch die Spielstände.</p></div>
+</section>
 <p class="klein" style="margin-top:22px">Kostenlos, ohne Werbung, sammelt keine Daten.</p>
 </main>
-<script>if(/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))document.body.classList.add("ios")</script>
+<script>(()=>{const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),wahl=(g)=>{document.body.dataset.geraet=g;document.querySelectorAll(".umschalter button").forEach((b)=>b.setAttribute("aria-selected",b.dataset.zu===g))};document.querySelectorAll(".umschalter button").forEach((b)=>b.onclick=()=>wahl(b.dataset.zu));wahl(location.hash==="#iphone"||ios&&location.hash!=="#android"?"iphone":"android")})()</script>
 </body></html>
