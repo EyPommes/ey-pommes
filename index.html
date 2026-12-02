@@ -92,6 +92,18 @@ ol{margin:0;padding-left:22px}li{margin:8px 0}em{font-style:normal;font-weight:8
 .knoepfe .tipp{outline:3px solid var(--senf)}
 .trenn{width:1px;height:22px;background:#666;padding:0!important}
 .zahl{position:absolute;top:-10px;right:-8px;width:24px;height:24px;border-radius:50%;background:var(--senf);color:#2a1a05;font:800 14px/24px Nunito,sans-serif;text-align:center;box-shadow:0 2px 4px rgba(0,0,0,.4)}
+.dialog{border-radius:20px;padding:18px 18px 12px}
+.dialog p{margin:0 0 6px;font-size:15px;line-height:1.45;color:#d6d9dc}.dialog p b{color:#fff}
+.gross-t{display:block;font-size:21px;font-weight:500;line-height:1.25;margin-bottom:10px}
+.link,.blau{color:#8ab4f8}.knoepfe.rechts{justify-content:flex-end;gap:6px;font-size:16px}
+.kopf{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:18px}.kopf img{width:34px;height:34px;border-radius:50%}
+.chrome{display:inline-block;flex:none;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle,#4285f4 0 27%,#fff 28% 36%,transparent 37%),conic-gradient(from -30deg,#ea4335 0 120deg,#fbbc04 0 240deg,#34a853 0)}
+.liste{background:#1f2225;border-radius:16px;padding:2px 12px}
+.zeile{position:relative;display:flex;align-items:center;gap:12px;padding:11px 2px;border-bottom:1px solid #34383c;font-size:16px}.zeile:last-child{border:0}
+.zeile i{display:block;width:34px;height:34px;border-radius:50%;background:#4a5056}.zeile>span:nth-child(2){flex:1}
+.zeile.wahl{outline:3px solid var(--senf);border-radius:12px;border-color:transparent}
+.schalter{width:44px;height:24px;border-radius:12px;background:#5b6066;position:relative;flex:none}.schalter::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .2s}
+.schalter.an{background:#3e7bf6}.schalter.an::after{left:23px}
 .iphone{display:none}.ios .iphone{display:block}.ios .android-nur{opacity:.45}
 </style></head><body>
 <div class="markise"></div>
@@ -105,15 +117,38 @@ ol{margin:0;padding-left:22px}li{margin:8px 0}em{font-style:normal;font-weight:8
 <div class="hinweis">Kommst du aus WhatsApp? Wenn der Download nicht startet: oben rechts auf <b>⋮</b> → <b>Im Browser öffnen</b>.</div>
 <div class="zettel"><h2>So installierst du sie</h2><ol>
 <li>Auf <em>App herunterladen</em> tippen.</li>
-<li>Wenn gefragt wird, ob die Datei schädlich sein kann: <em>Trotzdem herunterladen</em>.</li>
-<li>Die fertige Datei antippen.</li>
-<li>Erscheint <em>Öffnen mit</em>: das Android-Symbol <em>Paketinstallation</em> wählen und <em>Nur diesmal</em> tippen. Dann <em>Installieren</em>.
+<li>Chrome warnt, die Datei könnte schädlich sein: <em>Trotzdem herunterladen</em> tippen.
+<div class="bild dialog" role="img" aria-label="Chrome-Fenster „Die Datei könnte schädlich sein“, markiert ist „Trotzdem herunterladen“">
+<b class="gross-t">Die Datei könnte schädlich sein</b>
+<p>Möchtest du <b>ey-pommes-spielesammlung.apk</b> (1,48 MB) trotzdem von <span class="link">eypommes.github.io</span> herunterladen?</p>
+<div class="knoepfe rechts"><span class="blau">Abbrechen</span><span class="blau tipp">Trotzdem herunterladen<span class="zahl">✓</span></span></div>
+</div></li>
+<li>Wenn der Download fertig ist: unten auf <em>Öffnen</em> tippen (oder die Datei in den Downloads antippen).</li>
+<li>Erscheint <em>Öffnen mit</em>: das Android-Symbol <em>Paketinstallation</em> wählen und <em>Nur diesmal</em> tippen.
 <div class="bild" role="img" aria-label="Fenster „Öffnen mit“: Paketinstallation ist markiert, darunter wird „Nur diesmal“ getippt">
 <b class="titel">Öffnen mit</b>
 <div class="apps"><span class="app"><i></i><small>…</small></span><span class="app"><i></i><small>…</small></span><span class="app wahl"><i class="robo"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 34a16 16 0 0 1 32 0z" fill="#fff"/><path d="M14 16l-4-6M34 16l4-6" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="18" cy="27" r="2.6" fill="#2a8cb0"/><circle cx="30" cy="27" r="2.6" fill="#2a8cb0"/></svg></i><small>Paket&shy;installation</small><span class="zahl">1</span></span><span class="app"><i></i><small>…</small></span></div>
 <div class="knoepfe"><span class="tipp">Nur diesmal<span class="zahl">2</span></span><span class="trenn"></span><span>Immer</span></div>
 </div></li>
-<li>Beim ersten Mal fragt Android, ob der Browser Apps installieren darf: <em>Einstellungen</em> → <em>Zulassen</em> → zurück → <em>Installieren</em>.</li>
+<li>Nur beim ersten Mal: Chrome darf noch keine Apps installieren. Auf <em>Einstellungen</em> tippen.
+<div class="bild dialog" role="img" aria-label="Hinweis von Chrome: unbekannte Apps können zurzeit nicht installiert werden, markiert ist „Einstellungen“">
+<div class="kopf"><span class="chrome"></span><b>Chrome</b></div>
+<p>Aus Sicherheitsgründen kannst du auf deinem Smartphone zurzeit keine unbekannten Apps aus dieser Quelle installieren. Das kannst du in den Einstellungen ändern.</p>
+<div class="knoepfe"><span>Abbrechen</span><span class="trenn"></span><span class="tipp">Einstellungen<span class="zahl">✓</span></span></div>
+</div></li>
+<li>In der Liste <em>Unbekannte Apps installieren</em> den Schalter bei <em>Chrome</em> einschalten. Dann mit der Zurück-Taste zurückgehen.
+<div class="bild" role="img" aria-label="Einstellung „Unbekannte Apps installieren“: der Schalter bei Chrome ist eingeschaltet">
+<b class="titel">‹ &nbsp;Unbekannte Apps installieren</b>
+<div class="liste"><div class="zeile"><i></i><span>…</span><span class="schalter"></span></div>
+<div class="zeile wahl"><span class="chrome"></span><span><b>Chrome</b></span><span class="schalter an"></span><span class="zahl">✓</span></div>
+<div class="zeile"><i></i><span>…</span><span class="schalter"></span></div></div>
+</div></li>
+<li>Jetzt erscheint wieder das Fenster <em>Ey Pommes</em>: auf <em>Installieren</em> tippen.
+<div class="bild dialog" role="img" aria-label="Installationsfenster „Ey Pommes“, markiert ist „Installieren“">
+<div class="kopf"><img src="symbol.png" alt=""><b>Ey Pommes</b></div>
+<p>Möchtest du diese App installieren?</p>
+<div class="knoepfe"><span>Abbrechen</span><span class="trenn"></span><span class="tipp">Installieren<span class="zahl">✓</span></span></div>
+</div></li>
 <li>Falls Google Play Protect anbietet, die App zu prüfen: einfach <em>App scannen</em> tippen. Die App hat den Scan bestanden, danach geht es mit <em>Installieren</em> weiter.</li>
 </ol></div>
 <div class="zettel"><h2>Update</h2><p style="margin:0">Einfach die neue Version über diese Seite laden und installieren. Deine Spielstände bleiben erhalten.</p></div>
