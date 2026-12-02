@@ -1,0 +1,54 @@
+// Läuft als GitHub-Action (.github/workflows/zahlen.yml) alle 15 Minuten: sammelt Download-Zahlen (GitHub-Releases)
+// und YouTube-Aufrufe (RSS-Feed des Kanals) in zahlen.json. Die Action legt die Datei im Zweig „daten“ ab,
+// die Zähler-Seite liest sie über raw.githubusercontent.com (dort erlaubt, YouTube selbst lässt Browser nicht ran).
+// Mit dem Action-Token gilt ein hohes Abfrage-Limit, die Zähler-Seite fragt GitHub dadurch gar nicht mehr selbst.
+import { writeFileSync } from "node:fs";
+
+const REPO = process.env.GITHUB_REPOSITORY || "EyPommes/ey-pommes";
+const KANAL = "UCc7Qg5igb9DUmVESX8_kJ5w";
+const APPS = { "ey-pommes-spielesammlung.apk": "spielesammlung", "ey-pommes-adventskalender.apk": "adventskalender" };
+
+async function api(pfad) {
+	const r = await fetch(`https://api.github.com/repos/${REPO}/${pfad}`, {
+		headers: { Accept: "application/vnd.github+json", "User-Agent": "ey-pommes-zahlen", ...(process.env.GITHUB_TOKEN ? { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {}) },
+	});
+	if (!r.ok) throw new Error(`GitHub ${pfad}: HTTP ${r.status}`);
+	return r.json();
+}
+
+// Downloads: Die Release-Liste kam leer zurück → Tags holen, dann jedes Release einzeln (Fehler = Abbruch, keine halben Zahlen)
+const tags = (await api("tags?per_page=100")).map((t) => t.name).filter((n) => /^(spielesammlung|adventskalender)-v/.test(n));
+const downloads = { spielesammlung: { summe: 0, versionen: [] }, adventskalender: { summe: 0, versionen: [] } };
+for (const t of tags) {
+	const rel = await api(`releases/tags/${encodeURIComponent(t)}`);
+	for (const a of rel.assets) {
+		const app = APPS[a.name];
+		if (!app) continue;
+		downloads[app].summe += a.download_count;
+		downloads[app].versionen.push({ titel: rel.name || t, datum: rel.published_at, n: a.download_count });
+	}
+}
+for (const d of Object.values(downloads)) d.versionen.sort((a, b) => new Date(b.datum) - new Date(a.datum));
+
+// YouTube: öffentlicher Feed, neueste 15 Videos
+let youtube = null;
+try {
+	const r = await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${KANAL}`, { headers: { "User-Agent": "Mozilla/5.0 ey-pommes-zahlen" } });
+	if (!r.ok) throw new Error(`HTTP ${r.status}`);
+	const xml = await r.text();
+	if (!xml.includes("<feed")) throw new Error("kein Feed");
+	const ent = (s) => s.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
+	const videos = xml.split("<entry>").slice(1).map((e) => ({
+		titel: ent(e.match(/<title>([^<]*)<\/title>/)?.[1] ?? "?").replace(/\s*#Shorts\s*$/, ""),
+		id: e.match(/<yt:videoId>([^<]+)<\/yt:videoId>/)?.[1] ?? "",
+		aufrufe: Number(e.match(/<media:statistics views="(\d+)"/)?.[1] ?? 0),
+		likes: Number(e.match(/<media:starRating count="(\d+)"/)?.[1] ?? 0),
+	}));
+	youtube = { aufrufe: videos.reduce((s, v) => s + v.aufrufe, 0), likes: videos.reduce((s, v) => s + v.likes, 0), videos };
+} catch (e) {
+	console.error("YouTube nicht lesbar:", e.message); // Downloads trotzdem schreiben
+}
+
+const zahlen = { stand: new Date().toISOString(), downloads, youtube };
+writeFileSync(process.argv[2] || "zahlen.json", JSON.stringify(zahlen, null, 1));
+console.log(JSON.stringify({ downloads: Object.fromEntries(Object.entries(downloads).map(([k, v]) => [k, v.summe])), youtube: youtube?.aufrufe }));
