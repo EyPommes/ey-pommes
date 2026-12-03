@@ -117,7 +117,7 @@ ol{margin:0;padding-left:22px}li{margin:8px 0}em{font-style:normal;font-weight:8
 .umschalter{display:flex;gap:6px;background:var(--dunkel);border-radius:16px;padding:5px;margin:22px 0 0}
 .umschalter button{flex:1;border:0;border-radius:12px;padding:11px 6px;background:transparent;color:var(--grau);font:800 17px Nunito,sans-serif;cursor:pointer}
 .umschalter button[aria-selected="true"]{background:var(--creme);color:#2a1a05}
-body[data-geraet="android"] .teil[data-geraet="iphone"],body[data-geraet="iphone"] .teil[data-geraet="android"]{display:none}
+body[data-geraet]:not([data-geraet="android"]) .teil[data-geraet="android"],body[data-geraet]:not([data-geraet="iphone"]) .teil[data-geraet="iphone"],body[data-geraet]:not([data-geraet="windows"]) .teil[data-geraet="windows"]{display:none}
 .ios-hell{background:#f2f2f7;color:#1c1c1e;font-family:-apple-system,system-ui,sans-serif}
 .leiste-ios{display:flex;justify-content:space-around;align-items:center;border-radius:16px;padding:12px 8px}
 .ios-knopf{position:relative;width:40px;height:40px;display:flex;align-items:center;justify-content:center;color:#0a84ff;font-size:26px;border-radius:12px}.ios-knopf svg{width:26px;height:26px}
@@ -142,7 +142,7 @@ a.quer img{width:46px;height:46px;flex:none}a.quer span{flex:1;display:flex;flex
 <img class="symbol" src="symbol.png" alt="">
 <h1>Ey Pommes<span>Adventskalender</span></h1>
 <p class="klein">24 Türchen bis Heiligabend · Spiele, Geschichte, Rezepte · läuft ohne Internet</p>
-<a class="quer" href="../"><img src="../symbol.png" alt=""><span><small>Auch von Ey Pommes</small><b>Spielesammlung</b><small>12 Handyspiele · Android &amp; iPhone</small></span></a><a class="quer" href="../kork/"><img src="../kork/symbol.png" alt=""><span><small>Auch von Ey Pommes</small><b>Kork</b><small>Laser-Untersetzer-Vorlagen · Android &amp; iPhone</small></span></a>
+<a class="quer" href="../"><img src="../symbol.png" alt=""><span><small>Auch von Ey Pommes</small><b>Spielesammlung</b><small>12 Handyspiele · Android &amp; iPhone</small></span></a><a class="quer" href="../kork/"><img src="../kork/symbol.png" alt=""><span><small>Auch von Ey Pommes</small><b>Kork</b><small>Laser-Untersetzer-Vorlagen · Handy &amp; Windows</small></span></a>
 <div class="umschalter" role="tablist"><button role="tab" data-zu="android">🤖 Android</button><button role="tab" data-zu="iphone">🍎 iPhone</button></div>
 <section class="teil" data-geraet="android">
 <a class="laden" href="https://github.com/EyPommes/ey-pommes/releases/download/adventskalender-v1.0-d978ef8c/ey-pommes-adventskalender.apk" download>🍟 App herunterladen</a>
@@ -235,7 +235,8 @@ a.quer img{width:46px;height:46px;flex:none}a.quer span{flex:1;display:flex;flex
 </ol></div>
 <div class="zettel"><h2>Gut zu wissen</h2><p style="margin:0">Einmal mit Internet öffnen, danach läuft er auch offline. Jeden Tag geht ein neues Türchen auf, nach dem Datum auf dem Handy. Geöffnete Türchen liegen in Safari: Wer dort die Website-Daten löscht, fängt wieder von vorn an.</p></div>
 </section>
+
 <p class="klein" style="margin-top:22px">Kostenlos, ohne Werbung, sammelt keine Daten.</p>
 </main>
-<script>(()=>{const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),wahl=(g)=>{document.body.dataset.geraet=g;document.querySelectorAll(".umschalter button").forEach((b)=>b.setAttribute("aria-selected",b.dataset.zu===g))};document.querySelectorAll(".umschalter button").forEach((b)=>b.onclick=()=>wahl(b.dataset.zu));wahl(location.hash==="#iphone"||ios&&location.hash!=="#android"?"iphone":"android")})()</script>
+<script>(()=>{const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),wahl=(g)=>{document.body.dataset.geraet=g;document.querySelectorAll(".umschalter button").forEach((b)=>b.setAttribute("aria-selected",b.dataset.zu===g))};document.querySelectorAll(".umschalter button").forEach((b)=>b.onclick=()=>wahl(b.dataset.zu));const win=!!document.querySelector('[data-zu="windows"]')&&/Windows NT/.test(navigator.userAgent)&&!navigator.maxTouchPoints,h=location.hash.slice(1);wahl(["android","iphone","windows"].includes(h)&&document.querySelector('[data-zu="'+h+'"]')?h:ios?"iphone":win?"windows":"android")})()</script>
 </body></html>

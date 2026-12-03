@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Ey Pommes Kork – Laser-Untersetzer-App für Android und iPhone</title>
+<title>Ey Pommes Kork – Laser-Untersetzer-App für Android, iPhone und Windows</title>
 <meta name="description" content="Grafik oder Zufallsmotiv in eine lasertaugliche Vorlage für 90-mm-Kork-Untersetzer verwandeln. Antippen, herunterladen, installieren.">
 <meta property="og:title" content="Ey Pommes Kork 🍟🔥">
-<meta property="og:description" content="Kork-Untersetzer-Vorlagen für den Laser: fast 300 Motive, SVG/PNG für LightBurn. Kostenlos, ohne Werbung, offline.">
+<meta property="og:description" content="Kork-Untersetzer-Vorlagen für den Laser: fast 300 Motive, SVG/PNG für LightBurn. Für Android, iPhone und Windows. Kostenlos, ohne Werbung, offline.">
 <meta property="og:image" content="https://eypommes.github.io/ey-pommes/kork/vorschau.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://eypommes.github.io/ey-pommes/kork/"><meta property="og:type" content="website">
@@ -117,7 +117,7 @@ ol{margin:0;padding-left:22px}li{margin:8px 0}em{font-style:normal;font-weight:8
 .umschalter{display:flex;gap:6px;background:var(--dunkel);border-radius:16px;padding:5px;margin:22px 0 0}
 .umschalter button{flex:1;border:0;border-radius:12px;padding:11px 6px;background:transparent;color:var(--grau);font:800 17px Nunito,sans-serif;cursor:pointer}
 .umschalter button[aria-selected="true"]{background:var(--creme);color:#2a1a05}
-body[data-geraet="android"] .teil[data-geraet="iphone"],body[data-geraet="iphone"] .teil[data-geraet="android"]{display:none}
+body[data-geraet]:not([data-geraet="android"]) .teil[data-geraet="android"],body[data-geraet]:not([data-geraet="iphone"]) .teil[data-geraet="iphone"],body[data-geraet]:not([data-geraet="windows"]) .teil[data-geraet="windows"]{display:none}
 .ios-hell{background:#f2f2f7;color:#1c1c1e;font-family:-apple-system,system-ui,sans-serif}
 .leiste-ios{display:flex;justify-content:space-around;align-items:center;border-radius:16px;padding:12px 8px}
 .ios-knopf{position:relative;width:40px;height:40px;display:flex;align-items:center;justify-content:center;color:#0a84ff;font-size:26px;border-radius:12px}.ios-knopf svg{width:26px;height:26px}
@@ -143,7 +143,7 @@ a.quer img{width:46px;height:46px;flex:none}a.quer span{flex:1;display:flex;flex
 <h1>Ey Pommes<span>Kork</span></h1>
 <p class="klein">Vorlagen für 90-mm-Kork-Untersetzer · 15 Motivarten zum Würfeln · SVG/PNG für LightBurn · läuft ohne Internet</p>
 <a class="quer" href="../"><img src="../symbol.png" alt=""><span><small>Auch von Ey Pommes</small><b>Spielesammlung</b><small>12 Handyspiele · Android &amp; iPhone</small></span></a><a class="quer" href="../adventskalender/"><img src="../adventskalender/symbol.png" alt=""><span><small>Auch von Ey Pommes</small><b>Adventskalender</b><small>24 Türchen · Android &amp; iPhone</small></span></a>
-<div class="umschalter" role="tablist"><button role="tab" data-zu="android">🤖 Android</button><button role="tab" data-zu="iphone">🍎 iPhone</button></div>
+<div class="umschalter" role="tablist"><button role="tab" data-zu="android">🤖 Android</button><button role="tab" data-zu="iphone">🍎 iPhone</button><button role="tab" data-zu="windows">💻 Windows</button></div>
 <section class="teil" data-geraet="android">
 <a class="laden" href="https://github.com/EyPommes/ey-pommes/releases/download/kork-v1.0-79fc8180/ey-pommes-kork.apk" download>🍟 App herunterladen</a>
 <p class="klein">Version 1.0 · 10,2 MB · Android 8 oder neuer</p>
@@ -235,7 +235,17 @@ a.quer img{width:46px;height:46px;flex:none}a.quer span{flex:1;display:flex;flex
 </ol></div>
 <div class="zettel"><h2>Gut zu wissen</h2><p style="margin:0">Einmal mit Internet öffnen (lädt rund 11 MB Motive), danach läuft sie auch offline. Gespeicherte Vorlagen landen in der Dateien-App unter Downloads. Deine Laser-Einstellungen liegen in Safari: Wer dort die Website-Daten löscht, muss sie neu eintragen.</p></div>
 </section>
+<section class="teil" data-geraet="windows">
+<a class="laden" href="https://github.com/EyPommes/ey-pommes/releases/download/kork-windows-v1.2-40072b07/ey-pommes-kork-windows.exe" download>🍟 Für Windows herunterladen</a>
+<p class="klein">Version 1.2 · 54 MB · Windows 10 oder 11 · keine Installation</p>
+<div class="zettel"><h2>So startest du es</h2><ol>
+<li>Auf <em>Für Windows herunterladen</em> klicken. Falls der Browser fragt: <em>Behalten</em>.</li>
+<li>Die Datei <b>ey-pommes-kork-windows.exe</b> am besten in einen eigenen Ordner legen und doppelklicken.</li>
+<li>Windows warnt beim ersten Start („Der Computer wurde durch Windows geschützt“): auf <em>Weitere Informationen</em> und dann <em>Trotzdem ausführen</em> klicken. Das kommt, weil die Datei nicht signiert ist.</li>
+</ol></div>
+<div class="zettel"><h2>Gut zu wissen</h2><p style="margin:0">Läuft ohne Internet, alle Motive sind schon drin. Gewürfelte Motive landen im Ordner Kork-Motive in deinem Benutzerordner. Die Einstellungen liegen neben der EXE – für ein Update einfach die alte Datei durch die neue ersetzen.</p></div>
+</section>
 <p class="klein" style="margin-top:22px">Kostenlos, ohne Werbung, sammelt keine Daten.</p>
 </main>
-<script>(()=>{const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),wahl=(g)=>{document.body.dataset.geraet=g;document.querySelectorAll(".umschalter button").forEach((b)=>b.setAttribute("aria-selected",b.dataset.zu===g))};document.querySelectorAll(".umschalter button").forEach((b)=>b.onclick=()=>wahl(b.dataset.zu));wahl(location.hash==="#iphone"||ios&&location.hash!=="#android"?"iphone":"android")})()</script>
+<script>(()=>{const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),wahl=(g)=>{document.body.dataset.geraet=g;document.querySelectorAll(".umschalter button").forEach((b)=>b.setAttribute("aria-selected",b.dataset.zu===g))};document.querySelectorAll(".umschalter button").forEach((b)=>b.onclick=()=>wahl(b.dataset.zu));const win=!!document.querySelector('[data-zu="windows"]')&&/Windows NT/.test(navigator.userAgent)&&!navigator.maxTouchPoints,h=location.hash.slice(1);wahl(["android","iphone","windows"].includes(h)&&document.querySelector('[data-zu="'+h+'"]')?h:ios?"iphone":win?"windows":"android")})()</script>
 </body></html>
