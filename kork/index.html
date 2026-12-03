@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ey Pommes Kork – Laser-Untersetzer-App für Android und iPhone</title>
+<meta name="description" content="Grafik oder Zufallsmotiv in eine lasertaugliche Vorlage für 90-mm-Kork-Untersetzer verwandeln. Antippen, herunterladen, installieren.">
+<meta property="og:title" content="Ey Pommes Kork 🍟🔥">
+<meta property="og:description" content="Kork-Untersetzer-Vorlagen für den Laser: fast 300 Motive, SVG/PNG für LightBurn. Kostenlos, ohne Werbung, offline.">
+<meta property="og:image" content="https://eypommes.github.io/ey-pommes/kork/vorschau.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://eypommes.github.io/ey-pommes/kork/"><meta property="og:type" content="website">
+<meta name="theme-color" content="#2b1d14"><link rel="icon" href="symbol.png">
+<style>/* latin-ext */
+@font-face {
+  font-family: 'Lilita One';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/LilitaOne-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Lilita One';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/LilitaOne-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(../fonts/Nunito-600-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(../fonts/Nunito-600-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(../fonts/Nunito-800-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(../fonts/Nunito-800-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root{--nacht:#2b1d14;--creme:#fff3d9;--senf:#f5b45a;--rot:#e9802e;--dunkel:#1c1410;--hinweis:#3b2a1e;--rand:#5e4431;--grau:#d6c3ab;--schatten:#a8621c}
+*{box-sizing:border-box}body{margin:0;background:var(--nacht);color:var(--creme);font:600 17px/1.5 Nunito,system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.markise{height:22px;background:repeating-linear-gradient(90deg,var(--rot) 0 34px,var(--creme) 34px 68px)}
+main{max-width:520px;margin:0 auto;padding:28px 20px 40px;text-align:center}
+img.symbol{width:132px;height:132px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.45))}
+h1{font:400 30px/1.1 'Lilita One',sans-serif;margin:18px 0 0}h1 span{display:block;color:var(--senf);font-size:44px}
+.klein{color:var(--grau);font-size:15px;margin:10px 0 0}
+a.laden{display:block;margin:26px 0 8px;padding:18px;border-radius:18px;background:var(--senf);color:#2a1a05;font:400 26px 'Lilita One',sans-serif;text-decoration:none;box-shadow:0 6px 0 var(--schatten)}
+a.laden:active{transform:translateY(4px);box-shadow:0 2px 0 var(--schatten)}
+.zettel{background:var(--creme);color:#3a2a14;border-radius:18px;padding:18px 20px;text-align:left;margin-top:26px}
+.zettel h2{font:400 22px 'Lilita One',sans-serif;margin:0 0 6px;color:var(--rot)}
+ol{margin:0;padding-left:22px}li{margin:8px 0}em{font-style:normal;font-weight:800;background:#f3dfb4;border-radius:6px;padding:0 5px}
+.hinweis{background:var(--hinweis);border:2px solid var(--rand);border-radius:14px;padding:12px 14px;text-align:left;font-size:15px;margin-top:16px}
+.bild{background:#262a2e;color:#f2f2f2;border-radius:20px 20px 12px 12px;padding:16px 14px 10px;margin:12px 0 4px;font-family:system-ui,sans-serif;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.bild .titel{display:block;font-size:20px;font-weight:600;margin:0 0 12px 6px}
+.apps{display:flex;justify-content:space-between;gap:4px}
+.app{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 2px;border-radius:14px;text-align:center}
+.app i{display:block;width:46px;height:46px;border-radius:14px;background:#4a5056}
+.app small{font-size:12px;line-height:1.2;color:#cfd3d6;min-height:2.4em}
+.app.wahl{background:#43494f;outline:3px solid var(--senf)}
+.app.wahl small{color:#fff}
+.robo{background:#1f7aa0!important;display:flex!important;align-items:center;justify-content:center;background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px)!important;background-size:8px 8px!important}
+.robo svg{width:34px;height:34px}
+.knoepfe{display:flex;align-items:center;justify-content:space-around;margin-top:12px;font-size:18px;font-weight:600}
+.knoepfe>span{padding:8px 12px;border-radius:12px;position:relative}
+.knoepfe .tipp{outline:3px solid var(--senf)}
+.trenn{width:1px;height:22px;background:#666;padding:0!important}
+.zahl{position:absolute;top:-10px;right:-8px;width:24px;height:24px;border-radius:50%;background:var(--senf);color:#2a1a05;font:800 14px/24px Nunito,sans-serif;text-align:center;box-shadow:0 2px 4px rgba(0,0,0,.4)}
+.dialog{border-radius:20px;padding:18px 18px 12px}
+.dialog p{margin:0 0 6px;font-size:15px;line-height:1.45;color:#d6d9dc}.dialog p b{color:#fff}
+.gross-t{display:block;font-size:21px;font-weight:500;line-height:1.25;margin-bottom:10px}
+.link,.blau{color:#8ab4f8}.knoepfe.rechts{justify-content:flex-end;gap:6px;font-size:16px}
+.kopf{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:18px}.kopf img{width:34px;height:34px;border-radius:50%}
+.chrome{display:inline-block;flex:none;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle,#4285f4 0 27%,#fff 28% 36%,transparent 37%),conic-gradient(from -30deg,#ea4335 0 120deg,#fbbc04 0 240deg,#34a853 0)}
+.liste{background:#1f2225;border-radius:16px;padding:2px 12px}
+.zeile{position:relative;display:flex;align-items:center;gap:12px;padding:11px 2px;border-bottom:1px solid #34383c;font-size:16px}.zeile:last-child{border:0}
+.zeile i{display:block;width:34px;height:34px;border-radius:50%;background:#4a5056}.zeile>span:nth-child(2){flex:1}
+.zeile.wahl{outline:3px solid var(--senf);border-radius:12px;border-color:transparent}
+.schalter{width:44px;height:24px;border-radius:12px;background:#5b6066;position:relative;flex:none}.schalter::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .2s}
+.schalter.an{background:#3e7bf6}.schalter.an::after{left:23px}
+.mitte{text-align:center}.mitte .gross-t{margin-top:6px}
+.schild{display:inline-block;width:44px;height:44px}.schild svg{width:100%;height:100%}
+.knoepfe.senk{flex-direction:column;gap:8px;align-items:stretch;font-size:16px}
+.voll{background:#8ab4f8;color:#0b2a5c;border-radius:20px!important}
+.leiste{display:flex;align-items:center;gap:12px;border-radius:14px;padding:14px}
+.leiste .datei{flex:none;width:36px;height:36px}.leiste .datei svg{width:100%;height:100%}
+.leiste .text{flex:1;display:flex;flex-direction:column;line-height:1.3;min-width:0}.leiste .text b{font-weight:600;font-size:15px}.leiste .text small{color:#b9bec3;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.leiste .tipp{position:relative;padding:8px 12px;border-radius:12px;font-weight:600;outline:3px solid var(--senf)}
+.suche{background:#3a3f44;border-radius:22px;padding:8px 14px;margin:0 0 14px;font-size:15px;color:#e8eaed}
+.tipp-text{margin:8px 0 0;font-size:15px;color:#6b5434}
+.umschalter{display:flex;gap:6px;background:var(--dunkel);border-radius:16px;padding:5px;margin:22px 0 0}
+.umschalter button{flex:1;border:0;border-radius:12px;padding:11px 6px;background:transparent;color:var(--grau);font:800 17px Nunito,sans-serif;cursor:pointer}
+.umschalter button[aria-selected="true"]{background:var(--creme);color:#2a1a05}
+body[data-geraet="android"] .teil[data-geraet="iphone"],body[data-geraet="iphone"] .teil[data-geraet="android"]{display:none}
+.ios-hell{background:#f2f2f7;color:#1c1c1e;font-family:-apple-system,system-ui,sans-serif}
+.leiste-ios{display:flex;justify-content:space-around;align-items:center;border-radius:16px;padding:12px 8px}
+.ios-knopf{position:relative;width:40px;height:40px;display:flex;align-items:center;justify-content:center;color:#0a84ff;font-size:26px;border-radius:12px}.ios-knopf svg{width:26px;height:26px}
+.ios-knopf.tipp{outline:3px solid var(--senf)}
+.ios-liste{background:#fff;border-radius:12px;padding:0 14px}
+.ios-zeile{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 2px;border-bottom:1px solid #e5e5ea;font-size:16px}.ios-zeile:last-child{border:0}
+.ios-zeile.wahl{outline:3px solid var(--senf);border-radius:10px;border-color:transparent;padding-left:8px;padding-right:8px}
+.ios-sym{width:24px;text-align:center;font-size:18px;color:#1c1c1e}.ios-sym svg{width:24px;height:24px}
+.ios-kopf{display:flex;justify-content:space-between;align-items:center;gap:4px;margin:0 0 12px;font-size:14px;white-space:nowrap}.ios-kopf>b{flex:1;min-width:0;text-align:center;overflow:hidden;text-overflow:ellipsis;font-size:13px}.ios-kopf>span{flex:none}
+.blau-ios{color:#0a84ff;position:relative;padding:4px 6px;border-radius:10px}.blau-ios.tipp{outline:3px solid var(--senf)}
+.ios-icon{width:52px;height:52px;border-radius:12px}.ios-zeile>span:nth-child(2){flex:1;display:flex;flex-direction:column;line-height:1.3}.ios-zeile small{color:#8e8e93;font-size:13px}
+.schalter.gruen{background:#34c759}
+.homescreen{background:linear-gradient(#3a5a8c,#7a4a8c);padding:18px 14px}
+.hs-raster{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;justify-items:center}
+.hs-raster i{display:block;width:56px;height:56px;border-radius:14px;background:rgba(255,255,255,.28)}
+.hs-neu{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px}.hs-neu img{width:56px;height:56px;border-radius:14px;outline:3px solid var(--senf);outline-offset:3px}.hs-neu small{color:#fff;font-size:12px;white-space:nowrap}
+a.quer{display:flex;align-items:center;gap:12px;margin-top:18px;padding:10px 14px;border-radius:18px;background:var(--hinweis);border:2px solid var(--rand);color:var(--creme);text-decoration:none;text-align:left}
+a.quer img{width:46px;height:46px;flex:none}a.quer span{flex:1;display:flex;flex-direction:column;line-height:1.3}a.quer b{font:400 19px 'Lilita One',sans-serif}a.quer small{color:var(--grau);font-size:14px}a.quer::after{content:"›";font-size:30px;color:var(--senf)}
+</style></head><body>
+<div class="markise"></div>
+<main>
+<img class="symbol" src="symbol.png" alt="">
+<h1>Ey Pommes<span>Kork</span></h1>
+<p class="klein">Vorlagen für 90-mm-Kork-Untersetzer · 15 Motivarten zum Würfeln · SVG/PNG für LightBurn · läuft ohne Internet</p>
+<a class="quer" href="../"><img src="../symbol.png" alt=""><span><small>Auch von Ey Pommes</small><b>Spielesammlung</b><small>12 Handyspiele · Android &amp; iPhone</small></span></a><a class="quer" href="../adventskalender/"><img src="../adventskalender/symbol.png" alt=""><span><small>Auch von Ey Pommes</small><b>Adventskalender</b><small>24 Türchen · Android &amp; iPhone</small></span></a>
+<div class="umschalter" role="tablist"><button role="tab" data-zu="android">🤖 Android</button><button role="tab" data-zu="iphone">🍎 iPhone</button></div>
+<section class="teil" data-geraet="android">
+<a class="laden" href="https://github.com/EyPommes/ey-pommes/releases/download/kork-v1.0-79fc8180/ey-pommes-kork.apk" download>🍟 App herunterladen</a>
+<p class="klein">Version 1.0 · 10,2 MB · Android 8 oder neuer</p>
+<div class="hinweis">Kommst du aus WhatsApp? Wenn der Download nicht startet: oben rechts auf <b>⋮</b> → <b>Im Browser öffnen</b>.</div>
+<div class="zettel"><h2>So installierst du sie</h2><ol>
+<li>Auf <em>App herunterladen</em> tippen.</li>
+<li>Chrome warnt, die Datei könnte schädlich sein: <em>Trotzdem herunterladen</em> tippen.
+<div class="bild dialog" role="img" aria-label="Chrome-Fenster „Die Datei könnte schädlich sein“, markiert ist „Trotzdem herunterladen“">
+<b class="gross-t">Die Datei könnte schädlich sein</b>
+<p>Möchtest du <b>ey-pommes-kork.apk</b> (10,20 MB) trotzdem herunterladen?</p>
+<div class="knoepfe rechts"><span class="blau">Abbrechen</span><span class="blau tipp">Trotzdem herunterladen<span class="zahl">✓</span></span></div>
+</div></li>
+<li>Wenn der Download fertig ist: unten auf <em>Öffnen</em> tippen (oder die Datei in den Downloads antippen).
+<div class="bild leiste" role="img" aria-label="Hinweis unten in Chrome: Download abgeschlossen, markiert ist „Öffnen“">
+<span class="datei"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H6z" fill="#8ab4f8"/><path d="M14 2v5h5" fill="#5a86d6"/><path d="M12 10v7m-3-3 3 3 3-3" stroke="#0b2a5c" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<span class="text"><b>Download abgeschlossen</b><small>ey-pommes-kork.apk · 10,20 MB</small></span>
+<span class="blau tipp">Öffnen<span class="zahl">✓</span></span>
+</div></li>
+<li>Erscheint <em>Öffnen mit</em>: das Android-Symbol <em>Paketinstallation</em> wählen und <em>Nur diesmal</em> tippen.
+<div class="bild" role="img" aria-label="Fenster „Öffnen mit“: Paketinstallation ist markiert, darunter wird „Nur diesmal“ getippt">
+<b class="titel">Öffnen mit</b>
+<div class="apps"><span class="app"><i></i><small>…</small></span><span class="app"><i></i><small>…</small></span><span class="app wahl"><i class="robo"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 34a16 16 0 0 1 32 0z" fill="#fff"/><path d="M14 16l-4-6M34 16l4-6" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="18" cy="27" r="2.6" fill="#2a8cb0"/><circle cx="30" cy="27" r="2.6" fill="#2a8cb0"/></svg></i><small>Paket&shy;installation</small><span class="zahl">1</span></span><span class="app"><i></i><small>…</small></span></div>
+<div class="knoepfe"><span class="tipp">Nur diesmal<span class="zahl">2</span></span><span class="trenn"></span><span>Immer</span></div>
+</div></li>
+<li>Nur beim ersten Mal: Chrome darf noch keine Apps installieren. Auf <em>Einstellungen</em> tippen.
+<div class="bild dialog" role="img" aria-label="Hinweis von Chrome: unbekannte Apps können zurzeit nicht installiert werden, markiert ist „Einstellungen“">
+<div class="kopf"><span class="chrome"></span><b>Chrome</b></div>
+<p>Aus Sicherheitsgründen kannst du auf deinem Smartphone zurzeit keine unbekannten Apps aus dieser Quelle installieren. Das kannst du in den Einstellungen ändern.</p>
+<div class="knoepfe"><span>Abbrechen</span><span class="trenn"></span><span class="tipp">Einstellungen<span class="zahl">✓</span></span></div>
+</div></li>
+<li>In der Liste <em>Unbekannte Apps installieren</em> den Schalter bei <em>Chrome</em> einschalten. Dann mit der Zurück-Taste zurückgehen.
+<div class="bild" role="img" aria-label="Einstellung „Unbekannte Apps installieren“: der Schalter bei Chrome ist eingeschaltet">
+<b class="titel">‹ &nbsp;Unbekannte Apps installieren</b>
+<div class="liste"><div class="zeile"><i></i><span>…</span><span class="schalter"></span></div>
+<div class="zeile wahl"><span class="chrome"></span><span><b>Chrome</b></span><span class="schalter an"></span><span class="zahl">✓</span></div>
+<div class="zeile"><i></i><span>…</span><span class="schalter"></span></div></div>
+</div></li>
+<li>Jetzt erscheint wieder das Fenster <em>Ey Pommes Kork</em>: auf <em>Installieren</em> tippen.
+<div class="bild dialog" role="img" aria-label="Installationsfenster „Ey Pommes Kork“, markiert ist „Installieren“">
+<div class="kopf"><img src="symbol.png" alt=""><b>Ey Pommes Kork</b></div>
+<p>Möchtest du diese App installieren?</p>
+<div class="knoepfe"><span>Abbrechen</span><span class="trenn"></span><span class="tipp">Installieren<span class="zahl">✓</span></span></div>
+</div></li>
+<li>Falls Google Play Protect anbietet, die App zu prüfen: einfach <em>App scannen</em> tippen. Danach geht es mit <em>Installieren</em> weiter.
+<div class="bild dialog mitte" role="img" aria-label="Fenster von Google Play Protect: App scannen?, markiert ist „App scannen“">
+<span class="schild"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 8 10v12c0 10.5 6.8 19.3 16 22 9.2-2.7 16-11.5 16-22V10z" fill="#34a853"/><path d="m16 24 6 6 11-12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<b class="gross-t">App scannen?</b>
+<p>Play Protect empfiehlt, diese App vor der Installation zu prüfen.</p>
+<div class="knoepfe senk"><span class="voll tipp">App scannen<span class="zahl">✓</span></span><span class="blau">Ohne Scannen installieren</span></div>
+</div></li>
+<li>Fertig! Zur Sicherheit die Erlaubnis aus Schritt 6 wieder abschalten: <em>Einstellungen</em> öffnen, oben in die Suche <em>Unbekannte Apps</em> eingeben und <em>Unbekannte Apps installieren</em> antippen. Dort den Schalter bei <em>Chrome</em> wieder ausschalten.
+<p class="tipp-text">Ohne Suche: <em>Einstellungen</em> → <em>Apps</em> → oben rechts <em>⋮</em> → <em>Spezieller Zugriff</em> → <em>Unbekannte Apps installieren</em>. Für ein späteres Update schaltest du den Schalter einfach wieder kurz ein.</p>
+<div class="bild" role="img" aria-label="Einstellung „Unbekannte Apps installieren“: der Schalter bei Chrome ist wieder ausgeschaltet">
+<div class="suche">🔍 Unbekannte Apps</div>
+<b class="titel">‹ &nbsp;Unbekannte Apps installieren</b>
+<div class="liste"><div class="zeile"><i></i><span>…</span><span class="schalter"></span></div>
+<div class="zeile wahl"><span class="chrome"></span><span><b>Chrome</b></span><span class="schalter"></span><span class="zahl">✓</span></div>
+<div class="zeile"><i></i><span>…</span><span class="schalter"></span></div></div>
+</div></li>
+</ol></div>
+<div class="zettel"><h2>Update</h2><p style="margin:0">Einfach die neue Version über diese Seite laden und installieren. Gespeicherte Vorlagen liegen in Dokumente › Ey Pommes › Kork und bleiben erhalten.</p></div>
+</section>
+<section class="teil" data-geraet="iphone">
+<a class="laden" href="app/">🍟 Kork-App öffnen</a>
+<p class="klein">Web-App für iPhone und iPad · kein App Store nötig · läuft danach offline</p>
+<div class="hinweis">Kommst du aus WhatsApp? Erst oben rechts auf <b>⋯</b> → <b>In Safari öffnen</b>. Das Hinzufügen klappt nur in Safari.</div>
+<div class="zettel"><h2>So kommt sie auf den Home-Bildschirm</h2><ol>
+<li>Oben auf <em>Kork-App öffnen</em> tippen. Die App öffnet sich in Safari.</li>
+<li>Unten auf <em>Teilen</em> tippen (Quadrat mit Pfeil nach oben). Bei neueren iPhones erst unten rechts auf <em>⋯</em>, dann auf <em>Teilen</em>.
+<div class="bild ios-hell leiste-ios" role="img" aria-label="Safari-Leiste unten, markiert ist der Teilen-Knopf">
+<span class="ios-knopf">‹</span><span class="ios-knopf">›</span><span class="ios-knopf tipp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 11v9h14v-9" fill="none" stroke="#0a84ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="zahl">✓</span></span><span class="ios-knopf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16l-7-4-7 4z" fill="none" stroke="#0a84ff" stroke-width="2" stroke-linejoin="round"/></svg></span><span class="ios-knopf">⧉</span>
+</div></li>
+<li>Im Menü nach unten wischen und <em>Zum Home-Bildschirm</em> antippen.
+<div class="bild ios-hell" role="img" aria-label="Teilen-Menü von Safari, markiert ist „Zum Home-Bildschirm“">
+<div class="ios-liste"><div class="ios-zeile"><span>Kopieren</span><span class="ios-sym">⧉</span></div><div class="ios-zeile"><span>Zur Leseliste hinzufügen</span><span class="ios-sym">◎</span></div>
+<div class="ios-zeile wahl"><span>Zum Home-Bildschirm</span><span class="ios-sym"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="#1c1c1e" stroke-width="2"/><path d="M12 8v8M8 12h8" stroke="#1c1c1e" stroke-width="2" stroke-linecap="round"/></svg></span><span class="zahl">✓</span></div>
+<div class="ios-zeile"><span>Lesezeichen hinzufügen</span><span class="ios-sym">▢</span></div></div>
+</div></li>
+<li>Oben rechts auf <em>Hinzufügen</em> tippen. Falls der Schalter <em>Als Web-App öffnen</em> da ist, bleibt er an.
+<div class="bild ios-hell" role="img" aria-label="Fenster „Zum Home-Bildschirm“ mit Symbol und Namen Kork, markiert ist „Hinzufügen“">
+<div class="ios-kopf"><span class="blau-ios">Abbrechen</span><b>Zum Home-Bildschirm</b><span class="blau-ios tipp"><b>Hinzufügen</b><span class="zahl">✓</span></span></div>
+<div class="ios-liste"><div class="ios-zeile"><img src="app/apple-touch-icon.png" alt="" class="ios-icon"><span><b>Kork</b><small>eypommes.github.io</small></span></div>
+<div class="ios-zeile"><span>Als Web-App öffnen</span><span class="schalter an gruen"></span></div></div>
+</div></li>
+<li>Fertig! Das Symbol liegt jetzt auf dem Home-Bildschirm. Antippen, und die Kork-App startet im Vollbild.
+<div class="bild homescreen" role="img" aria-label="Home-Bildschirm mit dem neuen Symbol Kork">
+<div class="hs-raster"><i></i><i></i><i></i><i></i><i></i><span class="hs-neu"><img src="app/apple-touch-icon.png" alt=""><small>Kork</small><span class="zahl">✓</span></span><i></i><i></i></div>
+</div></li>
+</ol></div>
+<div class="zettel"><h2>Gut zu wissen</h2><p style="margin:0">Einmal mit Internet öffnen (lädt rund 11 MB Motive), danach läuft sie auch offline. Gespeicherte Vorlagen landen in der Dateien-App unter Downloads. Deine Laser-Einstellungen liegen in Safari: Wer dort die Website-Daten löscht, muss sie neu eintragen.</p></div>
+</section>
+<p class="klein" style="margin-top:22px">Kostenlos, ohne Werbung, sammelt keine Daten.</p>
+</main>
+<script>(()=>{const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),wahl=(g)=>{document.body.dataset.geraet=g;document.querySelectorAll(".umschalter button").forEach((b)=>b.setAttribute("aria-selected",b.dataset.zu===g))};document.querySelectorAll(".umschalter button").forEach((b)=>b.onclick=()=>wahl(b.dataset.zu));wahl(location.hash==="#iphone"||ios&&location.hash!=="#android"?"iphone":"android")})()</script>
+</body></html>

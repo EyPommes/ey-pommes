@@ -6,7 +6,7 @@ import { writeFileSync } from "node:fs";
 
 const REPO = process.env.GITHUB_REPOSITORY || "EyPommes/ey-pommes";
 const KANAL = "UCc7Qg5igb9DUmVESX8_kJ5w";
-const APPS = { "ey-pommes-spielesammlung.apk": "spielesammlung", "ey-pommes-adventskalender.apk": "adventskalender" };
+const APPS = { "ey-pommes-spielesammlung.apk": "spielesammlung", "ey-pommes-adventskalender.apk": "adventskalender", "ey-pommes-kork.apk": "kork" };
 
 async function api(pfad) {
 	const r = await fetch(`https://api.github.com/repos/${REPO}/${pfad}`, {
@@ -17,8 +17,8 @@ async function api(pfad) {
 }
 
 // Downloads: Die Release-Liste kam leer zurück → Tags holen, dann jedes Release einzeln (Fehler = Abbruch, keine halben Zahlen)
-const tags = (await api("tags?per_page=100")).map((t) => t.name).filter((n) => /^(spielesammlung|adventskalender)-v/.test(n));
-const downloads = { spielesammlung: { summe: 0, versionen: [] }, adventskalender: { summe: 0, versionen: [] } };
+const tags = (await api("tags?per_page=100")).map((t) => t.name).filter((n) => /^(spielesammlung|adventskalender|kork)-v/.test(n));
+const downloads = { spielesammlung: { summe: 0, versionen: [] }, adventskalender: { summe: 0, versionen: [] }, kork: { summe: 0, versionen: [] } };
 for (const t of tags) {
 	const rel = await api(`releases/tags/${encodeURIComponent(t)}`);
 	for (const a of rel.assets) {
