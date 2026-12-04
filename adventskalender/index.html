@@ -114,6 +114,7 @@ ol{margin:0;padding-left:22px}li{margin:8px 0}em{font-style:normal;font-weight:8
 .leiste .tipp{position:relative;padding:8px 12px;border-radius:12px;font-weight:600;outline:3px solid var(--senf)}
 .suche{background:#3a3f44;border-radius:22px;padding:8px 14px;margin:0 0 14px;font-size:15px;color:#e8eaed}
 .tipp-text{margin:8px 0 0;font-size:15px;color:#6b5434}
+.details{position:relative;display:flex;justify-content:space-between;align-items:center;margin:10px 0 12px;padding:10px 14px;border-radius:12px;background:#33383d;font-size:16px;font-weight:600;text-align:left}.details .pfeil{font-size:20px;line-height:1}.details.tipp{outline:3px solid var(--senf)}
 .umschalter{display:flex;gap:6px;background:var(--dunkel);border-radius:16px;padding:5px;margin:22px 0 0}
 .umschalter button{flex:1;border:0;border-radius:12px;padding:11px 6px;background:transparent;color:var(--grau);font:800 17px Nunito,sans-serif;cursor:pointer}
 .umschalter button[aria-selected="true"]{background:var(--creme);color:#2a1a05}
@@ -195,6 +196,14 @@ a.quer img{width:46px;height:46px;flex:none}a.quer span{flex:1;display:flex;flex
 <div class="kopf"><img src="symbol.png" alt=""><b>Ey Pommes Advent</b></div>
 <p>Möchtest du diese App installieren?</p>
 <div class="knoepfe"><span>Abbrechen</span><span class="trenn"></span><span class="tipp">Installieren<span class="zahl">✓</span></span></div>
+</div></li>
+<li>Blockiert Google Play Protect die App („Unsichere App blockiert“)? Dann auf <em>Weitere Details</em> tippen und darunter auf <em>Trotzdem installieren</em>. Die Warnung kommt nur, weil die App nicht aus dem Play Store stammt.
+<div class="bild dialog mitte" role="img" aria-label="Fenster von Google Play Protect „Unsichere App blockiert“: erst „Weitere Details“ aufklappen, dann „Trotzdem installieren“ tippen">
+<span class="schild"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 8 10v12c0 10.5 6.8 19.3 16 22 9.2-2.7 16-11.5 16-22V10z" fill="#e8710a"/><path d="M24 14v13" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/><circle cx="24" cy="34" r="2.8" fill="#fff"/></svg></span>
+<b class="gross-t">Unsichere App blockiert</b>
+<p>Play Protect kennt den Entwickler dieser App nicht. Apps von unbekannten Entwicklern können manchmal unsicher sein.</p>
+<div class="details tipp"><span>Weitere Details</span><span class="pfeil">⌄</span><span class="zahl">1</span></div>
+<div class="knoepfe senk"><span class="voll">OK</span><span class="blau tipp">Trotzdem installieren<span class="zahl">2</span></span></div>
 </div></li>
 <li>Falls Google Play Protect anbietet, die App zu prüfen: einfach <em>App scannen</em> tippen. Danach geht es mit <em>Installieren</em> weiter.
 <div class="bild dialog mitte" role="img" aria-label="Fenster von Google Play Protect: App scannen?, markiert ist „App scannen“">

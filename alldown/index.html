@@ -102,8 +102,47 @@ a.quer img{width:46px;height:46px;flex:none}a.quer span{flex:1;display:flex;flex
 .fuss{text-align:center;margin-top:28px}
 .hinweis{background:var(--hinweis);border:2px solid var(--rand);border-radius:14px;padding:12px 14px;font-size:15px;margin-top:16px;display:none}body.handy .hinweis{display:block}
 a.laden.zwei{background:var(--hinweis);color:var(--senf);border:3px solid var(--senf);box-shadow:0 6px 0 #000a;margin-top:14px}a.laden.zwei:active{box-shadow:0 2px 0 #000a}
-.knoepfe{display:flex;flex-direction:column;align-items:flex-start}body.handy .knoepfe{flex-direction:column-reverse}
-@media (max-width:900px){.knoepfe{align-items:center}}
+.laden-paar{display:flex;flex-direction:column;align-items:flex-start}body.handy .laden-paar{flex-direction:column-reverse}
+@media (max-width:900px){.laden-paar{align-items:center}}
+.bild{background:#262a2e;color:#f2f2f2;border-radius:20px 20px 12px 12px;padding:16px 14px 10px;margin:12px 0 4px;font-family:system-ui,sans-serif;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.bild .titel{display:block;font-size:20px;font-weight:600;margin:0 0 12px 6px}
+.apps{display:flex;justify-content:space-between;gap:4px}
+.app{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 2px;border-radius:14px;text-align:center}
+.app i{display:block;width:46px;height:46px;border-radius:14px;background:#4a5056}
+.app small{font-size:12px;line-height:1.2;color:#cfd3d6;min-height:2.4em}
+.app.wahl{background:#43494f;outline:3px solid var(--senf)}
+.app.wahl small{color:#fff}
+.robo{background:#1f7aa0!important;display:flex!important;align-items:center;justify-content:center;background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px)!important;background-size:8px 8px!important}
+.robo svg{width:34px;height:34px}
+.knoepfe{display:flex;align-items:center;justify-content:space-around;margin-top:12px;font-size:18px;font-weight:600}
+.knoepfe>span{padding:8px 12px;border-radius:12px;position:relative}
+.knoepfe .tipp{outline:3px solid var(--senf)}
+.trenn{width:1px;height:22px;background:#666;padding:0!important}
+.zahl{position:absolute;top:-10px;right:-8px;width:24px;height:24px;border-radius:50%;background:var(--senf);color:#2a1a05;font:800 14px/24px Nunito,sans-serif;text-align:center;box-shadow:0 2px 4px rgba(0,0,0,.4)}
+.dialog{border-radius:20px;padding:18px 18px 12px}
+.dialog p{margin:0 0 6px;font-size:15px;line-height:1.45;color:#d6d9dc}.dialog p b{color:#fff}
+.gross-t{display:block;font-size:21px;font-weight:500;line-height:1.25;margin-bottom:10px}
+.link,.blau{color:#8ab4f8}.knoepfe.rechts{justify-content:flex-end;gap:6px;font-size:16px}
+.kopf{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:18px}.kopf img{width:34px;height:34px;border-radius:50%}
+.chrome{display:inline-block;flex:none;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle,#4285f4 0 27%,#fff 28% 36%,transparent 37%),conic-gradient(from -30deg,#ea4335 0 120deg,#fbbc04 0 240deg,#34a853 0)}
+.liste{background:#1f2225;border-radius:16px;padding:2px 12px}
+.zeile{position:relative;display:flex;align-items:center;gap:12px;padding:11px 2px;border-bottom:1px solid #34383c;font-size:16px}.zeile:last-child{border:0}
+.zeile i{display:block;width:34px;height:34px;border-radius:50%;background:#4a5056}.zeile>span:nth-child(2){flex:1}
+.zeile.wahl{outline:3px solid var(--senf);border-radius:12px;border-color:transparent}
+.schalter{width:44px;height:24px;border-radius:12px;background:#5b6066;position:relative;flex:none}.schalter::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .2s}
+.schalter.an{background:#3e7bf6}.schalter.an::after{left:23px}
+.mitte{text-align:center}.mitte .gross-t{margin-top:6px}
+.schild{display:inline-block;width:44px;height:44px}.schild svg{width:100%;height:100%}
+.knoepfe.senk{flex-direction:column;gap:8px;align-items:stretch;font-size:16px}
+.voll{background:#8ab4f8;color:#0b2a5c;border-radius:20px!important}
+.leiste{display:flex;align-items:center;gap:12px;border-radius:14px;padding:14px}
+.leiste .datei{flex:none;width:36px;height:36px}.leiste .datei svg{width:100%;height:100%}
+.leiste .text{flex:1;display:flex;flex-direction:column;line-height:1.3;min-width:0}.leiste .text b{font-weight:600;font-size:15px}.leiste .text small{color:#b9bec3;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.leiste .tipp{position:relative;padding:8px 12px;border-radius:12px;font-weight:600;outline:3px solid var(--senf)}
+.suche{background:#3a3f44;border-radius:22px;padding:8px 14px;margin:0 0 14px;font-size:15px;color:#e8eaed}
+.tipp-text{margin:8px 0 0;font-size:15px;color:#6b5434}
+.details{position:relative;display:flex;justify-content:space-between;align-items:center;margin:10px 0 12px;padding:10px 14px;border-radius:12px;background:#33383d;font-size:16px;font-weight:600;text-align:left}.details .pfeil{font-size:20px;line-height:1}.details.tipp{outline:3px solid var(--senf)}
+#android ol{text-align:left}
 @media (max-width:1050px){.liste-k{grid-template-columns:repeat(2,minmax(0,1fr))}.held{gap:30px}}
 @media (max-width:900px){main{padding:28px 20px 40px}.held,.spalten,.quers{grid-template-columns:1fr}.liste-k{grid-template-columns:1fr}.held{text-align:center}.marke{justify-content:center}.marken{justify-content:center}a.video .vbild{width:140px}}
 </style></head><body>
@@ -113,7 +152,7 @@ a.laden.zwei{background:var(--hinweis);color:var(--senf);border:3px solid var(--
 <div>
 <div class="marke"><img class="symbol" src="symbol.png" alt=""><h1>Ey Pommes<span>Alldown</span></h1></div>
 <p class="unter">Videos von YouTube, Instagram und TikTok herunterladen – in bester Qualität oder als MP3, fertig fürs Handy und WhatsApp. Als portable EXE für Windows und als App für Android-Handys.</p>
-<div class="knoepfe"><div><a class="laden" href="https://github.com/EyPommes/ey-pommes/releases/download/alldown-windows-v1.1-3f08175c/ey-pommes-alldown-windows.exe" download>🍟 Für Windows herunterladen</a>
+<div class="laden-paar"><div><a class="laden" href="https://github.com/EyPommes/ey-pommes/releases/download/alldown-windows-v1.1-3f08175c/ey-pommes-alldown-windows.exe" download>🍟 Für Windows herunterladen</a>
 <p class="klein">Version 1.1 · 328 MB · Windows 10 oder 11 · keine Installation</p></div><div><a class="laden zwei" href="https://github.com/EyPommes/ey-pommes/releases/download/alldown-v1.0-e0feb416/ey-pommes-alldown.apk" download>📱 Für Android herunterladen</a>
 <p class="klein">Version 1.0 · 59 MB · Android 10 oder neuer</p></div></div>
 <div class="marken"><span>Kostenlos</span><span>Ohne Werbung</span><span>Keine Installation</span><span>YouTube · Instagram · TikTok</span><span>WhatsApp-tauglich</span><span>Windows & Android</span></div>
@@ -133,10 +172,70 @@ a.laden.zwei{background:var(--hinweis);color:var(--senf);border:3px solid var(--
 </div>
 <div class="spalte">
 <div class="videos"></div>
-<section class="zettel"><h2>Die Handy-App (Android)</h2><ol><li>Am Handy auf <em>Für Android herunterladen</em> tippen und die Datei öffnen.</li>
-<li>Android fragt, ob der Browser Apps installieren darf: <em>Einstellungen</em> → <em>Zulassen</em>, zurück und <em>Installieren</em>.</li>
-<li>In Instagram, TikTok oder YouTube auf <em>Teilen</em> tippen und <em>Alldown</em> wählen – oder den Link in die App einfügen.</li>
-</ol><p style="margin:10px 0 0">Die Videos landen unter <b>Download › Ey Pommes</b> und lassen sich direkt aus der App in WhatsApp teilen. Neue Versionen holt die App über „⟳ Updates“. Für iPhones gibt es Alldown leider nicht.</p></section>
+<section class="zettel" id="android"><h2>Handy-App installieren (Android)</h2><ol>
+<li>Auf <em>Für Android herunterladen</em> tippen.</li>
+<li>Chrome warnt, die Datei könnte schädlich sein: <em>Trotzdem herunterladen</em> tippen.
+<div class="bild dialog" role="img" aria-label="Chrome-Fenster „Die Datei könnte schädlich sein“, markiert ist „Trotzdem herunterladen“">
+<b class="gross-t">Die Datei könnte schädlich sein</b>
+<p>Möchtest du <b>ey-pommes-alldown.apk</b> (59,48 MB) trotzdem herunterladen?</p>
+<div class="knoepfe rechts"><span class="blau">Abbrechen</span><span class="blau tipp">Trotzdem herunterladen<span class="zahl">✓</span></span></div>
+</div></li>
+<li>Wenn der Download fertig ist: unten auf <em>Öffnen</em> tippen (oder die Datei in den Downloads antippen).
+<div class="bild leiste" role="img" aria-label="Hinweis unten in Chrome: Download abgeschlossen, markiert ist „Öffnen“">
+<span class="datei"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v15H6z" fill="#8ab4f8"/><path d="M14 2v5h5" fill="#5a86d6"/><path d="M12 10v7m-3-3 3 3 3-3" stroke="#0b2a5c" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<span class="text"><b>Download abgeschlossen</b><small>ey-pommes-alldown.apk · 59,48 MB</small></span>
+<span class="blau tipp">Öffnen<span class="zahl">✓</span></span>
+</div></li>
+<li>Erscheint <em>Öffnen mit</em>: das Android-Symbol <em>Paketinstallation</em> wählen und <em>Nur diesmal</em> tippen.
+<div class="bild" role="img" aria-label="Fenster „Öffnen mit“: Paketinstallation ist markiert, darunter wird „Nur diesmal“ getippt">
+<b class="titel">Öffnen mit</b>
+<div class="apps"><span class="app"><i></i><small>…</small></span><span class="app"><i></i><small>…</small></span><span class="app wahl"><i class="robo"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 34a16 16 0 0 1 32 0z" fill="#fff"/><path d="M14 16l-4-6M34 16l4-6" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="18" cy="27" r="2.6" fill="#2a8cb0"/><circle cx="30" cy="27" r="2.6" fill="#2a8cb0"/></svg></i><small>Paket&shy;installation</small><span class="zahl">1</span></span><span class="app"><i></i><small>…</small></span></div>
+<div class="knoepfe"><span class="tipp">Nur diesmal<span class="zahl">2</span></span><span class="trenn"></span><span>Immer</span></div>
+</div></li>
+<li>Nur beim ersten Mal: Chrome darf noch keine Apps installieren. Auf <em>Einstellungen</em> tippen.
+<div class="bild dialog" role="img" aria-label="Hinweis von Chrome: unbekannte Apps können zurzeit nicht installiert werden, markiert ist „Einstellungen“">
+<div class="kopf"><span class="chrome"></span><b>Chrome</b></div>
+<p>Aus Sicherheitsgründen kannst du auf deinem Smartphone zurzeit keine unbekannten Apps aus dieser Quelle installieren. Das kannst du in den Einstellungen ändern.</p>
+<div class="knoepfe"><span>Abbrechen</span><span class="trenn"></span><span class="tipp">Einstellungen<span class="zahl">✓</span></span></div>
+</div></li>
+<li>In der Liste <em>Unbekannte Apps installieren</em> den Schalter bei <em>Chrome</em> einschalten. Dann mit der Zurück-Taste zurückgehen.
+<div class="bild" role="img" aria-label="Einstellung „Unbekannte Apps installieren“: der Schalter bei Chrome ist eingeschaltet">
+<b class="titel">‹ &nbsp;Unbekannte Apps installieren</b>
+<div class="liste"><div class="zeile"><i></i><span>…</span><span class="schalter"></span></div>
+<div class="zeile wahl"><span class="chrome"></span><span><b>Chrome</b></span><span class="schalter an"></span><span class="zahl">✓</span></div>
+<div class="zeile"><i></i><span>…</span><span class="schalter"></span></div></div>
+</div></li>
+<li>Jetzt erscheint wieder das Fenster <em>Ey Pommes Alldown</em>: auf <em>Installieren</em> tippen.
+<div class="bild dialog" role="img" aria-label="Installationsfenster „Ey Pommes Alldown“, markiert ist „Installieren“">
+<div class="kopf"><img src="symbol.png" alt=""><b>Ey Pommes Alldown</b></div>
+<p>Möchtest du diese App installieren?</p>
+<div class="knoepfe"><span>Abbrechen</span><span class="trenn"></span><span class="tipp">Installieren<span class="zahl">✓</span></span></div>
+</div></li>
+<li>Blockiert Google Play Protect die App („Unsichere App blockiert“)? Dann auf <em>Weitere Details</em> tippen und darunter auf <em>Trotzdem installieren</em>. Die Warnung kommt nur, weil die App nicht aus dem Play Store stammt.
+<div class="bild dialog mitte" role="img" aria-label="Fenster von Google Play Protect „Unsichere App blockiert“: erst „Weitere Details“ aufklappen, dann „Trotzdem installieren“ tippen">
+<span class="schild"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 8 10v12c0 10.5 6.8 19.3 16 22 9.2-2.7 16-11.5 16-22V10z" fill="#e8710a"/><path d="M24 14v13" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/><circle cx="24" cy="34" r="2.8" fill="#fff"/></svg></span>
+<b class="gross-t">Unsichere App blockiert</b>
+<p>Play Protect kennt den Entwickler dieser App nicht. Apps von unbekannten Entwicklern können manchmal unsicher sein.</p>
+<div class="details tipp"><span>Weitere Details</span><span class="pfeil">⌄</span><span class="zahl">1</span></div>
+<div class="knoepfe senk"><span class="voll">OK</span><span class="blau tipp">Trotzdem installieren<span class="zahl">2</span></span></div>
+</div></li>
+<li>Falls Google Play Protect anbietet, die App zu prüfen: einfach <em>App scannen</em> tippen. Danach geht es mit <em>Installieren</em> weiter.
+<div class="bild dialog mitte" role="img" aria-label="Fenster von Google Play Protect: App scannen?, markiert ist „App scannen“">
+<span class="schild"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 8 10v12c0 10.5 6.8 19.3 16 22 9.2-2.7 16-11.5 16-22V10z" fill="#34a853"/><path d="m16 24 6 6 11-12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<b class="gross-t">App scannen?</b>
+<p>Play Protect empfiehlt, diese App vor der Installation zu prüfen.</p>
+<div class="knoepfe senk"><span class="voll tipp">App scannen<span class="zahl">✓</span></span><span class="blau">Ohne Scannen installieren</span></div>
+</div></li>
+<li>Fertig! Zur Sicherheit die Erlaubnis aus Schritt 6 wieder abschalten: <em>Einstellungen</em> öffnen, oben in die Suche <em>Unbekannte Apps</em> eingeben und <em>Unbekannte Apps installieren</em> antippen. Dort den Schalter bei <em>Chrome</em> wieder ausschalten.
+<p class="tipp-text">Ohne Suche: <em>Einstellungen</em> → <em>Apps</em> → oben rechts <em>⋮</em> → <em>Spezieller Zugriff</em> → <em>Unbekannte Apps installieren</em>. Für ein späteres Update schaltest du den Schalter einfach wieder kurz ein.</p>
+<div class="bild" role="img" aria-label="Einstellung „Unbekannte Apps installieren“: der Schalter bei Chrome ist wieder ausgeschaltet">
+<div class="suche">🔍 Unbekannte Apps</div>
+<b class="titel">‹ &nbsp;Unbekannte Apps installieren</b>
+<div class="liste"><div class="zeile"><i></i><span>…</span><span class="schalter"></span></div>
+<div class="zeile wahl"><span class="chrome"></span><span><b>Chrome</b></span><span class="schalter"></span><span class="zahl">✓</span></div>
+<div class="zeile"><i></i><span>…</span><span class="schalter"></span></div></div>
+</div></li>
+</ol><p class="tipp-text" style="margin-top:12px">Danach: in Instagram, TikTok oder YouTube auf <em>Teilen</em> tippen und <em>Alldown</em> wählen – oder den Link in die App einfügen. Die Videos landen unter <b>Download › Ey Pommes</b> und lassen sich direkt aus der App in WhatsApp teilen. Neue Versionen holt die App über „⟳ Updates“.</p></section>
 <section class="zettel neu"><h2>Was ist neu?</h2><div class="neu-inhalt"><b>Version 1.1</b> <small class="vdat">4. Dezember 2026</small><ul><li>Neu: Häkchen „Handy-kompatibel (WhatsApp)“ (Standard an). Videos werden so geladen, dass sie auf dem Handy und in WhatsApp laufen: MP4 mit H.264 und AAC-Ton.</li><li>Korrigiert: Instagram-Reels kamen oft als VP9-Video. Der PC spielte sie ab, WhatsApp meldete aber „Datei wird nicht unterstützt“. Jetzt wird die H.264-Fassung geladen.</li><li>Liefert eine Plattform nur andere Formate (z. B. AV1, VP9, Opus-Ton, 4K), wird die Datei nach dem Download automatisch umgewandelt, mit Fortschritt in Prozent in der Warteschlange. Wenn nur Ton oder Container nicht passen, wird nur umverpackt (geht in Sekunden).</li><li>Neu: Versionsnummer oben und Knopf „⟳ Updates“, um neue Versionen mit einem Klick zu holen (Einstellungen bleiben erhalten).</li><li>Neu: „📋 Was ist neu?“ zeigt die Änderungen jeder Version. Nach einem Update erscheint es einmal von selbst.</li></ul><details><summary>Ältere Versionen (1)</summary><b>Version 1.0</b> <small class="vdat">27. November 2026</small><ul><li>Erste Version: YouTube, Instagram und TikTok in einem Programm, mit Warteschlange, Vorschau mit Ton, Login über Browser-Cookies, MP3-Download und hellem/dunklem Design. Portable Einzel-EXE.</li></ul></details></div></section>
 </div>
 </div>
