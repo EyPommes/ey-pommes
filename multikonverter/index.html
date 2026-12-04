@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ey Pommes Multi Konverter – Video, Bild, Audio, PDF und 3D umwandeln (Windows)</title>
 <meta name="description" content="Neun Werkzeuge in einem Programm: Videos und Bilder umwandeln, zuschneiden und per KI hochskalieren, Hintergründe entfernen, Audio, PDF und 3D-Formen umwandeln. Portabel, kostenlos, offline.">
 <meta property="og:title" content="Ey Pommes Multi Konverter 🍟">
@@ -65,109 +65,75 @@
 }
 
 :root{--nacht:#2a1712;--creme:#fff3d9;--senf:#ff9d3c;--rot:#d9481a;--dunkel:#1b0f0b;--hinweis:#3d2219;--rand:#66392a;--grau:#e0c4b4;--schatten:#a8481c}
-*{box-sizing:border-box}body{margin:0;background:var(--nacht);color:var(--creme);font:600 17px/1.5 Nunito,system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+*{box-sizing:border-box}body{margin:0;background:var(--nacht);color:var(--creme);font:600 17px/1.5 Nunito,system-ui,sans-serif}
 .markise{height:22px;background:repeating-linear-gradient(90deg,var(--rot) 0 34px,var(--creme) 34px 68px)}
-main{max-width:520px;margin:0 auto;padding:28px 20px 40px;text-align:center}
-img.symbol{width:132px;height:132px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.45))}
-h1{font:400 30px/1.1 'Lilita One',sans-serif;margin:18px 0 0}h1 span{display:block;color:var(--senf);font-size:44px}
+main{max-width:1240px;margin:0 auto;padding:40px 32px 48px}
+.held{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:44px;align-items:center}
+.marke{display:flex;align-items:center;gap:20px}
+img.symbol{width:116px;height:116px;flex:none;filter:drop-shadow(0 8px 18px rgba(0,0,0,.45))}
+h1{font:400 32px/1.05 'Lilita One',sans-serif;margin:0}h1 span{display:block;color:var(--senf);font-size:clamp(38px,3.6vw,52px);white-space:nowrap}
+.unter{font-size:19px;color:var(--creme);margin:22px 0 0;line-height:1.45}
 .klein{color:var(--grau);font-size:15px;margin:10px 0 0}
-a.laden{display:block;margin:26px 0 8px;padding:18px;border-radius:18px;background:var(--senf);color:#2a1a05;font:400 26px 'Lilita One',sans-serif;text-decoration:none;box-shadow:0 6px 0 var(--schatten)}
-a.laden:active{transform:translateY(4px);box-shadow:0 2px 0 var(--schatten)}
-.zettel{background:var(--creme);color:#3a2a14;border-radius:18px;padding:18px 20px;text-align:left;margin-top:26px}
-.zettel h2{font:400 22px 'Lilita One',sans-serif;margin:0 0 6px;color:var(--rot)}
+a.laden{display:inline-block;margin:26px 0 4px;padding:16px 34px;border-radius:18px;background:var(--senf);color:#2a1a05;font:400 26px 'Lilita One',sans-serif;text-decoration:none;white-space:nowrap;box-shadow:0 6px 0 var(--schatten);transition:transform .1s}
+a.laden:hover{transform:translateY(-2px)}a.laden:active{transform:translateY(4px);box-shadow:0 2px 0 var(--schatten)}
+.marken{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.marken span{background:var(--hinweis);border:1px solid var(--rand);border-radius:999px;padding:3px 12px;font-size:14px;color:var(--grau)}
+img.schirm{width:100%;display:block;border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.5);border:3px solid var(--rand)}
+.zettel{background:var(--creme);color:#3a2a14;border-radius:18px;padding:22px 26px;text-align:left}
+.zettel h2{font:400 24px 'Lilita One',sans-serif;margin:0 0 10px;color:var(--rot)}
+.kann{margin-top:44px}
+.liste-k{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 26px}
+.liste-k li{display:flex;gap:12px;align-items:flex-start}.liste-k b{display:block}.liste-k small{display:block;color:#6b5434;font-size:15px;line-height:1.35}
+.liste-k .ic{flex:none;width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:22px}
+.spalten{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;margin-top:26px;align-items:start}
+.spalte{display:flex;flex-direction:column;gap:26px}
 ol{margin:0;padding-left:22px}li{margin:8px 0}em{font-style:normal;font-weight:800;background:#f3dfb4;border-radius:6px;padding:0 5px}
-.hinweis{background:var(--hinweis);border:2px solid var(--rand);border-radius:14px;padding:12px 14px;text-align:left;font-size:15px;margin-top:16px}
-.bild{background:#262a2e;color:#f2f2f2;border-radius:20px 20px 12px 12px;padding:16px 14px 10px;margin:12px 0 4px;font-family:system-ui,sans-serif;box-shadow:0 4px 12px rgba(0,0,0,.25)}
-.bild .titel{display:block;font-size:20px;font-weight:600;margin:0 0 12px 6px}
-.apps{display:flex;justify-content:space-between;gap:4px}
-.app{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 2px;border-radius:14px;text-align:center}
-.app i{display:block;width:46px;height:46px;border-radius:14px;background:#4a5056}
-.app small{font-size:12px;line-height:1.2;color:#cfd3d6;min-height:2.4em}
-.app.wahl{background:#43494f;outline:3px solid var(--senf)}
-.app.wahl small{color:#fff}
-.robo{background:#1f7aa0!important;display:flex!important;align-items:center;justify-content:center;background-image:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px)!important;background-size:8px 8px!important}
-.robo svg{width:34px;height:34px}
-.knoepfe{display:flex;align-items:center;justify-content:space-around;margin-top:12px;font-size:18px;font-weight:600}
-.knoepfe>span{padding:8px 12px;border-radius:12px;position:relative}
-.knoepfe .tipp{outline:3px solid var(--senf)}
-.trenn{width:1px;height:22px;background:#666;padding:0!important}
-.zahl{position:absolute;top:-10px;right:-8px;width:24px;height:24px;border-radius:50%;background:var(--senf);color:#2a1a05;font:800 14px/24px Nunito,sans-serif;text-align:center;box-shadow:0 2px 4px rgba(0,0,0,.4)}
-.dialog{border-radius:20px;padding:18px 18px 12px}
-.dialog p{margin:0 0 6px;font-size:15px;line-height:1.45;color:#d6d9dc}.dialog p b{color:#fff}
-.gross-t{display:block;font-size:21px;font-weight:500;line-height:1.25;margin-bottom:10px}
-.link,.blau{color:#8ab4f8}.knoepfe.rechts{justify-content:flex-end;gap:6px;font-size:16px}
-.kopf{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:18px}.kopf img{width:34px;height:34px;border-radius:50%}
-.chrome{display:inline-block;flex:none;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle,#4285f4 0 27%,#fff 28% 36%,transparent 37%),conic-gradient(from -30deg,#ea4335 0 120deg,#fbbc04 0 240deg,#34a853 0)}
-.liste{background:#1f2225;border-radius:16px;padding:2px 12px}
-.zeile{position:relative;display:flex;align-items:center;gap:12px;padding:11px 2px;border-bottom:1px solid #34383c;font-size:16px}.zeile:last-child{border:0}
-.zeile i{display:block;width:34px;height:34px;border-radius:50%;background:#4a5056}.zeile>span:nth-child(2){flex:1}
-.zeile.wahl{outline:3px solid var(--senf);border-radius:12px;border-color:transparent}
-.schalter{width:44px;height:24px;border-radius:12px;background:#5b6066;position:relative;flex:none}.schalter::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .2s}
-.schalter.an{background:#3e7bf6}.schalter.an::after{left:23px}
-.mitte{text-align:center}.mitte .gross-t{margin-top:6px}
-.schild{display:inline-block;width:44px;height:44px}.schild svg{width:100%;height:100%}
-.knoepfe.senk{flex-direction:column;gap:8px;align-items:stretch;font-size:16px}
-.voll{background:#8ab4f8;color:#0b2a5c;border-radius:20px!important}
-.leiste{display:flex;align-items:center;gap:12px;border-radius:14px;padding:14px}
-.leiste .datei{flex:none;width:36px;height:36px}.leiste .datei svg{width:100%;height:100%}
-.leiste .text{flex:1;display:flex;flex-direction:column;line-height:1.3;min-width:0}.leiste .text b{font-weight:600;font-size:15px}.leiste .text small{color:#b9bec3;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.leiste .tipp{position:relative;padding:8px 12px;border-radius:12px;font-weight:600;outline:3px solid var(--senf)}
-.suche{background:#3a3f44;border-radius:22px;padding:8px 14px;margin:0 0 14px;font-size:15px;color:#e8eaed}
-.tipp-text{margin:8px 0 0;font-size:15px;color:#6b5434}
-.umschalter{display:flex;gap:6px;background:var(--dunkel);border-radius:16px;padding:5px;margin:22px 0 0}
-.umschalter button{flex:1;border:0;border-radius:12px;padding:11px 6px;background:transparent;color:var(--grau);font:800 17px Nunito,sans-serif;cursor:pointer}
-.umschalter button[aria-selected="true"]{background:var(--creme);color:#2a1a05}
-body[data-geraet]:not([data-geraet="android"]) .teil[data-geraet="android"],body[data-geraet]:not([data-geraet="iphone"]) .teil[data-geraet="iphone"],body[data-geraet]:not([data-geraet="windows"]) .teil[data-geraet="windows"]{display:none}
-.ios-hell{background:#f2f2f7;color:#1c1c1e;font-family:-apple-system,system-ui,sans-serif}
-.leiste-ios{display:flex;justify-content:space-around;align-items:center;border-radius:16px;padding:12px 8px}
-.ios-knopf{position:relative;width:40px;height:40px;display:flex;align-items:center;justify-content:center;color:#0a84ff;font-size:26px;border-radius:12px}.ios-knopf svg{width:26px;height:26px}
-.ios-knopf.tipp{outline:3px solid var(--senf)}
-.ios-liste{background:#fff;border-radius:12px;padding:0 14px}
-.ios-zeile{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 2px;border-bottom:1px solid #e5e5ea;font-size:16px}.ios-zeile:last-child{border:0}
-.ios-zeile.wahl{outline:3px solid var(--senf);border-radius:10px;border-color:transparent;padding-left:8px;padding-right:8px}
-.ios-sym{width:24px;text-align:center;font-size:18px;color:#1c1c1e}.ios-sym svg{width:24px;height:24px}
-.ios-kopf{display:flex;justify-content:space-between;align-items:center;gap:4px;margin:0 0 12px;font-size:14px;white-space:nowrap}.ios-kopf>b{flex:1;min-width:0;text-align:center;overflow:hidden;text-overflow:ellipsis;font-size:13px}.ios-kopf>span{flex:none}
-.blau-ios{color:#0a84ff;position:relative;padding:4px 6px;border-radius:10px}.blau-ios.tipp{outline:3px solid var(--senf)}
-.ios-icon{width:52px;height:52px;border-radius:12px}.ios-zeile>span:nth-child(2){flex:1;display:flex;flex-direction:column;line-height:1.3}.ios-zeile small{color:#8e8e93;font-size:13px}
-.schalter.gruen{background:#34c759}
-.homescreen{background:linear-gradient(#3a5a8c,#7a4a8c);padding:18px 14px}
-.hs-raster{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;justify-items:center}
-.hs-raster i{display:block;width:56px;height:56px;border-radius:14px;background:rgba(255,255,255,.28)}
-.hs-neu{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px}.hs-neu img{width:56px;height:56px;border-radius:14px;outline:3px solid var(--senf);outline-offset:3px}.hs-neu small{color:#fff;font-size:12px;white-space:nowrap}
-a.quer{display:flex;align-items:center;gap:12px;margin-top:18px;padding:10px 14px;border-radius:18px;background:var(--hinweis);border:2px solid var(--rand);color:var(--creme);text-decoration:none;text-align:left}
-a.video{display:flex;align-items:center;gap:14px;margin:18px 0 4px;padding:10px;border-radius:18px;background:var(--hinweis);border:2px solid var(--rand);color:var(--creme);text-decoration:none;text-align:left}
-a.video .vbild{position:relative;flex:none;width:150px;aspect-ratio:16/9;border-radius:10px;overflow:hidden}a.video .vbild img{width:100%;height:100%;object-fit:cover;display:block}
+.videos{display:grid;gap:14px}
+a.video{display:flex;align-items:center;gap:16px;padding:10px;border-radius:18px;background:var(--hinweis);border:2px solid var(--rand);color:var(--creme);text-decoration:none;text-align:left}
+a.video:hover,a.quer:hover{border-color:var(--senf)}
+a.video .vbild{position:relative;flex:none;width:180px;aspect-ratio:16/9;border-radius:10px;overflow:hidden}a.video .vbild img{width:100%;height:100%;object-fit:cover;display:block}
 a.video .vbild i{position:absolute;left:50%;top:50%;width:46px;height:32px;margin:-16px 0 0 -23px;border-radius:9px;background:#e62117}a.video .vbild i::after{content:"";position:absolute;left:18px;top:9px;border:7px solid transparent;border-left:12px solid #fff;border-right:0}
 a.video .vbild small{position:absolute;right:4px;bottom:4px;background:rgba(0,0,0,.8);color:#fff;font-size:11px;padding:0 4px;border-radius:4px}
-a.video>span:last-child{display:flex;flex-direction:column;line-height:1.3}a.video b{font:400 19px 'Lilita One',sans-serif;color:var(--senf)}a.video>span>small{color:var(--grau);font-size:14px}
-.hinweis.handy{display:none}body.handy .hinweis.handy{display:block}
-.liste-k{list-style:none;padding:0;margin:0}.liste-k li{display:flex;gap:12px;align-items:flex-start;margin:10px 0}.liste-k b{display:block}.liste-k small{display:block;color:#6b5434;font-size:15px;line-height:1.35}.liste-k .ic{flex:none;width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px}
-img.schirm{width:100%;border-radius:12px;margin-top:6px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+a.video>span:last-child{display:flex;flex-direction:column;line-height:1.3}a.video b{font:400 20px 'Lilita One',sans-serif;color:var(--senf)}a.video>span>small{color:var(--grau);font-size:14px}
+.neu ul{margin:4px 0 14px;padding-left:22px}.neu li{margin:4px 0;line-height:1.4}.neu .vdat{color:#6b5434;margin-left:6px}.neu summary{cursor:pointer;font-weight:800;color:var(--rot);margin:2px 0 10px}
+.neu-inhalt{max-height:460px;overflow:auto;padding-right:6px}
+.quers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:34px}
+a.quer{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:18px;background:var(--hinweis);border:2px solid var(--rand);color:var(--creme);text-decoration:none;text-align:left}
 a.quer img{width:46px;height:46px;flex:none}a.quer span{flex:1;display:flex;flex-direction:column;line-height:1.3}a.quer b{font:400 19px 'Lilita One',sans-serif}a.quer small{color:var(--grau);font-size:14px}a.quer::after{content:"›";font-size:30px;color:var(--senf)}
+.fuss{text-align:center;margin-top:28px}
+.hinweis{background:var(--hinweis);border:2px solid var(--rand);border-radius:14px;padding:12px 14px;font-size:15px;margin-top:16px;display:none}body.handy .hinweis{display:block}
+@media (max-width:1050px){.liste-k{grid-template-columns:repeat(2,minmax(0,1fr))}.held{gap:30px}}
+@media (max-width:900px){main{padding:28px 20px 40px}.held,.spalten,.quers{grid-template-columns:1fr}.liste-k{grid-template-columns:1fr}.held{text-align:center}.marke{justify-content:center}.marken{justify-content:center}a.video .vbild{width:140px}}
 </style></head><body>
 <div class="markise"></div>
 <main>
-<img class="symbol" src="symbol.png" alt="">
-<h1>Ey Pommes<span>Multi Konverter</span></h1>
-<p class="klein">9 Werkzeuge in einem Programm · Video, Bild, Audio, PDF, 3D · Deutsch &amp; English · läuft ohne Internet</p>
-
-
-
-
-<section class="teil">
-<a class="laden" href="https://github.com/EyPommes/ey-pommes/releases/download/multikonverter-windows-v1.5.1-46706c9e/ey-pommes-multikonverter-windows.exe" download>🍟 Für Windows herunterladen</a>
-<p class="klein">Version 1.5.1 · 1093 MB · Windows 10 oder 11 · keine Installation</p>
-<a class="video" href="https://youtu.be/TiuSmB_7uo4" target="_blank" rel="noopener"><span class="vbild"><img src="tutorial.jpg" alt=""><i></i><small>4:17</small></span><span><b>▶ Tutorial ansehen</b><small>So funktioniert's – Schritt für Schritt (YouTube, 4 Min.)</small></span></a><a class="video" href="https://youtube.com/shorts/XY5waYHR_7g" target="_blank" rel="noopener"><span class="vbild"><img src="short-updates.jpg" alt=""><i></i><small>0:38</small></span><span><b>▶ Neu: Updates per Klick</b><small>So holst du dir neue Versionen mit einem Knopf (YouTube Short, 38 Sek.)</small></span></a><div class="hinweis handy">Du bist am Handy? Der Multi Konverter läuft nur auf Windows-PCs. Schick dir den Link am besten selbst und öffne ihn am PC.</div><div class="zettel"><h2>Das kann er</h2><ul class="liste-k"><li><span class="ic" style="background:#e8f1ff">🎬</span><span><b>Video umwandeln</b><small>MP4, MKV, WebM … so klein wie möglich, ohne sichtbaren Verlust (Qualität wird gemessen).</small></span></li><li><span class="ic" style="background:#fff0e0">✨</span><span><b>Video hochskalieren</b><small>Alte, kleine Videos per KI auf Full HD, 1440p oder 4K – auf deiner Grafikkarte.</small></span></li><li><span class="ic" style="background:#e6f6e9">🖼️</span><span><b>Bilder umwandeln</b><small>JPG, WebP, AVIF, HEIC, PNG, ICO … mit Qualitätsautomatik und Vorher/Nachher-Vergleich.</small></span></li><li><span class="ic" style="background:#e8eaf6">📐</span><span><b>Bilder zuschneiden</b><small>Auf 16:9, 1:1, 10 × 15, Instagram & Co. bringen – beschneiden oder mit Rand anpassen, ohne KI.</small></span></li><li><span class="ic" style="background:#fde6ee">🔍</span><span><b>Bilder hochskalieren</b><small>Kleine Bilder per KI groß und scharf, bis 8K.</small></span></li><li><span class="ic" style="background:#e0f2f1">✂️</span><span><b>Freistellen</b><small>Hintergrund per KI entfernen (auch Haare) – durchsichtig oder in einer Wunschfarbe.</small></span></li><li><span class="ic" style="background:#e6efff">🎵</span><span><b>Audio umwandeln</b><small>MP3, Opus, FLAC, M4A … auch Ton aus Videos. Mit Tag-Editor, Cover und Umbenennen.</small></span></li><li><span class="ic" style="background:#ffe8e3">📄</span><span><b>PDF umwandeln & erstellen</b><small>Zu Word, Excel, PowerPoint, E-Book, Bildern – gescannte Seiten per Texterkennung. Oder aus Bildern und Word-Dokumenten eine PDF machen.</small></span></li><li><span class="ic" style="background:#efe8ff">🧊</span><span><b>Formen & 3D</b><small>CDR, SVG, STL, DXF … ansehen und umwandeln, aus Zeichnungen 3D-Modelle machen.</small></span></li></ul>
-<img class="schirm" src="programm.jpg" alt="Bildschirmfoto: Tab Video umwandeln, zwei Videos von 13,2 auf 3,7 MB verkleinert"></div>
-<div class="zettel"><h2>So startest du es</h2><ol>
+<section class="held">
+<div>
+<div class="marke"><img class="symbol" src="symbol.png" alt=""><h1>Ey Pommes<span>Multi Konverter</span></h1></div>
+<p class="unter">Videos, Bilder, Musik, PDFs und 3D-Formen umwandeln – mit KI-Hochskalieren und Freistellen. Neun Werkzeuge in einer portablen EXE.</p>
+<a class="laden" href="https://github.com/EyPommes/ey-pommes/releases/download/multikonverter-windows-v1.5.2-e49e3085/ey-pommes-multikonverter-windows.exe" download>🍟 Für Windows herunterladen</a>
+<p class="klein">Version 1.5.2 · 1093 MB · Windows 10 oder 11 · keine Installation</p>
+<div class="marken"><span>Kostenlos</span><span>Ohne Werbung</span><span>Läuft offline</span><span>Deutsch &amp; English</span><span>NVIDIA · AMD · Intel</span></div>
+<div class="hinweis">Du bist am Handy? Der Multi Konverter läuft nur auf Windows-PCs. Schick dir den Link am besten selbst und öffne ihn am PC.</div>
+</div>
+<div><img class="schirm" src="programm.jpg" alt="Bildschirmfoto: Tab Video umwandeln, zwei Videos von 13,2 auf 3,7 MB verkleinert"></div>
+</section>
+<section class="zettel kann"><h2>Das kann er</h2><ul class="liste-k"><li><span class="ic" style="background:#e8f1ff">🎬</span><span><b>Video umwandeln</b><small>MP4, MKV, WebM … so klein wie möglich, ohne sichtbaren Verlust (Qualität wird gemessen).</small></span></li><li><span class="ic" style="background:#fff0e0">✨</span><span><b>Video hochskalieren</b><small>Alte, kleine Videos per KI auf Full HD, 1440p oder 4K – auf deiner Grafikkarte.</small></span></li><li><span class="ic" style="background:#e6f6e9">🖼️</span><span><b>Bilder umwandeln</b><small>JPG, WebP, AVIF, HEIC, PNG, ICO … mit Qualitätsautomatik und Vorher/Nachher-Vergleich.</small></span></li><li><span class="ic" style="background:#e8eaf6">📐</span><span><b>Bilder zuschneiden</b><small>Auf 16:9, 1:1, 10 × 15, Instagram & Co. bringen – beschneiden oder mit Rand anpassen, ohne KI.</small></span></li><li><span class="ic" style="background:#fde6ee">🔍</span><span><b>Bilder hochskalieren</b><small>Kleine Bilder per KI groß und scharf, bis 8K.</small></span></li><li><span class="ic" style="background:#e0f2f1">✂️</span><span><b>Freistellen</b><small>Hintergrund per KI entfernen (auch Haare) – durchsichtig oder in einer Wunschfarbe.</small></span></li><li><span class="ic" style="background:#e6efff">🎵</span><span><b>Audio umwandeln</b><small>MP3, Opus, FLAC, M4A … auch Ton aus Videos. Mit Tag-Editor, Cover und Umbenennen.</small></span></li><li><span class="ic" style="background:#ffe8e3">📄</span><span><b>PDF umwandeln & erstellen</b><small>Zu Word, Excel, PowerPoint, E-Book, Bildern – gescannte Seiten per Texterkennung. Oder aus Bildern und Word-Dokumenten eine PDF machen.</small></span></li><li><span class="ic" style="background:#efe8ff">🧊</span><span><b>Formen & 3D</b><small>CDR, SVG, STL, DXF … ansehen und umwandeln, aus Zeichnungen 3D-Modelle machen.</small></span></li></ul></section>
+<div class="spalten">
+<div class="spalte">
+<section class="zettel"><h2>So startest du es</h2><ol>
 <li>Auf <em>Für Windows herunterladen</em> klicken. Falls der Browser fragt: <em>Behalten</em>.</li>
 <li>Die Datei <b>ey-pommes-multikonverter-windows.exe</b> am besten in einen eigenen Ordner legen und doppelklicken.</li>
 <li>Windows warnt beim ersten Start („Der Computer wurde durch Windows geschützt“): auf <em>Weitere Informationen</em> und dann <em>Trotzdem ausführen</em> klicken. Das kommt, weil die Datei nicht signiert ist.</li>
-</ol></div>
-<div class="zettel"><h2>Gut zu wissen</h2><p style="margin:0">Läuft ohne Internet, alles bleibt auf deinem PC. Beim ersten Start packt er sich aus (rund 1,5 GB, mit Prozentanzeige) in einen versteckten Ordner neben der EXE – darum am besten in einen eigenen Ordner legen. Die KI-Funktionen nutzen deine Grafikkarte (NVIDIA, AMD oder Intel). Oben rechts stellst du Dunkel und Deutsch/English ein. Neue Versionen holst du oben rechts mit „⟳ Updates“ – oder du ersetzt die alte EXE durch die neue, die Einstellungen bleiben.</p></div>
-</section>
-<a class="quer" href="../kork/"><img src="../kork/symbol.png" alt=""><span><small>Auch von Ey Pommes</small><b>Kork</b><small>Laser-Untersetzer-Vorlagen · Handy &amp; Windows</small></span></a><a class="quer" href="../"><img src="../symbol.png" alt=""><span><small>Auch von Ey Pommes</small><b>Spielesammlung</b><small>12 Handyspiele · Android &amp; iPhone</small></span></a><a class="quer" href="../adventskalender/"><img src="../adventskalender/symbol.png" alt=""><span><small>Auch von Ey Pommes</small><b>Adventskalender</b><small>24 Türchen · Android &amp; iPhone</small></span></a>
-<p class="klein" style="margin-top:22px">Kostenlos, ohne Werbung, sammelt keine Daten.</p>
+</ol></section>
+<section class="zettel"><h2>Gut zu wissen</h2><p style="margin:0">Läuft ohne Internet, alles bleibt auf deinem PC. Beim ersten Start packt er sich aus (rund 1,5 GB, mit Prozentanzeige) in einen versteckten Ordner neben der EXE – darum am besten in einen eigenen Ordner legen. Die KI-Funktionen nutzen deine Grafikkarte (NVIDIA, AMD oder Intel). Oben rechts stellst du Dunkel und Deutsch/English ein. Neue Versionen holst du oben rechts mit „⟳ Updates“ – oder du ersetzt die alte EXE durch die neue, die Einstellungen bleiben.</p></section>
+</div>
+<div class="spalte">
+<div class="videos"><a class="video" href="https://youtu.be/TiuSmB_7uo4" target="_blank" rel="noopener"><span class="vbild"><img src="tutorial.jpg" alt=""><i></i><small>4:17</small></span><span><b>▶ Tutorial ansehen</b><small>So funktioniert's – Schritt für Schritt (YouTube, 4 Min.)</small></span></a><a class="video" href="https://youtube.com/shorts/XY5waYHR_7g" target="_blank" rel="noopener"><span class="vbild"><img src="short-updates.jpg" alt=""><i></i><small>0:38</small></span><span><b>▶ Neu: Updates per Klick</b><small>So holst du dir neue Versionen mit einem Knopf (YouTube Short, 38 Sek.)</small></span></a></div>
+<section class="zettel neu"><h2>Was ist neu?</h2><div class="neu-inhalt"><b>Version 1.5.2</b> <small class="vdat">4. Dezember 2026</small><ul><li>Korrigiert: Beim Einspielen eines Updates kam manchmal „Datei wird von einem anderen Prozess verwendet“. Jetzt wird gewartet, bis die alte Version ihre Dateien freigegeben hat.</li></ul><details><summary>Ältere Versionen (7)</summary><b>Version 1.5.1</b> <small class="vdat">4. Dezember 2026</small><ul><li>Neu: „Was ist neu?“ oben rechts – hier stehen die Änderungen jeder Version. Nach einem Update erscheint es einmal von selbst.</li><li>Korrigiert: Ist „Grafikkarte“ gewählt, rechnet die KI jetzt wirklich dort (Bilder hochskalieren, Video hochskalieren, Freistellen). Bisher wurde in seltenen Fällen still auf den viel langsameren Prozessor gewechselt.</li><li>Lässt sich die Grafikkarte nicht nutzen (z. B. Speicher von einem Spiel belegt), wird erst aufgeräumt und neu versucht – sonst erscheint eine Meldung mit dem Grund.</li></ul><b>Version 1.5</b> <small class="vdat">4. Dezember 2026</small><ul><li>Neuer Tab „Bilder zuschneiden“: Bilder auf 16:9, 1:1, 10 × 15, DIN A4, Instagram, Story, YouTube &amp; Co. bringen – beschneiden (Rahmen verschieben und verkleinern) oder anpassen mit Rand (unscharf, Farbe, durchsichtig), ohne KI.</li><li>PDF-Tab: „PDF erstellen“ – aus Bildern, Word-, Excel- und Textdateien eine PDF machen (alles in eine oder je Datei eine).</li><li>PDF-Tab: Vorschau des Ergebnisses (Word, Excel, E-Book …) direkt im Programm.</li><li>Bilder umwandeln: Lupe – ins Bild klicken, Original und Ergebnis an derselben Stelle vergrößert vergleichen (Mausrad bis 800 %).</li><li>Full HD und 4K: Fenster passt sich dem Bildschirm an, kurze Tab-Namen bei wenig Platz, schärfere Vorschaubilder auf 4K.</li></ul><b>Version 1.4</b> <small class="vdat">3. Dezember 2026</small><ul><li>Versionsnummer oben neben dem Namen und Knopf „⟳ Updates“: neue Versionen mit einem Klick holen.</li><li>Freistellen und Bilder hochskalieren: Knöpfe „Ordner zeigen“ und „Ergebnis öffnen“.</li></ul><b>Version 1.3</b> <small class="vdat">3. Dezember 2026</small><ul><li>Tab „Freistellen“: Hintergrund per KI entfernen – durchsichtig oder in einer Wunschfarbe, Kante härter/weicher.</li><li>Das Erweitern von Bildern per KI wurde wieder entfernt (zu viel Grafikspeicher, unsichere Ergebnisse).</li><li>Stabiler auf der Grafikkarte: vor jedem KI-Modell werden die anderen aus dem Grafikspeicher geräumt.</li></ul><b>Version 1.2</b> <small class="vdat">3. Dezember 2026</small><ul><li>Bilder per KI auf ein anderes Seitenverhältnis erweitern – mit einem besseren KI-Modell.</li></ul><b>Version 1.1</b> <small class="vdat">3. Dezember 2026</small><ul><li>Neuer Tab zum Bearbeiten: Hintergrund per KI entfernen und Bilder auf ein anderes Seitenverhältnis erweitern.</li></ul><b>Version 1.0</b> <small class="vdat">3. Dezember 2026</small><ul><li>Erste Version: Video umwandeln und per KI hochskalieren, Bilder umwandeln und per KI hochskalieren, Audio umwandeln mit Tag-Editor, PDF umwandeln mit Texterkennung, Formen &amp; 3D – Deutsch und Englisch, portabel, ohne Internet.</li></ul></details></div></section>
+</div>
+</div>
+<div class="quers"><a class="quer" href="../kork/"><img src="../kork/symbol.png" alt=""><span><small>Auch von Ey Pommes</small><b>Kork</b><small>Laser-Untersetzer-Vorlagen · Handy &amp; Windows</small></span></a><a class="quer" href="../"><img src="../symbol.png" alt=""><span><small>Auch von Ey Pommes</small><b>Spielesammlung</b><small>12 Handyspiele · Android &amp; iPhone</small></span></a><a class="quer" href="../adventskalender/"><img src="../adventskalender/symbol.png" alt=""><span><small>Auch von Ey Pommes</small><b>Adventskalender</b><small>24 Türchen · Android &amp; iPhone</small></span></a></div>
+<p class="klein fuss">Kostenlos, ohne Werbung, sammelt keine Daten.</p>
 </main>
 <script>if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))document.body.classList.add("handy")</script>
 </body></html>
