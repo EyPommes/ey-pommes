@@ -103,6 +103,18 @@ a.quer img{width:46px;height:46px;flex:none}a.quer span{flex:1;display:flex;flex
 .hinweis{background:var(--hinweis);border:2px solid var(--rand);border-radius:14px;padding:12px 14px;font-size:15px;margin-top:16px;display:none}body.handy .hinweis{display:block}
 @media (max-width:1050px){.liste-k{grid-template-columns:repeat(2,minmax(0,1fr))}.held{gap:30px}}
 @media (max-width:900px){main{padding:28px 20px 40px}.held,.spalten,.quers{grid-template-columns:1fr}.liste-k{grid-template-columns:1fr}.held{text-align:center}.marke{justify-content:center}.marken{justify-content:center}a.video .vbild{width:140px}}
+/* Handy hochkant: nichts darf breiter als der Bildschirm werden (Knöpfe und Namen brechen um, Abstände kleiner) */
+@media (max-width:560px){main{padding:20px 14px 32px}.markise{height:16px}
+.held,.spalten,.quers{grid-template-columns:minmax(0,1fr)}.spalte,.zettel{min-width:0;overflow-wrap:anywhere}
+.marke{gap:12px}img.symbol{width:76px;height:76px}h1{font-size:24px}h1 span{font-size:34px;white-space:normal;overflow-wrap:anywhere}
+.unter{font-size:17px;margin-top:16px}
+a.laden{display:block;width:100%;white-space:normal;text-align:center;font-size:22px;padding:14px 16px;margin-top:20px}
+
+.klein{font-size:14px}.marken span{font-size:13px}
+.zettel{padding:18px 16px}.zettel h2{font-size:22px}
+a.video{flex-direction:column;align-items:stretch}a.video .vbild{width:100%}
+a.quer{padding:10px}.held{gap:22px}.kann{margin-top:30px}
+img,video,iframe{max-width:100%}}
 </style></head><body>
 <div class="markise"></div>
 <main>
