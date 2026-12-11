@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ey Pommes Overlay – FPS, Temperaturen und Headset-Akku im Spiel (Windows)</title>
+<meta name="description" content="FPS, Frametime, CPU- und GPU-Werte und Headset-Akku als Einblendung im Spiel – ohne Afterburner und RivaTuner. Portabel, kostenlos, ohne Werbung.">
+<meta property="og:title" content="Ey Pommes Overlay 🍟🎮">
+<meta property="og:description" content="FPS, Temperaturen und Headset-Akku direkt im Spiel – ganz ohne Afterburner und RivaTuner. Eine portable EXE für Windows, kostenlos, ohne Werbung.">
+<meta property="og:image" content="https://eypommes.github.io/ey-pommes/overlay/vorschau.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://eypommes.github.io/ey-pommes/overlay/"><meta property="og:type" content="website">
+<meta name="theme-color" content="#17191f"><link rel="icon" href="symbol.png">
+<style>/* latin-ext */
+@font-face {
+  font-family: 'Lilita One';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/LilitaOne-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Lilita One';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/LilitaOne-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(../fonts/Nunito-600-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(../fonts/Nunito-600-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(../fonts/Nunito-800-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(../fonts/Nunito-800-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root{--nacht:#17191f;--creme:#fff3d9;--senf:#ffc440;--rot:#e0462a;--dunkel:#0f1115;--hinweis:#23262f;--rand:#3d424f;--grau:#c3c8d2;--schatten:#a8740a}
+*{box-sizing:border-box}body{margin:0;background:var(--nacht);color:var(--creme);font:600 17px/1.5 Nunito,system-ui,sans-serif}
+.markise{height:22px;background:repeating-linear-gradient(90deg,var(--rot) 0 34px,var(--creme) 34px 68px)}
+main{max-width:1240px;margin:0 auto;padding:40px 32px 48px}
+.held{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:44px;align-items:center}
+.marke{display:flex;align-items:center;gap:20px}
+img.symbol{width:116px;height:116px;flex:none;filter:drop-shadow(0 8px 18px rgba(0,0,0,.45))}
+h1{font:400 32px/1.05 'Lilita One',sans-serif;margin:0}h1 span{display:block;color:var(--senf);font-size:clamp(38px,3.6vw,52px);white-space:nowrap}
+.unter{font-size:19px;color:var(--creme);margin:22px 0 0;line-height:1.45}
+.klein{color:var(--grau);font-size:15px;margin:10px 0 0}
+a.laden{display:inline-block;margin:26px 0 4px;padding:16px 34px;border-radius:18px;background:var(--senf);color:#2a1a05;font:400 26px 'Lilita One',sans-serif;text-decoration:none;white-space:nowrap;box-shadow:0 6px 0 var(--schatten);transition:transform .1s}
+a.laden:hover{transform:translateY(-2px)}a.laden:active{transform:translateY(4px);box-shadow:0 2px 0 var(--schatten)}
+.marken{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.marken span{background:var(--hinweis);border:1px solid var(--rand);border-radius:999px;padding:3px 12px;font-size:14px;color:var(--grau)}
+img.schirm{width:100%;display:block;border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.5);border:3px solid var(--rand)}
+.zettel{background:var(--creme);color:#3a2a14;border-radius:18px;padding:22px 26px;text-align:left}
+.zettel h2{font:400 24px 'Lilita One',sans-serif;margin:0 0 10px;color:var(--rot)}
+.kann{margin-top:44px}
+.liste-k{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 26px}
+.liste-k li{display:flex;gap:12px;align-items:flex-start}.liste-k b{display:block}.liste-k small{display:block;color:#6b5434;font-size:15px;line-height:1.35}
+.liste-k .ic{flex:none;width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:22px}
+.spalten{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;margin-top:26px;align-items:start}
+.spalte{display:flex;flex-direction:column;gap:26px}
+ol{margin:0;padding-left:22px}li{margin:8px 0}em{font-style:normal;font-weight:800;background:#f3dfb4;border-radius:6px;padding:0 5px}
+.videos{display:grid;gap:14px}
+a.video{display:flex;align-items:center;gap:16px;padding:10px;border-radius:18px;background:var(--hinweis);border:2px solid var(--rand);color:var(--creme);text-decoration:none;text-align:left}
+a.video:hover,a.quer:hover{border-color:var(--senf)}
+a.video .vbild{position:relative;flex:none;width:180px;aspect-ratio:16/9;border-radius:10px;overflow:hidden}a.video .vbild img{width:100%;height:100%;object-fit:cover;display:block}
+a.video .vbild i{position:absolute;left:50%;top:50%;width:46px;height:32px;margin:-16px 0 0 -23px;border-radius:9px;background:#e62117}a.video .vbild i::after{content:"";position:absolute;left:18px;top:9px;border:7px solid transparent;border-left:12px solid #fff;border-right:0}
+a.video .vbild small{position:absolute;right:4px;bottom:4px;background:rgba(0,0,0,.8);color:#fff;font-size:11px;padding:0 4px;border-radius:4px}
+a.video>span:last-child{display:flex;flex-direction:column;line-height:1.3}a.video b{font:400 20px 'Lilita One',sans-serif;color:var(--senf)}a.video>span>small{color:var(--grau);font-size:14px}
+.neu ul{margin:4px 0 14px;padding-left:22px}.neu li{margin:4px 0;line-height:1.4}.neu .vdat{color:#6b5434;margin-left:6px}.neu summary{cursor:pointer;font-weight:800;color:var(--rot);margin:2px 0 10px}
+.neu-inhalt{max-height:460px;overflow:auto;padding-right:6px}
+.quers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:34px}
+a.quer{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:18px;background:var(--hinweis);border:2px solid var(--rand);color:var(--creme);text-decoration:none;text-align:left}
+a.quer img{width:46px;height:46px;flex:none}a.quer span{flex:1;display:flex;flex-direction:column;line-height:1.3}a.quer b{font:400 19px 'Lilita One',sans-serif}a.quer small{color:var(--grau);font-size:14px}a.quer::after{content:"›";font-size:30px;color:var(--senf)}
+.fuss{text-align:center;margin-top:28px}
+.hinweis{background:var(--hinweis);border:2px solid var(--rand);border-radius:14px;padding:12px 14px;font-size:15px;margin-top:16px;display:none}body.handy .hinweis{display:block}
+@media (max-width:1050px){.liste-k{grid-template-columns:repeat(2,minmax(0,1fr))}.held{gap:30px}}
+@media (max-width:900px){main{padding:28px 20px 40px}.held,.spalten,.quers{grid-template-columns:1fr}.liste-k{grid-template-columns:1fr}.held{text-align:center}.marke{justify-content:center}.marken{justify-content:center}a.video .vbild{width:140px}}
+/* Handy hochkant: nichts darf breiter als der Bildschirm werden (Knöpfe und Namen brechen um, Abstände kleiner) */
+@media (max-width:560px){main{padding:20px 14px 32px}.markise{height:16px}
+.held,.spalten,.quers{grid-template-columns:minmax(0,1fr)}.spalte,.zettel{min-width:0;overflow-wrap:anywhere}
+.marke{gap:12px}img.symbol{width:76px;height:76px}h1{font-size:24px}h1 span{font-size:34px;white-space:normal;overflow-wrap:anywhere}
+.unter{font-size:17px;margin-top:16px}
+a.laden{display:block;width:100%;white-space:normal;text-align:center;font-size:22px;padding:14px 16px;margin-top:20px}
+
+.klein{font-size:14px}.marken span{font-size:13px}
+.zettel{padding:18px 16px}.zettel h2{font-size:22px}
+a.video{flex-direction:column;align-items:stretch}a.video .vbild{width:100%}
+a.quer{padding:10px}.held{gap:22px}.kann{margin-top:30px}
+img,video,iframe{max-width:100%}}
+</style></head><body>
+<div class="markise"></div>
+<main>
+<section class="held">
+<div>
+<div class="marke"><img class="symbol" src="symbol.png" alt=""><h1>Ey Pommes<span>Overlay</span></h1></div>
+<p class="unter">FPS, Temperaturen und Headset-Akku direkt im Spiel – ganz ohne MSI Afterburner und RivaTuner. Du hakst an, was du sehen willst, und schiebst es im Spiel dorthin, wo es dich nicht stört.</p>
+<a class="laden" href="https://github.com/EyPommes/ey-pommes/releases/download/overlay-windows-v1.2.1-dcde777f/ey-pommes-overlay-windows.exe" download>🍟 Für Windows herunterladen</a>
+<p class="klein">Version 1.2.1 · 6,8 MB · Windows 10 oder 11 · keine Installation</p>
+<div class="marken"><span>Kostenlos</span><span>Ohne Werbung</span><span>Keine Installation</span><span>19 Werte</span><span>Headset-Akku</span><span>Getestet mit NVIDIA</span></div>
+<div class="hinweis">Du bist am Handy? Das Overlay läuft nur auf Windows-PCs. Schick dir den Link am besten selbst und öffne ihn am PC.</div>
+</div>
+<div><img class="schirm" src="programm.jpg" alt="Spielszene aus Ey Pommes Frittenland, oben links das Overlay mit FPS, CPU, GPU, VRAM, RAM, Headset-Akku und Uhrzeit"></div>
+</section>
+<section class="zettel kann"><h2>Das zeigt es dir</h2><ul class="liste-k"><li><span class="ic" style="background:#fff0e0">🎮</span><span><b>FPS live im Spiel</b><small>Bilder pro Sekunde, Frametime und 1 % Low – auf Wunsch mit Frametime-Kurve. Gemessen über Windows selbst, wie bei PresentMon.</small></span></li><li><span class="ic" style="background:#ffe3e3">🔥</span><span><b>CPU & Grafikkarte</b><small>Auslastung, Temperatur, Hotspot, Takt, Watt und Lüfter – dazu Grafikspeicher und Arbeitsspeicher.</small></span></li><li><span class="ic" style="background:#e8f1ff">🎧</span><span><b>Headset-Akku</b><small>Zeigt den Akku deines Headsets: ROG Cetra über den Dongle (links, rechts, Case) oder jedes Bluetooth-Headset – auch als Symbol neben der Uhr, mit Warnung bei wenig Akku.</small></span></li><li><span class="ic" style="background:#efe8ff">🖱️</span><span><b>Im Spiel anpassen</b><small>Umschalt + F11: Overlay mit der Maus verschieben, Mausrad = Größe, Rechtsklick = Schrift, Farben, Hintergrund und Werte.</small></span></li><li><span class="ic" style="background:#e6f6e9">☑️</span><span><b>Du entscheidest</b><small>19 Werte zur Auswahl – einfach anhaken, was du sehen willst. Uhrzeit und Spielzeit gibt es auch.</small></span></li><li><span class="ic" style="background:#e0f2f1">🛡️</span><span><b>Nichts im Spiel</b><small>Das Overlay wird nicht in das Spiel geladen – es liegt nur darüber. Kein MSI Afterburner, kein RivaTuner nötig.</small></span></li><li><span class="ic" style="background:#e8eaf6">⟳</span><span><b>Updates per Klick</b><small>Neue Versionen holst du mit einem Knopf direkt im Programm. „Was ist neu?“ zeigt, was sich geändert hat.</small></span></li></ul></section>
+<div class="spalten">
+<div class="spalte">
+<section class="zettel"><h2>So startest du es</h2><ol>
+<li>Auf <em>Für Windows herunterladen</em> klicken. Falls der Browser fragt: <em>Behalten</em>.</li>
+<li>Die Datei <b>ey-pommes-overlay-windows.exe</b> am besten in einen eigenen Ordner legen und doppelklicken.</li>
+<li>Windows warnt beim ersten Start („Der Computer wurde durch Windows geschützt“): auf <em>Weitere Informationen</em> und dann <em>Trotzdem ausführen</em> klicken. Das kommt, weil die Datei nicht signiert ist.</li>
+</ol></section>
+<section class="zettel"><h2>Gut zu wissen</h2><p style="margin:0">Nur eine Datei, keine Installation. Beim Start fragt Windows nach <b>Administratorrechten</b> – die braucht das Programm für die FPS-Messung. Für die <b>CPU-Temperatur</b> installiert es auf Knopfdruck einmalig den kleinen, signierten Treiber PawnIO (steckt schon in der EXE). Spiele am besten im Modus <em>Randloses Fenster</em> bzw. <em>Vollbild (Fenster)</em> – über echtem Vollbild kann Windows nichts einblenden. Umschalt + F10 blendet das Overlay ein und aus, Umschalt + F11 öffnet den Anpassen-Modus. Die Einstellungen liegen in einer Datei neben der EXE – darum am besten in einen eigenen Ordner legen.</p></section>
+</div>
+<div class="spalte">
+<div class="videos"><a class="video" href="https://youtu.be/7iSg7jeY8oE" target="_blank" rel="noopener"><span class="vbild"><img src="video.jpg" alt=""><i></i><small>3:13</small></span><span><b>▶ Video ansehen</b><small>So richtest du es ein (YouTube, 3 Min.)</small></span></a><a class="video" href="https://youtube.com/shorts/aAhKTun5fOU" target="_blank" rel="noopener"><span class="vbild"><img src="short.jpg" alt=""><i></i><small>0:42</small></span><span><b>▶ In 40 Sekunden</b><small>Alles auf einen Blick (YouTube Short)</small></span></a></div>
+<section class="zettel"><h2>Grafikkarten</h2><p style="margin:0">✅ <b>Getestet mit NVIDIA</b>-Grafikkarten (RTX 5070).<br>⚠️ Mit <b>AMD</b>-Grafikkarten ist es <b>noch nicht getestet</b>. Die FPS-Messung funktioniert unabhängig von der Grafikkarte, und AMD-Karten werden automatisch erkannt – einzelne Werte können aber noch „–“ zeigen. Rückmeldung gern in die Kommentare unter dem Video.</p></section>
+<section class="zettel neu"><h2>Was ist neu?</h2><div class="neu-inhalt"><b>Version 1.2.1</b> <small class="vdat">11. Dezember 2026</small><ul><li>Neu: Knopf „Updates“ – das Programm holt neue Versionen selbst von GitHub (mit Prozentanzeige) und startet neu.</li><li>Neu: „Was ist neu?“ zeigt, was sich geändert hat – nach einem Update einmal von selbst.</li><li>Beim Start wird still nach Updates geschaut; gibt es eins, erscheint eine Meldung neben der Uhr.</li></ul><details><summary>Ältere Versionen (6)</summary><b>Version 1.2</b> <small class="vdat">11. Dezember 2026</small><ul><li>Symbol neben der Uhr umschaltbar: FPS-Logo oder Headset-Akku (wie beim Cetra-Akku-Programm).</li><li>Warnung, wenn der Headset-Akku fast leer ist.</li></ul><b>Version 1.1.3</b> <small class="vdat">11. Dezember 2026</small><ul><li>Einstellungsfenster lässt sich vergrößern, verkleinern und maximieren.</li></ul><b>Version 1.1.2</b> <small class="vdat">11. Dezember 2026</small><ul><li>Schriftarten: Segoe UI (Standard) und Arial Black.</li></ul><b>Version 1.1.1</b> <small class="vdat">11. Dezember 2026</small><ul><li>Keine Lücken mehr in Buchstaben und Zahlen.</li><li>Normale Fenster werden nicht mehr als Spiel mit 1 FPS erkannt.</li></ul><b>Version 1.1</b> <small class="vdat">11. Dezember 2026</small><ul><li>Overlay im Spiel anpassen (Umschalt+F11): mit der Maus verschieben, Mausrad = Größe, Rechtsklick = Schrift, Farben, Werte.</li></ul><b>Version 1.0</b> <small class="vdat">11. Dezember 2026</small><ul><li>Erste Version: FPS, Frametime, 1 % Low, CPU/GPU-Last, Temperaturen, Watt, VRAM, RAM, Headset-Akku und Uhrzeit im Spiel.</li></ul></details></div></section>
+</div>
+</div>
+<div class="quers"><a class="quer" href="../multikonverter/"><img src="../multikonverter/symbol.png" alt=""><span><small>Auch von Ey Pommes</small><b>Multi Konverter</b><small>Video, Bild, Audio, PDF, 3D · Windows</small></span></a><a class="quer" href="../frittenland/"><img src="../frittenland/symbol.png" alt=""><span><small>Auch von Ey Pommes</small><b>Frittenland</b><small>Jump'n'Run · allein oder zu zweit · Windows · Android</small></span></a><a class="quer" href="../retroplayer/"><img src="../retroplayer/symbol.png" alt=""><span><small>Auch von Ey Pommes</small><b>Retro Player</b><small>Musik &amp; Webradio im Ghettoblaster-Look · Windows</small></span></a></div>
+<p class="klein fuss">Kostenlos, ohne Werbung, sammelt keine Daten.</p>
+</main>
+<script>if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))document.body.classList.add("handy")</script>
+</body></html>
