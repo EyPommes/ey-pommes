@@ -76,7 +76,7 @@ h1.yt{margin-top:30px}.summe.rot{background:#e02435;color:#fff;box-shadow:0 6px 
 .yt-logo{width:58px;height:58px;border-radius:14px;background:#e02435;display:grid;place-items:center;flex:none}
 td a{color:#fff3d9;text-decoration:none}td a:hover{text-decoration:underline}td.n{text-align:right;font-weight:800;white-space:nowrap}
 </style></head><body><div class="streifen"></div><main>
-<h1>Downloads</h1><p class="unter">So oft wurden die Ey-Pommes-Apps für Android heruntergeladen.</p>
+<h1>Downloads</h1><p class="unter">So oft wurden die Ey-Pommes-Apps und -Programme für Android und Windows heruntergeladen.</p>
 <div class="summe"><b id="gesamt">–</b><span>Downloads insgesamt</span></div>
 <div id="apps"></div>
 <h1 class="yt">YouTube</h1><p class="unter">So oft wurden die Ey-Pommes-Videos angesehen.</p>
@@ -87,7 +87,7 @@ td a{color:#fff3d9;text-decoration:none}td a:hover{text-decoration:underline}td.
 <p>„Neu“ = seit deinem letzten Besuch auf dieser Seite. GitHub sammelt die Zahlen alle 15 Minuten, die Seite holt sie sich 3-mal pro Stunde (alle 20 Minuten). YouTube zählt Aufrufe mit etwas Verzögerung.</p></div>
 </main><script>
 const DATEN = "https://raw.githubusercontent.com/EyPommes/ey-pommes/daten/zahlen.json";
-const APPS = { spielesammlung: { name: "Spielesammlung", bild: "../symbol.png" }, adventskalender: { name: "Adventskalender", bild: "../adventskalender/symbol.png" }, kork: { name: "Kork", bild: "../kork/symbol.png" }, multikonverter: { name: "Multi Konverter", bild: "../multikonverter/symbol.png" }, alldown: { name: "Alldown", bild: "../alldown/symbol.png" }, retroplayer: { name: "Retro Player", bild: "../retroplayer/symbol.png" } };
+const APPS = { spielesammlung: { name: "Spielesammlung", bild: "../symbol.png" }, adventskalender: { name: "Adventskalender", bild: "../adventskalender/symbol.png" }, kork: { name: "Kork", bild: "../kork/symbol.png" }, multikonverter: { name: "Multi Konverter", bild: "../multikonverter/symbol.png" }, alldown: { name: "Alldown", bild: "../alldown/symbol.png" }, retroplayer: { name: "Retro Player", bild: "../retroplayer/symbol.png" }, frittenland: { name: "Frittenland", bild: "../frittenland/symbol.png" }, overlay: { name: "Overlay", bild: "../overlay/symbol.png" } };
 const $ = (s) => document.querySelector(s), zahl = (n) => n.toLocaleString("de-DE"), datum = (d) => new Date(d).toLocaleDateString("de-DE");
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const plusText = (n) => (n > 0 ? '<span class="neu">+' + zahl(n) + " neu</span>" : "");

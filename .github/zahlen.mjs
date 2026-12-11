@@ -6,7 +6,7 @@ import { writeFileSync } from "node:fs";
 
 const REPO = process.env.GITHUB_REPOSITORY || "EyPommes/ey-pommes";
 const KANAL = "UCc7Qg5igb9DUmVESX8_kJ5w";
-const APPS = { "ey-pommes-spielesammlung.apk": "spielesammlung", "ey-pommes-adventskalender.apk": "adventskalender", "ey-pommes-kork.apk": "kork", "ey-pommes-kork-windows.exe": "kork", "ey-pommes-multikonverter-windows.exe": "multikonverter", "ey-pommes-multikonverter-light-windows.exe": "multikonverter", "ey-pommes-alldown-windows.exe": "alldown", "ey-pommes-alldown.apk": "alldown", "ey-pommes-retroplayer-windows.exe": "retroplayer" };
+const APPS = { "ey-pommes-spielesammlung.apk": "spielesammlung", "ey-pommes-adventskalender.apk": "adventskalender", "ey-pommes-kork.apk": "kork", "ey-pommes-kork-windows.exe": "kork", "ey-pommes-multikonverter-windows.exe": "multikonverter", "ey-pommes-multikonverter-light-windows.exe": "multikonverter", "ey-pommes-alldown-windows.exe": "alldown", "ey-pommes-alldown.apk": "alldown", "ey-pommes-retroplayer-windows.exe": "retroplayer", "ey-pommes-frittenland-windows.exe": "frittenland", "ey-pommes-frittenland-android.apk": "frittenland", "ey-pommes-frittenland-android-beta.apk": "frittenland", "ey-pommes-overlay-windows.exe": "overlay" };
 
 async function api(pfad) {
 	const r = await fetch(`https://api.github.com/repos/${REPO}/${pfad}`, {
@@ -17,8 +17,11 @@ async function api(pfad) {
 }
 
 // Downloads: Die Release-Liste kam leer zurück → Tags holen, dann jedes Release einzeln (Fehler = Abbruch, keine halben Zahlen)
-const tags = (await api("tags?per_page=100")).map((t) => t.name).filter((n) => /^(spielesammlung|adventskalender|kork|kork-windows|multikonverter-windows|multikonverter-light-windows|alldown-windows|alldown|retroplayer-windows)-v/.test(n));
-const downloads = { spielesammlung: { summe: 0, versionen: [] }, adventskalender: { summe: 0, versionen: [] }, kork: { summe: 0, versionen: [] }, multikonverter: { summe: 0, versionen: [] }, alldown: { summe: 0, versionen: [] }, retroplayer: { summe: 0, versionen: [] } };
+// alle Seiten der Tag-Liste holen (je 100), damit bei vielen Releases keine verloren gehen
+const alleTags = [];
+for (let s = 1; ; s++) { const t = await api(`tags?per_page=100&page=${s}`); alleTags.push(...t); if (t.length < 100) break; }
+const tags = alleTags.map((t) => t.name).filter((n) => /^(spielesammlung|adventskalender|kork|kork-windows|multikonverter-windows|multikonverter-light-windows|alldown-windows|alldown|retroplayer-windows|frittenland-windows|frittenland-android|overlay-windows)-v/.test(n));
+const downloads = { spielesammlung: { summe: 0, versionen: [] }, adventskalender: { summe: 0, versionen: [] }, kork: { summe: 0, versionen: [] }, multikonverter: { summe: 0, versionen: [] }, alldown: { summe: 0, versionen: [] }, retroplayer: { summe: 0, versionen: [] }, frittenland: { summe: 0, versionen: [] }, overlay: { summe: 0, versionen: [] } };
 for (const t of tags) {
 	const rel = await api(`releases/tags/${encodeURIComponent(t)}`);
 	for (const a of rel.assets) {
