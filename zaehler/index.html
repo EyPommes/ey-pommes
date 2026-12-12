@@ -101,8 +101,7 @@ async function laden() {
 		let gesamt = 0; $("#apps").innerHTML = "";
 		for (const [key, app] of Object.entries(APPS)) { const d = z.downloads[key] || { summe: 0, versionen: [] }; gesamt += d.summe; jetzt[key] = d.summe;
 			const k = document.createElement("div"); k.className = "karte";
-			k.innerHTML = '<div class="kopf"><img src="' + app.bild + '" alt=""><div><h2>' + app.name + '</h2><small>' + (d.versionen.length ? "aktuell: " + esc(d.versionen[0].titel.replace(/^.* /, "Version ")) : "noch kein Release") + '</small></div><div class="zahl"><b>' + zahl(d.summe) + "</b>" + plusText(alt[key] != null ? d.summe - alt[key] : 0) + "</div></div>"
-				+ (d.versionen.length ? "<table>" + d.versionen.map((v) => "<tr><td>" + esc(v.titel) + "</td><td>seit " + datum(v.datum) + '</td><td class="n">' + zahl(v.n) + "</td></tr>").join("") + "</table>" : "");
+			k.innerHTML = '<div class="kopf"><img src="' + app.bild + '" alt=""><div><h2>' + app.name + '</h2><small>' + (d.versionen.length ? "aktuell: " + esc(d.versionen[0].titel.replace(/^.* /, "Version ")) : "noch kein Release") + '</small></div><div class="zahl"><b>' + zahl(d.summe) + "</b>" + plusText(alt[key] != null ? d.summe - alt[key] : 0) + "</div></div>";   // nur Summen je App (Nutzerwunsch 2026-12-12) – die Versionsliste in zahlen.json bleibt, wird aber nicht mehr gezeigt
 			$("#apps").append(k); }
 		$("#gesamt").textContent = zahl(gesamt);
 		const y = z.youtube; $("#yt").innerHTML = "";
