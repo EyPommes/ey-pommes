@@ -74,6 +74,7 @@ button{font:800 16px Nunito,system-ui;background:#e02435;color:#fff;border:0;bor
 .fehler{background:#5a1d24;border-color:#e02435}
 h1.yt{margin-top:30px}.summe.rot{background:#e02435;color:#fff;box-shadow:0 6px 0 #8e1520}
 .yt-logo{width:58px;height:58px;border-radius:14px;background:#e02435;display:grid;place-items:center;flex:none}
+a.hin{color:inherit;text-decoration:none;display:block;flex:none}a.hin:hover h2,h2 a.hin:hover{text-decoration:underline}a.hin img{display:block;transition:transform .15s}a.hin:hover img,a.hin:active img{transform:scale(1.07)}
 td a{color:#fff3d9;text-decoration:none}td a:hover{text-decoration:underline}td.n{text-align:right;font-weight:800;white-space:nowrap}
 </style></head><body><div class="streifen"></div><main>
 <h1>Downloads</h1><p class="unter">So oft wurden die Ey-Pommes-Apps und -Programme für Android und Windows heruntergeladen.</p>
@@ -87,7 +88,7 @@ td a{color:#fff3d9;text-decoration:none}td a:hover{text-decoration:underline}td.
 <p>„Neu“ = seit deinem letzten Besuch auf dieser Seite. GitHub sammelt die Zahlen alle 15 Minuten, die Seite holt sie sich 3-mal pro Stunde (alle 20 Minuten). YouTube zählt Aufrufe mit etwas Verzögerung.</p></div>
 </main><script>
 const DATEN = "https://raw.githubusercontent.com/EyPommes/ey-pommes/daten/zahlen.json";
-const APPS = { spielesammlung: { name: "Spielesammlung", bild: "../symbol.png" }, adventskalender: { name: "Adventskalender", bild: "../adventskalender/symbol.png" }, kork: { name: "Kork", bild: "../kork/symbol.png" }, multikonverter: { name: "Multi Konverter", bild: "../multikonverter/symbol.png" }, alldown: { name: "Alldown", bild: "../alldown/symbol.png" }, retroplayer: { name: "Retro Player", bild: "../retroplayer/symbol.png" }, frittenland: { name: "Frittenland", bild: "../frittenland/symbol.png" }, overlay: { name: "Overlay", bild: "../overlay/symbol.png" }, handycut: { name: "Handycut", bild: "../handycut/symbol.png" } };
+const APPS = { spielesammlung: { name: "Spielesammlung", bild: "../symbol.png", seite: "../" }, adventskalender: { name: "Adventskalender", bild: "../adventskalender/symbol.png", seite: "../adventskalender/" }, kork: { name: "Kork", bild: "../kork/symbol.png", seite: "../kork/" }, multikonverter: { name: "Multi Konverter", bild: "../multikonverter/symbol.png", seite: "../multikonverter/" }, alldown: { name: "Alldown", bild: "../alldown/symbol.png", seite: "../alldown/" }, retroplayer: { name: "Retro Player", bild: "../retroplayer/symbol.png", seite: "../retroplayer/" }, frittenland: { name: "Frittenland", bild: "../frittenland/symbol.png", seite: "../frittenland/" }, overlay: { name: "Overlay", bild: "../overlay/symbol.png", seite: "../overlay/" }, handycut: { name: "Handycut", bild: "../handycut/symbol.png", seite: "../handycut/" } };
 const $ = (s) => document.querySelector(s), zahl = (n) => n.toLocaleString("de-DE"), datum = (d) => new Date(d).toLocaleDateString("de-DE");
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const plusText = (n) => (n > 0 ? '<span class="neu">+' + zahl(n) + " neu</span>" : "");
@@ -101,7 +102,7 @@ async function laden() {
 		let gesamt = 0; $("#apps").innerHTML = "";
 		for (const [key, app] of Object.entries(APPS)) { const d = z.downloads[key] || { summe: 0, versionen: [] }; gesamt += d.summe; jetzt[key] = d.summe;
 			const k = document.createElement("div"); k.className = "karte";
-			k.innerHTML = '<div class="kopf"><img src="' + app.bild + '" alt=""><div><h2>' + app.name + '</h2><small>' + (d.versionen.length ? "aktuell: " + esc(d.versionen[0].titel.replace(/^.* /, "Version ")) : "noch kein Release") + '</small></div><div class="zahl"><b>' + zahl(d.summe) + "</b>" + plusText(alt[key] != null ? d.summe - alt[key] : 0) + "</div></div>";   // nur Summen je App (Nutzerwunsch 2026-12-12) – die Versionsliste in zahlen.json bleibt, wird aber nicht mehr gezeigt
+			k.innerHTML = '<div class="kopf"><a class="hin" href="' + app.seite + '" title="Zur Download-Seite" aria-label="' + app.name + ' – Download-Seite"><img src="' + app.bild + '" alt=""></a><div><h2><a class="hin" href="' + app.seite + '" title="Zur Download-Seite">' + app.name + '</a></h2><small>' + (d.versionen.length ? "aktuell: " + esc(d.versionen[0].titel.replace(/^.* /, "Version ")) : "noch kein Release") + '</small></div><div class="zahl"><b>' + zahl(d.summe) + "</b>" + plusText(alt[key] != null ? d.summe - alt[key] : 0) + "</div></div>";   // nur Summen je App (Nutzerwunsch 2026-12-12) – die Versionsliste in zahlen.json bleibt, wird aber nicht mehr gezeigt
 			$("#apps").append(k); }
 		$("#gesamt").textContent = zahl(gesamt);
 		const y = z.youtube; $("#yt").innerHTML = "";
