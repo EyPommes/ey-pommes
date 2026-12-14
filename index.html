@@ -155,9 +155,28 @@ section{padding:70px 0}
 /* Musik */
 .musik .w{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:40px;align-items:center}
 .cover{border-radius:18px;box-shadow:0 18px 40px #0004;transform:rotate(-2deg)}
-.lieder{columns:2;gap:30px;padding:0;margin:18px 0 26px;list-style:none;counter-reset:n}
-.lieder li{counter-increment:n;padding:6px 0;border-bottom:1px solid var(--rand);break-inside:avoid}
-.lieder li::before{content:counter(n) ". ";color:var(--rot);font-weight:800}
+.spieler{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 16px;align-items:center;background:var(--nacht);color:var(--creme);border-radius:22px;padding:16px 18px;margin:20px 0 10px;box-shadow:0 10px 24px #0003;border:3px solid #6b4a24}
+.sp-play{width:64px;height:64px;border-radius:50%;border:0;background:var(--senf);color:#2a1a05;cursor:pointer;box-shadow:0 4px 0 #b07f14;display:grid;place-items:center;transition:transform .15s}
+.sp-play:hover{transform:scale(1.06)}.sp-play svg{width:28px;height:28px}
+.sp-mitte b{display:block;font:22px/1.1 "Lilita One",sans-serif;color:var(--senf);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-mitte small{display:block;color:#a9c3c8;font-size:14px}
+.sp-pos{width:100%;margin:8px 0 0;accent-color:var(--senf);cursor:pointer}
+.sp-zeit{display:flex;justify-content:space-between;font-size:13px;color:#a9c3c8}
+.sp-tasten{display:flex;gap:8px}
+.sp-tasten button{width:44px;height:44px;border-radius:50%;border:0;background:#1d343b;color:var(--creme);cursor:pointer;display:grid;place-items:center}
+.sp-tasten button:hover{background:#33525a}.sp-tasten svg{width:18px;height:18px}
+.sp-play:focus-visible,.sp-tasten button:focus-visible,.lieder button:focus-visible{outline:3px solid var(--senf);outline-offset:3px}
+.lieder{columns:2;gap:30px;padding:0;margin:8px 0 22px;list-style:none;counter-reset:n}
+.lieder li{counter-increment:n;border-bottom:1px solid var(--rand);break-inside:avoid}
+.lieder button{all:unset;box-sizing:border-box;display:flex;align-items:baseline;gap:8px;width:100%;padding:7px 4px;cursor:pointer;border-radius:8px}
+.lieder button::before{content:counter(n) ".";color:var(--rot);font-weight:800;min-width:1.6em}
+.lieder button:hover{background:light-dark(#f3e2bf,#16292f)}
+.lieder .t{flex:1}.lieder .t small{display:block;font-size:13px;color:var(--leise);font-weight:600}
+.lieder .d{font-size:13px;color:var(--leise)}
+.lieder li.an button{background:light-dark(#ffe6a6,#2b464e);font-weight:800}
+.lieder li.an button::before{content:"♪";color:var(--rot)}
+.musik .knoepfe{margin-bottom:0}
+.knopf.rand{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--rand)}
 
 /* Videos */
 .videos{background:var(--nacht);color:var(--creme)}.videos .kopf p{color:#a9c3c8}.videos h2{color:var(--senf)}
@@ -194,6 +213,7 @@ footer .links a{color:var(--senf);font-weight:800;text-decoration:none}
  .posten{grid-template-columns:60px minmax(0,1fr)}.posten img{width:60px;height:60px;grid-row:span 2}
  .posten a.zum{grid-column:1/-1;grid-row:auto;text-align:center;margin-top:8px}
  .lieder{columns:1}.logo span{display:none}
+ .spieler{grid-template-columns:auto minmax(0,1fr)}.sp-tasten{grid-column:1/-1;justify-content:center}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media (min-width:2200px){html{zoom:1.25}}@media (min-width:2500px){html{zoom:1.4}}@media (min-width:3000px){html{zoom:1.65}}@media (min-width:3600px){html{zoom:2}}
@@ -248,9 +268,17 @@ footer .links a{color:var(--senf);font-weight:800;text-decoration:none}
  <img class="cover" src="start/retroplayer-album.webp" alt="Albumcover Imbiss-Hits: Imbissbude mit Kreidetafel">
  <div>
   <span class="schild">Auf die Ohren</span><h2>Imbiss-Hits</h2>
-  <p style="color:var(--leise);margin:10px 0 0">Das erste Ey-Pommes-Album: zehn Lieder rund um Pommes und Imbiss, mit KI erzeugt. Acht davon laufen auch als Demo-Musik im Retro Player.</p>
+  <p style="color:var(--leise);margin:10px 0 0">Das erste Ey-Pommes-Album: zehn Lieder rund um Pommes und Imbiss, mit KI erzeugt. Acht davon laufen auch als Demo-Musik im Retro Player. Einfach auf ein Lied tippen und reinhören.</p>
+  <div class="spieler" role="group" aria-label="Musik-Player">
+   <button type="button" class="sp-play" id="spPlay" aria-label="Abspielen"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="spIcon" d="M7 4v16l13-8z" fill="currentColor"/></svg></button>
+   <div class="sp-mitte"><b id="spTitel"></b><small id="spWer"></small>
+    <input class="sp-pos" type="range" id="spPos" min="0" max="1000" value="0" aria-label="Stelle im Lied">
+    <div class="sp-zeit"><span id="spJetzt">0:00</span><span id="spDauer"></span></div></div>
+   <div class="sp-tasten"><button type="button" id="spZurueck" aria-label="Vorheriges Lied"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z" fill="currentColor"/></svg></button><button type="button" id="spVor" aria-label="Nächstes Lied"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z" fill="currentColor"/></svg></button></div>
+  </div>
+  <audio id="spAudio" preload="none"></audio>
   <ul class="lieder" id="lieder"></ul>
-  <a class="knopf" href="https://youtube.com/shorts/nMgyC_dz2QE" target="_blank" rel="noopener">Reinhören auf YouTube</a>
+  <div class="knoepfe"><a class="knopf" href="https://github.com/EyPommes/ey-pommes/releases/download/retroplayer-album-v1.0-81909468/ey-pommes-imbiss-hits.zip">Album herunterladen (MP3)</a><a class="knopf rand" href="https://youtu.be/PC9KtfPgG5c" target="_blank" rel="noopener">Ganzes Album auf YouTube</a></div>
  </div>
 </div></section>
 
@@ -296,8 +324,36 @@ const apps = [["spielesammlung/","sammlung","Spielesammlung","12 Handyspiele in 
 document.getElementById("apps").innerHTML = apps.map(([p,id,n,t]) =>
  `<a class="spiel" href="${D}${p}"><img src="start/sym-${id}.webp" alt=""><span><h3>${n}</h3><p>${t}</p></span></a>`).join("");
 
-const lieder = ["Ey Pommes – Der Song","Pommes Rot-Weiß","Currywurst Blues","Mayo Mambo","Imbiss Disco","Extra knusprig","Bude um Mitternacht","Zwei Portionen Liebe","Retro Feeling","Der Weihnachtssong"];
-document.getElementById("lieder").innerHTML = lieder.map((l) => `<li>${l}</li>`).join("");
+// Album-Player: Dateien musik/lied01.mp3 … lied10.mp3 (160 kbit/s), geladen wird erst beim Abspielen
+const lieder = [["Ey Pommes – Der Song","Ey Pommes"],["Pommes Rot-Weiß","Ey Pommes"],["Currywurst Blues","Die Frittenband"],["Mayo Mambo","Ketchup Kids"],["Imbiss Disco","DJ Fritteuse"],
+ ["Extra knusprig","Ey Pommes"],["Bude um Mitternacht","Die Salzstreuer"],["Zwei Portionen Liebe","Majo & Ketch"],["Retro Feeling","Ey Pommes"],["Der Weihnachtssong","Ey Pommes"]];
+const dauer = [165,150,150,150,150,150,150,150,150,165];
+const zeit = (s) => (s = Math.max(0, Math.floor(s || 0)), Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"));
+const liste = document.getElementById("lieder"), au = document.getElementById("spAudio"), $ = (i) => document.getElementById(i), pos = $("spPos");
+liste.innerHTML = lieder.map(([t,k],i) => `<li><button type="button" data-i="${i}"><span class="t">${t}<small>${k}</small></span><span class="d">${zeit(dauer[i])}</span></button></li>`).join("");
+let akt = 0, ziehen = false;
+function waehle(i, spielen) {
+ akt = (i + lieder.length) % lieder.length;
+ au.src = "start/musik/lied" + String(akt + 1).padStart(2, "0") + ".mp3";
+ $("spTitel").textContent = lieder[akt][0]; $("spWer").textContent = lieder[akt][1] + " · Imbiss-Hits";
+ $("spJetzt").textContent = "0:00"; $("spDauer").textContent = zeit(dauer[akt]); pos.value = 0;
+ liste.querySelectorAll("li").forEach((li, n) => li.classList.toggle("an", n === akt));
+ if ("mediaSession" in navigator) navigator.mediaSession.metadata = new MediaMetadata({ title: lieder[akt][0], artist: lieder[akt][1], album: "Ey Pommes – Imbiss-Hits", artwork: [{ src: "start/retroplayer-album.webp", sizes: "960x960", type: "image/webp" }] });
+ if (spielen) au.play().catch(() => {});
+}
+const knopf = (spielt) => { $("spIcon").setAttribute("d", spielt ? "M6 4h4v16H6zM14 4h4v16h-4z" : "M7 4v16l13-8z"); $("spPlay").setAttribute("aria-label", spielt ? "Pause" : "Abspielen"); };
+$("spPlay").onclick = () => au.paused ? au.play().catch(() => {}) : au.pause();
+$("spVor").onclick = () => waehle(akt + 1, true);
+$("spZurueck").onclick = () => au.currentTime > 3 ? (au.currentTime = 0) : waehle(akt - 1, true);
+liste.onclick = (e) => { const b = e.target.closest("button[data-i]"); if (!b) return; const i = +b.dataset.i; i === akt && au.src && !au.paused ? au.pause() : i === akt && au.currentTime > 0 ? au.play() : waehle(i, true); };
+au.onplay = () => knopf(true); au.onpause = () => knopf(false);
+au.onloadedmetadata = () => { dauer[akt] = au.duration; $("spDauer").textContent = zeit(au.duration); };
+au.ontimeupdate = () => { if (!ziehen && au.duration) pos.value = au.currentTime / au.duration * 1000; $("spJetzt").textContent = zeit(au.currentTime); };
+au.onended = () => { if (akt < lieder.length - 1) waehle(akt + 1, true); else { waehle(0, false); knopf(false); } };
+pos.oninput = () => { ziehen = true; $("spJetzt").textContent = zeit(pos.value / 1000 * (au.duration || dauer[akt])); };
+pos.onchange = () => { ziehen = false; if (au.duration) au.currentTime = pos.value / 1000 * au.duration; else { const z = pos.value / 1000 * dauer[akt]; au.play().then(() => au.currentTime = z).catch(() => {}); } };
+if ("mediaSession" in navigator) { navigator.mediaSession.setActionHandler("nexttrack", () => waehle(akt + 1, true)); navigator.mediaSession.setActionHandler("previoustrack", () => waehle(akt - 1, true)); }
+waehle(0, false);
 
 const videos = [
  ["https://youtu.be/TiuSmB_7uo4","multikonverter-tutorial","4:17","Multi Konverter","So funktioniert's, Schritt für Schritt"],
