@@ -233,7 +233,7 @@ footer .links a{color:var(--senf);font-weight:800;text-decoration:none}
    <a class="spielknopf" href="./spielesammlung/"><img src="start/sym-sammlung.webp" alt=""><span><b>Zur Spielesammlung</b><small>12 Handyspiele · Android &amp; iPhone</small></span><i aria-hidden="true">›</i></a>
    <p class="gross">Frisch aus der Fritteuse: selbst gebaute Programme für Windows und Android, Handyspiele, ein Jump'n'Run und eigene Musik. Alles kostenlos zum Mitnehmen.</p>
    <div class="knoepfe"><a class="knopf" href="#programme">Zu den Programmen</a><a class="knopf hell" href="#spiele">Zu den Spielen</a></div>
-   <div class="zahlen"><div><b id="anzahl-programme">7</b><span>Programme</span></div><div><b id="anzahl-spiele">3</b><span>Spiele-Apps</span></div><div><b>10</b><span>Lieder auf dem Album</span></div></div>
+   <div class="zahlen"><div><b id="anzahl-programme">7</b><span>Programme</span></div><div><b id="anzahl-spiele">3</b><span>Spiele-Apps</span></div><div><b id="anzahl-lieder">10</b><span>Lieder auf dem Album</span></div></div>
   </div>
   <img class="figur" src="start/figur.webp" alt="Ey Pommes, eine Pommestüte mit Sonnenbrille, winkt">
  </div>
@@ -249,7 +249,7 @@ footer .links a{color:var(--senf);font-weight:800;text-decoration:none}
 </div></section>
 
 <section class="spiele" id="spiele"><div class="w">
- <div class="kopf"><div><span class="schild">Zum Zocken</span><h2>Spiele</h2><p>Ein großes Jump'n'Run für PC und Handy, dazu zwei Apps fürs Handy.</p></div></div>
+ <div class="kopf"><div><span class="schild">Zum Zocken</span><h2>Spiele</h2><p>Ein großes Jump'n'Run für PC und Handy, dazu <span id="apps-satz">zwei Apps</span> fürs Handy.</p></div></div>
  <div class="fritten">
   <div>
    <div class="galerie" id="galerie" tabindex="0" aria-label="Bilder aus Frittenland"></div>
@@ -324,6 +324,8 @@ gal.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") { e.preventD
 
 const apps = [["spielesammlung/","sammlung","Spielesammlung","12 Handyspiele in einer App · Android und iPhone"],["adventskalender/","adventskalender","Adventskalender","24 Türchen mit Überraschungen · Android und iPhone"]];
 document.getElementById("anzahl-spiele").textContent = apps.length + 1;   // + Frittenland (steht fest oben im Abschnitt)
+{ const W = ["keine", "eine", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn", "elf", "zwölf"];
+  document.getElementById("apps-satz").textContent = apps.length === 1 ? "eine App" : `${W[apps.length] ?? apps.length} Apps`; }   // Satz im Spiele-Kopf
 document.getElementById("apps").innerHTML = apps.map(([p,id,n,t]) =>
  `<a class="spiel" href="${D}${p}"><img src="start/sym-${id}.webp" alt=""><span><h3>${n}</h3><p>${t}</p></span></a>`).join("");
 
@@ -333,6 +335,7 @@ const lieder = [["Ey Pommes – Der Song","Ey Pommes"],["Pommes Rot-Weiß","Ey P
 const dauer = [165,150,150,150,150,150,150,150,150,165];
 const zeit = (s) => (s = Math.max(0, Math.floor(s || 0)), Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"));
 const liste = document.getElementById("lieder"), au = document.getElementById("spAudio"), $ = (i) => document.getElementById(i), pos = $("spPos");
+document.getElementById("anzahl-lieder").textContent = lieder.length;   // Zahl oben zählt sich selbst
 liste.innerHTML = lieder.map(([t,k],i) => `<li><button type="button" data-i="${i}"><span class="t">${t}<small>${k}</small></span><span class="d">${zeit(dauer[i])}</span></button></li>`).join("");
 let akt = 0, ziehen = false;
 function waehle(i, spielen) {
