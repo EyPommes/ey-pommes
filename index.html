@@ -233,7 +233,7 @@ footer .links a{color:var(--senf);font-weight:800;text-decoration:none}
    <a class="spielknopf" href="./spielesammlung/"><img src="start/sym-sammlung.webp" alt=""><span><b>Zur Spielesammlung</b><small>12 Handyspiele · Android &amp; iPhone</small></span><i aria-hidden="true">›</i></a>
    <p class="gross">Frisch aus der Fritteuse: selbst gebaute Programme für Windows und Android, Handyspiele, ein Jump'n'Run und eigene Musik. Alles kostenlos zum Mitnehmen.</p>
    <div class="knoepfe"><a class="knopf" href="#programme">Zu den Programmen</a><a class="knopf hell" href="#spiele">Zu den Spielen</a></div>
-   <div class="zahlen"><div><b>6</b><span>Programme</span></div><div><b>3</b><span>Spiele-Apps</span></div><div><b>10</b><span>Lieder auf dem Album</span></div></div>
+   <div class="zahlen"><div><b id="anzahl-programme">7</b><span>Programme</span></div><div><b>3</b><span>Spiele-Apps</span></div><div><b>10</b><span>Lieder auf dem Album</span></div></div>
   </div>
   <img class="figur" src="start/figur.webp" alt="Ey Pommes, eine Pommestüte mit Sonnenbrille, winkt">
  </div>
@@ -305,6 +305,7 @@ const programme = [
  ["kork","Kork","Windows · Android · iPhone","Über 300 Motive als Vorlagen für 90-mm-Kork-Untersetzer mit dem Laser."],
  ["handycut","Handycut","Android","Videos und Musik auf dem Handy schneiden, mit Übergängen, Stickern und WhatsApp-Stickerpaket."]
 ];
+document.getElementById("anzahl-programme").textContent = programme.length;   // Zahl oben zählt sich selbst
 document.getElementById("posten").innerHTML = programme.map(([id,n,p,t]) =>
  `<div class="posten"><img src="start/sym-${id}.webp" alt=""><h3>${n} <small>${p}</small></h3><p>${t}</p><a class="zum" href="${D}${id}/">Herunterladen</a></div>`).join("");
 
