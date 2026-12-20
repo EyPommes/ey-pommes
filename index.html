@@ -139,7 +139,7 @@ section{padding:70px 0}
 .spiele .kopf p{color:#ffe1dc}.spiele .schild{background:var(--nacht)}
 .fritten{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:30px;align-items:center;background:var(--nacht);border-radius:26px;padding:clamp(18px,3vw,32px)}
 .fritten h3{font-size:clamp(34px,4vw,46px);color:var(--senf)}
-.fritten ul{margin:14px 0 22px;padding-left:20px}.fritten li{margin:4px 0}
+.fritten ul{margin:14px 0 22px;padding-left:20px}.fritten li{margin:4px 0}.fritten+.fritten{margin-top:22px}
 .galerie{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:16px;scrollbar-width:thin}
 .galerie figure{flex:0 0 100%;margin:0;scroll-snap-align:start;position:relative}
 .galerie img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px}
@@ -249,7 +249,7 @@ footer .links a{color:var(--senf);font-weight:800;text-decoration:none}
 </div></section>
 
 <section class="spiele" id="spiele"><div class="w">
- <div class="kopf"><div><span class="schild">Zum Zocken</span><h2>Spiele</h2><p>Ein großes Jump'n'Run für PC und Handy, dazu <span id="apps-satz">zwei Apps</span> fürs Handy.</p></div></div>
+ <div class="kopf"><div><span class="schild">Zum Zocken</span><h2>Spiele</h2><p>Ein Action-Rollenspiel für Windows, ein großes Jump'n'Run für PC und Handy, dazu <span id="apps-satz">zwei Apps</span> fürs Handy.</p></div></div>
  <div class="fritten">
   <div>
    <div class="galerie" id="galerie" tabindex="0" aria-label="Bilder aus Frittenland"></div>
@@ -259,6 +259,14 @@ footer .links a{color:var(--senf);font-weight:800;text-decoration:none}
    <h3>Frittenland</h3>
    <ul><li>Jump'n'Run, allein oder zu zweit</li><li>11 Level und 2 Geheimlevel: von der Höhle über Tiefkühl-Tal, Frittier-Vulkan und Käseparadies bis zur Frittenweihnacht</li><li>Mit Tastatur, Gamepad oder Touch</li><li>Für Windows und Android</li></ul>
    <a class="knopf" href="./frittenland/">Frittenland holen</a>
+  </div>
+ </div>
+ <div class="fritten">
+  <div><figure style="margin:0"><img src="start/knusper-odyssee-programm.webp" alt="Hauptmenü der Knusper-Odyssee mit den drei Klassen" loading="lazy" style="width:100%;display:block;border-radius:14px"></figure></div>
+  <div>
+   <h3>Die Knusper-Odyssee</h3>
+   <ul><li>Düsteres Action-Rollenspiel im Pommes-Stil</li><li>Drei Klassen, drei Verliese, große Endgegner</li><li>Testfassung: Akt 1 ist komplett spielbar</li><li>Für Windows, mit Maus und Tastatur</li></ul>
+   <a class="knopf" href="./knusper-odyssee/">Knusper-Odyssee holen</a>
   </div>
  </div>
  <div class="zwei" id="apps"></div>
@@ -325,7 +333,7 @@ document.getElementById("weiter").onclick = () => blaettern(1);
 gal.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") { e.preventDefault(); blaettern(-1); } if (e.key === "ArrowRight") { e.preventDefault(); blaettern(1); } });
 
 const apps = [["spielesammlung/","sammlung","Spielesammlung","12 Handyspiele in einer App · Android und iPhone"],["adventskalender/","adventskalender","Adventskalender","24 Türchen mit Überraschungen · Android und iPhone"]];
-document.getElementById("anzahl-spiele").textContent = apps.length + 1;   // + Frittenland (steht fest oben im Abschnitt)
+document.getElementById("anzahl-spiele").textContent = apps.length + 2;   // + Frittenland + Knusper-Odyssee (stehen fest oben im Abschnitt)
 { const W = ["keine", "eine", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn", "elf", "zwölf"];
   document.getElementById("apps-satz").textContent = apps.length === 1 ? "eine App" : `${W[apps.length] ?? apps.length} Apps`; }   // Satz im Spiele-Kopf
 document.getElementById("apps").innerHTML = apps.map(([p,id,n,t]) =>
