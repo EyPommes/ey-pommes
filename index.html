@@ -233,7 +233,7 @@ footer .links a{color:var(--senf);font-weight:800;text-decoration:none}
    <a class="spielknopf" href="./spielesammlung/"><img src="start/sym-sammlung.webp" alt=""><span><b>Zur Spielesammlung</b><small>12 Handyspiele · Android &amp; iPhone</small></span><i aria-hidden="true">›</i></a>
    <p class="gross">Frisch aus der Fritteuse: selbst gebaute Programme für Windows und Android, Handyspiele, ein Jump'n'Run und eigene Musik. Alles kostenlos zum Mitnehmen.</p>
    <div class="knoepfe"><a class="knopf" href="#programme">Zu den Programmen</a><a class="knopf hell" href="#spiele">Zu den Spielen</a></div>
-   <div class="zahlen"><div><b id="anzahl-programme">10</b><span>Programme</span></div><div><b id="anzahl-spiele">3</b><span>Spiele-Apps</span></div><div><b id="anzahl-lieder">10</b><span>Lieder auf dem Album</span></div></div>
+   <div class="zahlen"><div><b id="anzahl-programme">10</b><span>Programme</span></div><div><b id="anzahl-spiele">5</b><span>Spiele-Apps</span></div><div><b id="anzahl-lieder">10</b><span>Lieder auf dem Album</span></div></div>
   </div>
   <img class="figur" src="start/figur.webp" alt="Ey Pommes, eine Pommestüte mit Sonnenbrille, winkt">
  </div>
@@ -249,7 +249,15 @@ footer .links a{color:var(--senf);font-weight:800;text-decoration:none}
 </div></section>
 
 <section class="spiele" id="spiele"><div class="w">
- <div class="kopf"><div><span class="schild">Zum Zocken</span><h2>Spiele</h2><p>Ein Action-Rollenspiel für Windows, ein großes Jump'n'Run für PC und Handy, dazu <span id="apps-satz">zwei Apps</span> fürs Handy.</p></div></div>
+ <div class="kopf"><div><span class="schild">Zum Zocken</span><h2>Spiele</h2><p>Ein Strategiespiel und ein Action-Rollenspiel für Windows, ein großes Jump'n'Run für PC und Handy, dazu <span id="apps-satz">zwei Apps</span> fürs Handy.</p></div></div>
+ <div class="fritten">
+  <div><figure style="margin:0"><img src="start/imperium-imbissum-programm.webp" alt="Hauptmenü von Imperium Imbissum mit dem Steinzeitdorf der Pommes" loading="lazy" style="width:100%;display:block;border-radius:14px"></figure></div>
+  <div>
+   <h3>Imperium Imbissum <small style="font-size:.6em">Neu!</small></h3>
+   <ul><li>Aufbau-Strategie: Bau ein wuselndes Pommes-Dorf in der Steinzeit</li><li>Kampagne in vier Teilen oder freies Dorf</li><li>Friedlich spielbar, mit Handbuch zum Umblättern</li><li>Für Windows, mit Maus und Tastatur</li></ul>
+   <a class="knopf" href="./imperium-imbissum/">Imperium Imbissum holen</a>
+  </div>
+ </div>
  <div class="fritten">
   <div>
    <div class="galerie" id="galerie" tabindex="0" aria-label="Bilder aus Frittenland"></div>
@@ -334,7 +342,7 @@ document.getElementById("weiter").onclick = () => blaettern(1);
 gal.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") { e.preventDefault(); blaettern(-1); } if (e.key === "ArrowRight") { e.preventDefault(); blaettern(1); } });
 
 const apps = [["spielesammlung/","sammlung","Spielesammlung","12 Handyspiele in einer App · Android und iPhone"],["adventskalender/","adventskalender","Adventskalender","24 Türchen mit Überraschungen · Android und iPhone"]];
-document.getElementById("anzahl-spiele").textContent = apps.length + 2;   // + Frittenland + Knusper-Odyssee (stehen fest oben im Abschnitt)
+document.getElementById("anzahl-spiele").textContent = apps.length + 3;   // + Frittenland + Knusper-Odyssee + Imperium Imbissum (stehen fest oben im Abschnitt)
 { const W = ["keine", "eine", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn", "elf", "zwölf"];
   document.getElementById("apps-satz").textContent = apps.length === 1 ? "eine App" : `${W[apps.length] ?? apps.length} Apps`; }   // Satz im Spiele-Kopf
 document.getElementById("apps").innerHTML = apps.map(([p,id,n,t]) =>

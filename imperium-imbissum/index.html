@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Imperium Imbissum – Aufbau-Strategie mit Pommes für Windows</title>
+<meta name="description" content="Aufbau-Strategiespiel im Pommes-Stil: Steinzeitdorf bauen, Fritten brutzeln, mit den Burgern handeln. Kampagne und freies Dorf. Portabel, kostenlos, ohne Werbung.">
+<meta property="og:title" content="Imperium Imbissum 🍟🛖">
+<meta property="og:description" content="Bau ein wuselndes Pommes-Dorf in der Steinzeit. Kostenlos für Windows, ohne Werbung.">
+<meta property="og:image" content="https://eypommes.github.io/ey-pommes/imperium-imbissum/vorschau.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://eypommes.github.io/ey-pommes/imperium-imbissum/"><meta property="og:type" content="website">
+<meta name="theme-color" content="#1f2a12"><link rel="icon" href="symbol.png">
+<style>/* latin-ext */
+@font-face {
+  font-family: 'Lilita One';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/LilitaOne-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Lilita One';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/LilitaOne-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(../fonts/Nunito-600-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(../fonts/Nunito-600-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(../fonts/Nunito-800-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(../fonts/Nunito-800-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@media (min-width:2200px){html{zoom:1.25}}@media (min-width:2500px){html{zoom:1.4}}@media (min-width:3000px){html{zoom:1.65}}@media (min-width:3600px){html{zoom:2}}
+:root{--nacht:#1f2a12;--creme:#fff3d9;--senf:#ffbe3c;--rot:#a8341f;--dunkel:#141c0b;--hinweis:#2c3a1b;--rand:#5d6e33;--grau:#ccd3a8;--schatten:#a26a12}
+*{box-sizing:border-box}body{margin:0;background:var(--nacht);color:var(--creme);font:600 17px/1.5 Nunito,system-ui,sans-serif}
+.markise{height:22px;background:repeating-linear-gradient(90deg,var(--rot) 0 34px,var(--creme) 34px 68px)}
+main{max-width:1240px;margin:0 auto;padding:40px 32px 48px}
+.held{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:44px;align-items:center}
+.marke{display:flex;align-items:center;gap:20px}
+img.symbol{width:116px;height:116px;flex:none;filter:drop-shadow(0 8px 18px rgba(0,0,0,.45))}
+h1{font:400 32px/1.05 'Lilita One',sans-serif;margin:0}h1 span{display:block;color:var(--senf);font-size:clamp(38px,3.6vw,52px);white-space:nowrap}
+.unter{font-size:19px;color:var(--creme);margin:22px 0 0;line-height:1.45}
+.klein{color:var(--grau);font-size:15px;margin:10px 0 0}
+a.laden{display:inline-block;margin:26px 0 4px;padding:16px 34px;border-radius:18px;background:var(--senf);color:#2a1a05;font:400 26px 'Lilita One',sans-serif;text-decoration:none;white-space:nowrap;box-shadow:0 6px 0 var(--schatten);transition:transform .1s}
+a.laden:hover{transform:translateY(-2px)}a.laden:active{transform:translateY(4px);box-shadow:0 2px 0 var(--schatten)}
+.marken{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.marken span{background:var(--hinweis);border:1px solid var(--rand);border-radius:999px;padding:3px 12px;font-size:14px;color:var(--grau)}
+img.schirm{width:100%;display:block;border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.5);border:3px solid var(--rand)}
+.zettel{background:var(--creme);color:#3a2a14;border-radius:18px;padding:22px 26px;text-align:left}
+.zettel h2{font:400 24px 'Lilita One',sans-serif;margin:0 0 10px;color:var(--rot)}
+.kann{margin-top:44px}
+.liste-k{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 26px}
+.liste-k li{display:flex;gap:12px;align-items:flex-start}.liste-k b{display:block}.liste-k small{display:block;color:#6b5434;font-size:15px;line-height:1.35}
+.liste-k .ic{flex:none;width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:22px}
+.spalten{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;margin-top:26px;align-items:start}
+.spalte{display:flex;flex-direction:column;gap:26px}
+ol{margin:0;padding-left:22px}li{margin:8px 0}em{font-style:normal;font-weight:800;background:#f3dfb4;border-radius:6px;padding:0 5px}
+.videos{display:grid;gap:14px}
+a.video{display:flex;align-items:center;gap:16px;padding:10px;border-radius:18px;background:var(--hinweis);border:2px solid var(--rand);color:var(--creme);text-decoration:none;text-align:left}
+a.video:hover,a.quer:hover{border-color:var(--senf)}
+a.video .vbild{position:relative;flex:none;width:180px;aspect-ratio:16/9;border-radius:10px;overflow:hidden}a.video .vbild img{width:100%;height:100%;object-fit:cover;display:block}
+a.video .vbild i{position:absolute;left:50%;top:50%;width:46px;height:32px;margin:-16px 0 0 -23px;border-radius:9px;background:#e62117}a.video .vbild i::after{content:"";position:absolute;left:18px;top:9px;border:7px solid transparent;border-left:12px solid #fff;border-right:0}
+a.video .vbild small{position:absolute;right:4px;bottom:4px;background:rgba(0,0,0,.8);color:#fff;font-size:11px;padding:0 4px;border-radius:4px}
+a.video>span:last-child{display:flex;flex-direction:column;line-height:1.3}a.video b{font:400 20px 'Lilita One',sans-serif;color:var(--senf)}a.video>span>small{color:var(--grau);font-size:14px}
+.neu ul{margin:4px 0 14px;padding-left:22px}.neu li{margin:4px 0;line-height:1.4}.neu .vdat{color:#6b5434;margin-left:6px}.neu summary{cursor:pointer;font-weight:800;color:var(--rot);margin:2px 0 10px}
+.neu-inhalt{max-height:460px;overflow:auto;padding-right:6px}
+.quers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:34px}
+a.quer{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:18px;background:var(--hinweis);border:2px solid var(--rand);color:var(--creme);text-decoration:none;text-align:left}
+a.quer img{width:46px;height:46px;flex:none}a.quer span{flex:1;display:flex;flex-direction:column;line-height:1.3}a.quer b{font:400 19px 'Lilita One',sans-serif}a.quer small{color:var(--grau);font-size:14px}a.quer::after{content:"›";font-size:30px;color:var(--senf)}
+.fuss{text-align:center;margin-top:28px}
+.hinweis{background:var(--hinweis);border:2px solid var(--rand);border-radius:14px;padding:12px 14px;font-size:15px;margin-top:16px;display:none}body.handy .hinweis{display:block}
+@media (max-width:1050px){.liste-k{grid-template-columns:repeat(2,minmax(0,1fr))}.held{gap:30px}}
+@media (max-width:900px){main{padding:28px 20px 40px}.held,.spalten,.quers{grid-template-columns:1fr}.liste-k{grid-template-columns:1fr}.held{text-align:center}.marke{justify-content:center}.marken{justify-content:center}a.video .vbild{width:140px}}
+/* Handy hochkant: nichts darf breiter als der Bildschirm werden (Knöpfe und Namen brechen um, Abstände kleiner) */
+@media (max-width:560px){main{padding:20px 14px 32px}.markise{height:16px}
+.held,.spalten,.quers{grid-template-columns:minmax(0,1fr)}.spalte,.zettel{min-width:0;overflow-wrap:anywhere}
+.marke{gap:12px}img.symbol{width:76px;height:76px}h1{font-size:24px}h1 span{font-size:34px;white-space:normal;overflow-wrap:anywhere}
+.unter{font-size:17px;margin-top:16px}
+a.laden{display:block;width:100%;white-space:normal;text-align:center;font-size:22px;padding:14px 16px;margin-top:20px}
+
+.klein{font-size:14px}.marken span{font-size:13px}
+.zettel{padding:18px 16px}.zettel h2{font-size:22px}
+a.video{flex-direction:column;align-items:stretch}a.video .vbild{width:100%}
+a.quer{padding:10px}.held{gap:22px}.kann{margin-top:30px}
+img,video,iframe{max-width:100%}}
+</style></head><body>
+<div class="markise"></div>
+<main>
+<section class="held">
+<div>
+<div class="marke"><img class="symbol" src="symbol.png" alt=""><h1>Ey Pommes<span>Imperium Imbissum</span></h1></div>
+<p class="unter">Aufbau-Strategie mit Pommes: Mach aus einer leeren Wiese ein wuselndes Steinzeitdorf, frittier, räuchere und handle, und bau die Große Knollenhalle.</p>
+<a class="laden" href="https://github.com/EyPommes/ey-pommes/releases/download/imperium-imbissum-v0.1.0-2379a391/ey-pommes-imperium-imbissum-windows.exe" download>🍟 Für Windows herunterladen</a>
+<p class="klein">Version 0.1.0 · 100,1 MB · Windows 10 oder 11 · keine Installation</p>
+<div class="marken"><span>Kostenlos</span><span>Ohne Werbung</span><span>Keine Installation</span><span>Kampagne in 4 Teilen</span><span>Freies Dorf</span><span>Friedlich spielbar</span><span>Mit Handbuch</span></div>
+<div class="hinweis">Du bist am Handy? Imperium Imbissum läuft nur am PC mit Maus und Tastatur. Schick dir den Link am besten selbst und öffne ihn dort.</div>
+</div>
+<div><img class="schirm" src="programm.jpg" alt="Hauptmenü von Imperium Imbissum: ein Steinzeitdorf der Pommes mit Knollenhalle, Fritteusen und Angelsteg"></div>
+</section>
+<section class="zettel kann"><h2>Das steckt drin</h2><ul class="liste-k"><li><span class="ic" style="background:#fff0e0">🛖</span><span><b>Bau dein Dorf</b><small>20 Gebäude vom Kartoffelacker bis zum Erzählfeuer. Jedes entsteht Stück für Stück vor deinen Augen.</small></span></li><li><span class="ic" style="background:#fff7d6">🥔</span><span><b>Echte Produktionsketten</b><small>Aus Kartoffeln werden Knusperfritten, aus Fisch wird Räucherfisch, aus Fell wird Kleidung. Deine Leute tragen alles selbst.</small></span></li><li><span class="ic" style="background:#ffe3e3">🍟</span><span><b>Es wuselt!</b><small>16 Pommes-Figuren mit eigenen Berufen, eigenen Lauten und jeder Menge Sprüchen. Klick sie ruhig mal an.</small></span></li><li><span class="ic" style="background:#efe8ff">📖</span><span><b>Kampagne oder freies Dorf</b><small>Vier Teile mit Geschichte und Lehrgang, oder du baust einfach, wie es dir gefällt.</small></span></li><li><span class="ic" style="background:#e6f6e9">🤝</span><span><b>Handel mit den Burgern</b><small>Tausch Salz gegen Stein und werde Partner von König Doppeldecker.</small></span></li><li><span class="ic" style="background:#e8f1ff">🕊️</span><span><b>Friedlich zum Ziel</b><small>Kämpfen musst du nicht: Mit der Großen Knollenhalle gewinnst du ganz ohne Streit. Und wenn doch, fliegen nur Krümel.</small></span></li><li><span class="ic" style="background:#e3f0f6">🌧️</span><span><b>Regen und Feuer</b><small>Regen macht Fritten lasch, und wo gebrutzelt wird, qualmt es auch mal. Zum Glück gibt es Löschlümmel.</small></span></li><li><span class="ic" style="background:#fdeaf4">🎵</span><span><b>Musik und Klänge</b><small>Eigene Lieder, ein lebendiges Dorf zum Hören und Steinzeit-Gebrabbel für jede Figur.</small></span></li><li><span class="ic" style="background:#e8eaf6">🔄</span><span><b>Updates per Klick</b><small>Ein Klick auf das Pfeil-Symbol im Hauptmenü, und das Spiel aktualisiert sich selbst. Dein Dorf bleibt erhalten.</small></span></li></ul></section>
+<section class="zettel levels"><h2>Bilder aus dem Spiel</h2>
+<style>.marke h1 span{white-space:normal}.levels{margin-top:26px}.levels .lgrid{display:grid;gap:12px}.levels figure{margin:0}.levels img{width:100%;display:block;border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.levels figcaption{font:400 18px 'Lilita One',sans-serif;margin:4px 0 0;color:#3a2a14}@media (min-width:901px){.levels .lgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}@media (min-width:561px) and (max-width:900px){.levels .lgrid{grid-template-columns:1fr 1fr}}</style>
+<div class="lgrid"><figure><img src="dorf.jpg" alt="Bild aus dem Spiel: Dein Pommesdorf" loading="lazy"><figcaption>Dein Pommesdorf</figcaption></figure><figure><img src="kueche.jpg" alt="Bild aus dem Spiel: Hier wird frittiert" loading="lazy"><figcaption>Hier wird frittiert</figcaption></figure><figure><img src="fluss.jpg" alt="Bild aus dem Spiel: Angelsteg am Fluss" loading="lazy"><figcaption>Angelsteg am Fluss</figcaption></figure><figure><img src="burger.jpg" alt="Bild aus dem Spiel: Die Burger nebenan" loading="lazy"><figcaption>Die Burger nebenan</figcaption></figure><figure><img src="halle.jpg" alt="Bild aus dem Spiel: Die Große Knollenhalle" loading="lazy"><figcaption>Die Große Knollenhalle</figcaption></figure><figure><a href="handbuch/"><img src="handbuch.jpg" alt="Bild aus dem Spiel: Das Handbuch zum Blättern" loading="lazy"></a><figcaption>Das Handbuch zum Blättern</figcaption></figure></div></section>
+<div class="spalten">
+<div class="spalte">
+<section class="zettel"><h2>So startest du es</h2><ol>
+<li>Auf <em>Für Windows herunterladen</em> klicken. Falls der Browser fragt: <em>Behalten</em>.</li>
+<li>Die Datei <b>ey-pommes-imperium-imbissum-windows.exe</b> am besten in einen eigenen Ordner legen und doppelklicken.</li>
+<li>Windows warnt beim ersten Start („Der Computer wurde durch Windows geschützt“): auf <em>Weitere Informationen</em> und dann <em>Trotzdem ausführen</em> klicken. Das kommt, weil die Datei nicht signiert ist.</li>
+</ol></section>
+<section class="zettel"><h2>Gut zu wissen</h2><p style="margin:0">Nur eine Datei, keine Installation. Das Spiel öffnet sich in einem eigenen Fenster über Microsoft Edge, das bei Windows 10 und 11 schon dabei ist. Wenn es ruckelt: unter Einstellungen die Grafik auf „mittel“ oder „niedrig“ stellen. Steuerung: Mausrad zoomt, Ziehen oder WASD bewegt die Karte, Klick spricht Figuren und Häuser an, H springt zu Ey Pommes, Leertaste macht Pause. Das Spiel läuft ohne Internet. Nur wenn du nach einem Update suchst, fragt es bei GitHub nach.</p></section>
+</div>
+<div class="spalte">
+<div class="videos"></div>
+<section class="zettel"><h2>Das Handbuch</h2><p style="margin:0">32 Seiten auf Pergament, zum Umblättern wie ein echtes Buch: <a href="handbuch/" style="color:#9c1d16;font-weight:800">Handbuch aufschlagen</a>. Zum Ausdrucken gibt es das <a href="https://github.com/EyPommes/ey-pommes/releases/download/imperium-imbissum-v0.1.0-2379a391/ey-pommes-imperium-imbissum-handbuch.pdf" style="color:#9c1d16;font-weight:800">PDF (15,6 MB)</a>.</p></section>
+<section class="zettel"><h2>Ohne Windows? Im Browser spielen</h2><p style="margin:0">Für Mac und Linux gibt es das Spiel als HTML-Datei: <a href="https://github.com/EyPommes/ey-pommes/releases/download/imperium-imbissum-v0.1.0-2379a391/ey-pommes-imperium-imbissum.zip" download style="color:#9c1d16;font-weight:800">ZIP herunterladen (106,5 MB)</a>, entpacken und <b>Imperium Imbissum.html</b> doppelklicken. Du brauchst Maus und Tastatur und einen aktuellen Browser.</p></section>
+<section class="zettel"><h2>Wie es weitergeht</h2><p style="margin:0">Das ist die erste Fassung mit der kompletten Steinzeit der Pommes. Als Nächstes sind Burger und Veganer dran, danach neue Zeitalter. Etwas hakt, oder du hast eine Idee? <a href="https://github.com/EyPommes/ey-pommes/issues/new?title=%5BImperium%20Imbissum%200.1.0%5D%20" target="_blank" rel="noopener" style="color:#9c1d16;font-weight:800">Schreib uns</a> (kostenloses GitHub-Konto nötig, Beiträge sind öffentlich).</p></section>
+<section class="zettel neu"><h2>Was ist neu?</h2><div class="neu-inhalt"><b>Version 0.1.0</b> <small class="vdat">23. Dezember 2026</small><ul><li>Die erste Fassung! Die Steinzeit der Pommes ist komplett: vier Teile Kampagne mit Lehrgang oder ein freies Dorf zum Wuseln.</li><li>Bau Häuser, Betriebe und Wege. Mach aus Kartoffeln Knusperfritten, fang und räuchere Fisch und nähe Kleidung aus Fell.</li><li>Handle Salz gegen Stein mit den Burgern und ihrem König Doppeldecker.</li><li>Hol dir am Erzählfeuer neue Ideen von Opa Kruste.</li><li>Zwei Wege zum Ziel: Wehr die Räuber mit Turm und Keulenplatz ab, oder bau ganz friedlich die Große Knollenhalle.</li></ul></div></section>
+</div>
+</div>
+<div class="quers"><a class="quer" href="../knusper-odyssee/"><img src="../knusper-odyssee/symbol.png" alt=""><span><small>Auch von Ey Pommes</small><b>Die Knusper-Odyssee</b><small>Action-Rollenspiel · Windows</small></span></a><a class="quer" href="../frittenland/"><img src="../frittenland/symbol.png" alt=""><span><small>Auch von Ey Pommes</small><b>Frittenland</b><small>Jump'n'Run · allein oder zu zweit · Windows · Android</small></span></a><a class="quer" href="../spielesammlung/"><img src="../symbol.png" alt=""><span><small>Auch von Ey Pommes</small><b>Spielesammlung</b><small>12 Handyspiele · Android &amp; iPhone</small></span></a></div>
+<p class="klein" style="margin-top:22px"><a href="../alle/" style="color:var(--senf);font-weight:800;text-decoration:none;border:2px solid var(--rand);border-radius:999px;padding:6px 16px;display:inline-block">🍟 Alle Programme &amp; Spiele ›</a></p>
+<p class="klein fuss">Kostenlos, ohne Werbung, sammelt keine Daten.</p>
+</main>
+<script>if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1))document.body.classList.add("handy")</script>
+</body></html>
