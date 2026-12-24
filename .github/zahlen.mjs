@@ -2,7 +2,7 @@
 // und YouTube-Aufrufe (RSS-Feed des Kanals) in zahlen.json. Die Action legt die Datei im Zweig „daten“ ab,
 // die Zähler-Seite liest sie über raw.githubusercontent.com (dort erlaubt, YouTube selbst lässt Browser nicht ran).
 // Mit dem Action-Token gilt ein hohes Abfrage-Limit, die Zähler-Seite fragt GitHub dadurch gar nicht mehr selbst.
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 
 const REPO = process.env.GITHUB_REPOSITORY || "EyPommes/ey-pommes";
 const KANAL = "UCc7Qg5igb9DUmVESX8_kJ5w";
@@ -22,8 +22,17 @@ const alleTags = [];
 for (let s = 1; ; s++) { const t = await api(`tags?per_page=100&page=${s}`); alleTags.push(...t); if (t.length < 100) break; }
 const tags = alleTags.map((t) => t.name).filter((n) => /^(spielesammlung|adventskalender|kork|kork-windows|multikonverter-windows|multikonverter-light-windows|alldown-windows|alldown|retroplayer-windows|frittenland-windows|frittenland-android|overlay-windows|handycut)-v/.test(n));
 const downloads = { spielesammlung: { summe: 0, versionen: [] }, adventskalender: { summe: 0, versionen: [] }, kork: { summe: 0, versionen: [] }, multikonverter: { summe: 0, versionen: [] }, alldown: { summe: 0, versionen: [] }, retroplayer: { summe: 0, versionen: [] }, frittenland: { summe: 0, versionen: [] }, overlay: { summe: 0, versionen: [] }, handycut: { summe: 0, versionen: [] } };
+// Gelöschte alte Releases: ihre letzten Zahlen stehen fest in zahlen-archiv.json (Tag → Titel, Datum, Dateien). Gibt es das Release noch, zählt GitHub.
+const archiv = JSON.parse(readFileSync(new URL("zahlen-archiv.json", import.meta.url), "utf8"));
+const releases = [];
 for (const t of tags) {
-	const rel = await api(`releases/tags/${encodeURIComponent(t)}`);
+	try { releases.push({ tag: t, ...(await api(`releases/tags/${encodeURIComponent(t)}`)) }); }
+	catch (e) { if (!(archiv[t] && e.message.endsWith("HTTP 404"))) throw e; }
+}
+const live = new Set(releases.map((r) => r.tag));
+for (const [tag, r] of Object.entries(archiv)) if (!live.has(tag)) releases.push({ tag, name: r.titel, published_at: r.datum, assets: Object.entries(r.dateien).map(([name, n]) => ({ name, download_count: n })) });
+for (const rel of releases) {
+	const t = rel.tag;
 	for (const a of rel.assets) {
 		const app = APPS[a.name];
 		if (!app) continue;

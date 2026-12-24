@@ -1,0 +1,566 @@
+{
+ "imperium-imbissum-v0.1.0-2379a391": {
+  "titel": "Imperium Imbissum 0.1.0",
+  "datum": "2026-12-23T18:29:48Z",
+  "dateien": {
+   "titel.jpg": 2,
+   "dorf.jpg": 2,
+   "ey-pommes-imperium-imbissum-windows.exe": 4,
+   "ey-pommes-imperium-imbissum-handbuch.pdf": 2,
+   "ey-pommes-imperium-imbissum.zip": 2,
+   "halle.jpg": 2,
+   "burger.jpg": 1,
+   "handbuch.jpg": 2
+  }
+ },
+ "haustier-windows-v1.0-507bf3b3": {
+  "titel": "Haustier für Windows 1.0",
+  "datum": "2026-12-22T03:03:31Z",
+  "dateien": {
+   "ey-pommes-haustier-windows.exe": 3
+  }
+ },
+ "knusper-odyssee-test-v0.4.4-9ed497c2": {
+  "titel": "Ey Pommes: Die Knusper-Odyssee 0.4.4 (Testfassung, Akt 1)",
+  "datum": "2026-12-20T20:55:17Z",
+  "dateien": {
+   "dorf.jpg": 0,
+   "figuren.jpg": 0,
+   "ey-pommes-knusper-odyssee-windows.exe": 4,
+   "ey-pommes-knusper-odyssee-test.zip": 2,
+   "titel.jpg": 0,
+   "gruft.jpg": 0,
+   "schilder.jpg": 0,
+   "effekte.jpg": 0,
+   "neuerungen.jpg": 1
+  }
+ },
+ "knusper-odyssee-test-v0.4.3-b3cd529d": {
+  "titel": "Ey Pommes: Die Knusper-Odyssee 0.4.3 (Testfassung, Akt 1)",
+  "datum": "2026-12-20T19:43:59Z",
+  "dateien": {
+   "ey-pommes-knusper-odyssee-test.zip": 2,
+   "titel.jpg": 0,
+   "dorf.jpg": 0,
+   "figuren.jpg": 0,
+   "ey-pommes-knusper-odyssee-windows.exe": 3,
+   "gruft.jpg": 0,
+   "effekte.jpg": 0,
+   "schilder.jpg": 1
+  }
+ },
+ "knusper-odyssee-test-v0.4.2-ba6d427c": {
+  "titel": "Ey Pommes: Die Knusper-Odyssee 0.4.2 (Testfassung, Akt 1)",
+  "datum": "2026-12-20T19:14:55Z",
+  "dateien": {
+   "titel.jpg": 0,
+   "dorf.jpg": 1,
+   "ey-pommes-knusper-odyssee-test.zip": 2,
+   "figuren.jpg": 0,
+   "ey-pommes-knusper-odyssee-windows.exe": 3,
+   "gruft.jpg": 0,
+   "effekte.jpg": 1
+  }
+ },
+ "knusper-odyssee-test-v0.4.1-73ade769": {
+  "titel": "Ey Pommes: Die Knusper-Odyssee 0.4.1 (Testfassung, Akt 1)",
+  "datum": "2026-12-20T18:45:40Z",
+  "dateien": {
+   "ey-pommes-knusper-odyssee-windows.exe": 3,
+   "ey-pommes-knusper-odyssee-test.zip": 2,
+   "figuren.jpg": 0,
+   "gruft.jpg": 0,
+   "titel.jpg": 0
+  }
+ },
+ "knusper-odyssee-test-v0.4.0-2cd3222c": {
+  "titel": "Ey Pommes: Die Knusper-Odyssee 0.4.0 (Testfassung, Akt 1)",
+  "datum": "2026-12-20T17:41:21Z",
+  "dateien": {
+   "ey-pommes-knusper-odyssee-windows.exe": 2,
+   "gruft.jpg": 1,
+   "figuren.jpg": 1,
+   "ey-pommes-knusper-odyssee-test.zip": 1,
+   "titel.jpg": 1
+  }
+ },
+ "frittengruft-test-v0.3.1-58fc1c8a": {
+  "titel": "Ey Pommes Frittengruft 0.3.1 (Testfassung, Akt 1)",
+  "datum": "2026-12-20T15:12:21Z",
+  "dateien": {
+   "titel.jpg": 5,
+   "ey-pommes-frittengruft-test.zip": 4,
+   "gruft.jpg": 4
+  }
+ },
+ "frittenschutz-windows-v1.0.1-94e110d2": {
+  "titel": "Frittenschutz für Windows 1.0.1",
+  "datum": "2026-12-19T23:47:22Z",
+  "dateien": {
+   "ey-pommes-frittenschutz-windows.exe": 4
+  }
+ },
+ "frittenschutz-windows-v1.0-703c4d52": {
+  "titel": "Frittenschutz für Windows 1.0",
+  "datum": "2026-12-15T23:57:05Z",
+  "dateien": {
+   "ey-pommes-frittenschutz-windows.exe": 4
+  }
+ },
+ "alldown-win7-v1.1.1-98840a4f": {
+  "titel": "Alldown für Windows 7 1.1.1",
+  "datum": "2026-12-13T10:32:09Z",
+  "dateien": {
+   "ey-pommes-alldown-win7.exe": 2
+  }
+ },
+ "overlay-windows-v1.2.3-beabeb1f": {
+  "titel": "Overlay für Windows 1.2.3",
+  "datum": "2026-12-12T16:08:31Z",
+  "dateien": {
+   "ey-pommes-overlay-windows.exe": 3
+  }
+ },
+ "overlay-windows-v1.2.2-85224159": {
+  "titel": "Overlay für Windows 1.2.2",
+  "datum": "2026-12-12T14:39:54Z",
+  "dateien": {
+   "ey-pommes-overlay-windows.exe": 1
+  }
+ },
+ "handycut-v1.0.5-e0017ed9": {
+  "titel": "Handycut 1.0.5",
+  "datum": "2026-12-12T20:44:44Z",
+  "dateien": {
+   "ey-pommes-handycut.apk": 3
+  }
+ },
+ "handycut-v1.0.4-f5c22c91": {
+  "titel": "Handycut 1.0.4",
+  "datum": "2026-12-12T20:29:25Z",
+  "dateien": {
+   "ey-pommes-handycut.apk": 3
+  }
+ },
+ "handycut-v1.0.3-f212ee1e": {
+  "titel": "Handycut 1.0.3",
+  "datum": "2026-12-12T20:05:22Z",
+  "dateien": {
+   "ey-pommes-handycut.apk": 3
+  }
+ },
+ "handycut-v1.0.2-124a3891": {
+  "titel": "Handycut 1.0.2",
+  "datum": "2026-12-12T19:45:05Z",
+  "dateien": {
+   "ey-pommes-handycut.apk": 3
+  }
+ },
+ "handycut-v1.0.1-d7b5734e": {
+  "titel": "Handycut 1.0.1",
+  "datum": "2026-12-12T19:10:05Z",
+  "dateien": {
+   "ey-pommes-handycut.apk": 3
+  }
+ },
+ "handycut-v1.0-55ac9b1a": {
+  "titel": "Ey Pommes Handycut 1.0",
+  "datum": "2026-12-12T18:26:07Z",
+  "dateien": {
+   "ey-pommes-handycut.apk": 5
+  }
+ },
+ "overlay-windows-v1.2.1-dcde777f": {
+  "titel": "Overlay für Windows 1.2.1",
+  "datum": "2026-12-11T16:13:48Z",
+  "dateien": {
+   "ey-pommes-overlay-windows.exe": 4
+  }
+ },
+ "overlay-windows-v1.2-8963cd8b": {
+  "titel": "Overlay für Windows 1.2",
+  "datum": "2026-12-11T15:52:45Z",
+  "dateien": {
+   "ey-pommes-overlay-tutorial.mp4": 1,
+   "ey-pommes-overlay-windows.exe": 1
+  }
+ },
+ "multikonverter-windows-v1.5.4-eeba0373": {
+  "titel": "Multi Konverter für Windows 1.5.4",
+  "datum": "2026-12-11T16:28:08Z",
+  "dateien": {
+   "ey-pommes-multikonverter-windows.exe": 2
+  }
+ },
+ "multikonverter-light-windows-v1.5.4-2bac3da0": {
+  "titel": "Multi Konverter Light für Windows 1.5.4",
+  "datum": "2026-12-11T16:32:30Z",
+  "dateien": {
+   "ey-pommes-multikonverter-light-windows.exe": 2
+  }
+ },
+ "spielesammlung-v1.3.1-e160e3fc": {
+  "titel": "Spielesammlung 1.3.1",
+  "datum": "2026-12-10T23:59:26Z",
+  "dateien": {
+   "ey-pommes-spielesammlung.apk": 5
+  }
+ },
+ "spielesammlung-v1.3-b99135a3": {
+  "titel": "Spielesammlung 1.3",
+  "datum": "2026-12-10T23:06:13Z",
+  "dateien": {
+   "ey-pommes-spielesammlung.apk": 4
+  }
+ },
+ "frittenland-windows-v1.6-6170f75b": {
+  "titel": "Frittenland für Windows 1.6",
+  "datum": "2026-12-10T17:21:37Z",
+  "dateien": {
+   "ey-pommes-frittenland-windows.exe": 2
+  }
+ },
+ "frittenland-windows-v1.5.1-f3fa8120": {
+  "titel": "Frittenland für Windows 1.5.1",
+  "datum": "2026-12-10T01:24:19Z",
+  "dateien": {
+   "ey-pommes-frittenland-windows.exe": 1
+  }
+ },
+ "frittenland-windows-v1.5-f6a44717": {
+  "titel": "Frittenland für Windows 1.5",
+  "datum": "2026-12-10T00:52:22Z",
+  "dateien": {
+   "ey-pommes-frittenland-windows.exe": 2
+  }
+ },
+ "frittenland-android-v1.6-c15-07aeec31": {
+  "titel": "Frittenland für Android 1.6",
+  "datum": "2026-12-10T17:21:15Z",
+  "dateien": {
+   "ey-pommes-frittenland-android.apk": 5
+  }
+ },
+ "frittenland-android-v1.5.1-c14-7369250d": {
+  "titel": "Frittenland für Android 1.5.1",
+  "datum": "2026-12-10T01:23:59Z",
+  "dateien": {
+   "ey-pommes-frittenland-android.apk": 4
+  }
+ },
+ "frittenland-android-v1.5-c13-e8b36241": {
+  "titel": "Frittenland für Android 1.5",
+  "datum": "2026-12-10T00:51:53Z",
+  "dateien": {
+   "ey-pommes-frittenland-android.apk": 2
+  }
+ },
+ "spielesammlung-v1.2.1-44ffe732": {
+  "titel": "Spielesammlung 1.2.1",
+  "datum": "2026-12-08T14:46:57Z",
+  "dateien": {
+   "ey-pommes-spielesammlung.apk": 2
+  }
+ },
+ "spielesammlung-v1.2-d1b7bd9b": {
+  "titel": "Spielesammlung 1.2",
+  "datum": "2026-12-08T14:16:56Z",
+  "dateien": {
+   "ey-pommes-spielesammlung.apk": 3
+  }
+ },
+ "spielesammlung-v1.1.4-e01b30f8": {
+  "titel": "Spielesammlung 1.1.4",
+  "datum": "2026-12-08T13:21:07Z",
+  "dateien": {
+   "ey-pommes-spielesammlung.apk": 3
+  }
+ },
+ "spielesammlung-v1.1.3-b9081fe8": {
+  "titel": "Spielesammlung 1.1.3",
+  "datum": "2026-12-08T12:53:32Z",
+  "dateien": {
+   "ey-pommes-spielesammlung.apk": 3
+  }
+ },
+ "frittenland-windows-v1.4-ac6c5c04": {
+  "titel": "Frittenland für Windows 1.4",
+  "datum": "2026-12-09T19:56:50Z",
+  "dateien": {
+   "ey-pommes-frittenland-windows.exe": 3
+  }
+ },
+ "frittenland-windows-v1.3-dceba1d6": {
+  "titel": "Frittenland für Windows 1.3",
+  "datum": "2026-12-08T22:54:18Z",
+  "dateien": {
+   "ey-pommes-frittenland-windows.exe": 1
+  }
+ },
+ "frittenland-windows-v1.2.4-34390fa7": {
+  "titel": "Frittenland für Windows 1.2.4",
+  "datum": "2026-12-08T16:36:33Z",
+  "dateien": {
+   "ey-pommes-frittenland-windows.exe": 2
+  }
+ },
+ "frittenland-windows-v1.2.3-0a43a2c7": {
+  "titel": "Frittenland für Windows 1.2.3",
+  "datum": "2026-12-08T16:25:46Z",
+  "dateien": {
+   "ey-pommes-frittenland-windows.exe": 1
+  }
+ },
+ "frittenland-windows-v1.2.2-f89a7d1f": {
+  "titel": "Frittenland für Windows 1.2.2",
+  "datum": "2026-12-08T16:10:47Z",
+  "dateien": {
+   "ey-pommes-frittenland-windows.exe": 1
+  }
+ },
+ "frittenland-windows-v1.2.1-7b73dc19": {
+  "titel": "Frittenland für Windows 1.2.1",
+  "datum": "2026-12-08T15:51:11Z",
+  "dateien": {
+   "ey-pommes-frittenland-windows.exe": 1
+  }
+ },
+ "frittenland-windows-v1.2-10f380ad": {
+  "titel": "Frittenland für Windows 1.2",
+  "datum": "2026-12-08T12:53:35Z",
+  "dateien": {
+   "ey-pommes-frittenland-windows.exe": 3
+  }
+ },
+ "frittenland-android-v1.4-c12-4eac4854": {
+  "titel": "Frittenland für Android 1.4",
+  "datum": "2026-12-09T19:56:53Z",
+  "dateien": {
+   "ey-pommes-frittenland-android.apk": 3
+  }
+ },
+ "frittenland-android-v1.3-c11-4206749d": {
+  "titel": "Frittenland für Android 1.3",
+  "datum": "2026-12-08T22:57:25Z",
+  "dateien": {
+   "ey-pommes-frittenland-android.apk": 3
+  }
+ },
+ "frittenland-android-v1.2.4-beta-c10-9ce8f46b": {
+  "titel": "Ey Pommes Frittenland – Android BETA 1.2.4",
+  "datum": "2026-12-08T16:34:11Z",
+  "dateien": {
+   "ey-pommes-frittenland-android-beta.apk": 8
+  }
+ },
+ "frittenland-android-v1.2.3-beta-c8-76ed0f15": {
+  "titel": "Ey Pommes Frittenland – Android BETA 1.2.3",
+  "datum": "2026-12-08T16:21:40Z",
+  "dateien": {
+   "ey-pommes-frittenland-android-beta.apk": 5
+  }
+ },
+ "frittenland-android-v1.2.2-beta-c6-cffc666f": {
+  "titel": "Ey Pommes Frittenland – Android BETA 1.2.2",
+  "datum": "2026-12-08T16:10:30Z",
+  "dateien": {
+   "ey-pommes-frittenland-android-beta.apk": 5
+  }
+ },
+ "frittenland-android-v1.2.1-beta-c5-a3b8c5b6": {
+  "titel": "Ey Pommes Frittenland – Android BETA 1.2.1",
+  "datum": "2026-12-08T15:50:17Z",
+  "dateien": {
+   "ey-pommes-frittenland-android-beta.apk": 5
+  }
+ },
+ "frittenland-android-v1.2-beta-d8b8556e": {
+  "titel": "Ey Pommes Frittenland für Android 1.2 (Beta)",
+  "datum": "2026-12-08T15:20:35Z",
+  "dateien": {
+   "ey-pommes-frittenland-android-beta.apk": 4
+  }
+ },
+ "frittenland-android-v1.2-beta-207fea24": {
+  "titel": "Ey Pommes Frittenland für Android 1.2 (Beta 2)",
+  "datum": "2026-12-08T15:41:22Z",
+  "dateien": {
+   "ey-pommes-frittenland-android-beta.apk": 2
+  }
+ },
+ "spielesammlung-v1.1.2-0ec5f2c9": {
+  "titel": "Spielesammlung 1.1.2",
+  "datum": "2026-12-07T14:45:13Z",
+  "dateien": {
+   "ey-pommes-spielesammlung.apk": 3
+  }
+ },
+ "retroplayer-windows-v1.1.3-78e74be7": {
+  "titel": "Retro Player für Windows 1.1.3",
+  "datum": "2026-12-07T04:10:12Z",
+  "dateien": {
+   "ey-pommes-retroplayer-windows.exe": 2
+  }
+ },
+ "retroplayer-windows-v1.1.2-f2e82297": {
+  "titel": "Retro Player für Windows 1.1.2",
+  "datum": "2026-12-07T01:08:53Z",
+  "dateien": {
+   "ey-pommes-retroplayer-windows.exe": 2
+  }
+ },
+ "retroplayer-windows-v1.1.1-87c94e9f": {
+  "titel": "Retro Player für Windows 1.1.1",
+  "datum": "2026-12-07T00:55:40Z",
+  "dateien": {
+   "ey-pommes-retroplayer-windows.exe": 3
+  }
+ },
+ "kork-windows-v1.4.2-1368a51b": {
+  "titel": "Kork für Windows 1.4.2",
+  "datum": "2026-12-07T18:19:00Z",
+  "dateien": {
+   "ey-pommes-kork-windows.exe": 4
+  }
+ },
+ "kork-windows-v1.4.1-ccec0568": {
+  "titel": "Kork für Windows 1.4.1",
+  "datum": "2026-12-07T15:30:28Z",
+  "dateien": {
+   "ey-pommes-kork-windows.exe": 2
+  }
+ },
+ "frittenland-windows-v1.1-f3700235": {
+  "titel": "Ey Pommes Frittenland für Windows 1.1",
+  "datum": "2026-12-07T23:08:52Z",
+  "dateien": {
+   "ey-pommes-frittenland-windows.exe": 1
+  }
+ },
+ "frittenland-windows-v1.0-296ecfe8": {
+  "titel": "Ey Pommes Frittenland für Windows 1.0",
+  "datum": "2026-12-07T18:23:15Z",
+  "dateien": {
+   "ey-pommes-frittenland-windows.exe": 3
+  }
+ },
+ "spielesammlung-v1.1.1-cbc3d07f": {
+  "titel": "Spielesammlung 1.1.1",
+  "datum": "2026-12-06T01:35:29Z",
+  "dateien": {
+   "ey-pommes-spielesammlung.apk": 4
+  }
+ },
+ "retroplayer-windows-v1.0.5-aa73c094": {
+  "titel": "Retro Player für Windows 1.0.5",
+  "datum": "2026-12-06T02:55:49Z",
+  "dateien": {
+   "ey-pommes-retroplayer-windows.exe": 3
+  }
+ },
+ "retroplayer-windows-v1.0.4-85f38661": {
+  "titel": "Retro Player für Windows 1.0.4",
+  "datum": "2026-12-05T23:17:00Z",
+  "dateien": {
+   "ey-pommes-retroplayer-windows.exe": 1
+  }
+ },
+ "retroplayer-windows-v1.0.3-a4e74364": {
+  "titel": "Retro Player für Windows 1.0.3",
+  "datum": "2026-12-05T21:41:00Z",
+  "dateien": {
+   "ey-pommes-retroplayer-windows.exe": 1
+  }
+ },
+ "retroplayer-windows-v1.0.2-31d5aadf": {
+  "titel": "Retro Player für Windows 1.0.2",
+  "datum": "2026-12-05T21:25:13Z",
+  "dateien": {
+   "ey-pommes-retroplayer-windows.exe": 2
+  }
+ },
+ "retroplayer-windows-v1.0.1-bad9f992": {
+  "titel": "Retro Player für Windows 1.0.1",
+  "datum": "2026-12-05T20:23:06Z",
+  "dateien": {
+   "ey-pommes-retroplayer-windows.exe": 3
+  }
+ },
+ "spielesammlung-v1.1-5d4210e7": {
+  "titel": "Spielesammlung 1.1",
+  "datum": "2026-12-04T15:40:52Z",
+  "dateien": {
+   "ey-pommes-spielesammlung.apk": 6
+  }
+ },
+ "retroplayer-windows-v1.0-53b98d0b": {
+  "titel": "Ey Pommes Retro Player 1.0",
+  "datum": "2026-12-05T15:27:21Z",
+  "dateien": {
+   "ey-pommes-retroplayer-windows.exe": 6
+  }
+ },
+ "multikonverter-windows-v1.5.3-edfb86c3": {
+  "titel": "Multi Konverter für Windows 1.5.3",
+  "datum": "2026-12-04T03:07:23Z",
+  "dateien": {
+   "ey-pommes-multikonverter-windows.exe": 3
+  }
+ },
+ "multikonverter-windows-v1.5.2-e49e3085": {
+  "titel": "Multi Konverter für Windows 1.5.2",
+  "datum": "2026-12-04T01:38:49Z",
+  "dateien": {
+   "ey-pommes-multikonverter-windows.exe": 2
+  }
+ },
+ "multikonverter-windows-v1.5.1-46706c9e": {
+  "titel": "Multi Konverter für Windows 1.5.1",
+  "datum": "2026-12-04T01:18:31Z",
+  "dateien": {
+   "ey-pommes-multikonverter-windows.exe": 3
+  }
+ },
+ "multikonverter-windows-v1.5-80eb1a14": {
+  "titel": "Multi Konverter für Windows 1.5",
+  "datum": "2026-12-04T00:47:02Z",
+  "dateien": {
+   "ey-pommes-multikonverter-windows.exe": 2
+  }
+ },
+ "alldown-windows-v1.1-3f08175c": {
+  "titel": "Alldown für Windows 1.1",
+  "datum": "2026-12-04T13:20:34Z",
+  "dateien": {
+   "ey-pommes-alldown-windows.exe": 6
+  }
+ },
+ "alldown-v1.0-e0feb416": {
+  "titel": "Alldown für Android 1.0",
+  "datum": "2026-12-04T14:14:26Z",
+  "dateien": {
+   "ey-pommes-alldown.apk": 6
+  }
+ },
+ "multikonverter-windows-v1.4-4b129a77": {
+  "titel": "Multi Konverter für Windows 1.4",
+  "datum": "2026-12-03T22:11:11Z",
+  "dateien": {
+   "ey-pommes-multikonverter-windows.exe": 7
+  }
+ },
+ "kork-windows-v1.4-19219e0e": {
+  "titel": "Kork für Windows 1.4",
+  "datum": "2026-12-03T22:32:56Z",
+  "dateien": {
+   "ey-pommes-kork-windows.exe": 2
+  }
+ },
+ "spielesammlung-v1.0-c11483a8": {
+  "titel": "Spielesammlung 1.0",
+  "datum": "2026-12-02T17:47:15Z",
+  "dateien": {
+   "ey-pommes-spielesammlung.apk": 5
+  }
+ }
+}
